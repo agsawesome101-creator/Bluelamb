@@ -91,17 +91,19 @@ ol{margin:8px 0 0;padding-left:20px}ol li{margin:4px 0}
       <ol>
         <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a> (signed in to GitHub).</li>
         <li><b>Token name:</b> Blue Lamb hours. <b>Expiration:</b> pick the longest option.</li>
-        <li><b>Repository access:</b> Only select repositories, then pick your site's repository.</li>
+        <li><b>Repository access:</b> Only select repositories, then pick <b>Bluelamb</b>.</li>
         <li><b>Permissions:</b> under Repository permissions, set <b>Contents</b> to <b>Read and write</b>.</li>
         <li>Click <b>Generate token</b>, copy it (starts with <code>github_pat_</code>) and paste it below.</li>
       </ol>
       <div class="row" style="margin-top:14px">
-        <label class="field">GitHub username<input id="gh-user" autocomplete="off" spellcheck="false"></label>
-        <label class="field">Repository name<input id="gh-repo" value="bluelambdetailing" autocomplete="off" spellcheck="false"></label>
-      </div>
-      <div class="row" style="margin-top:10px">
         <label class="field">Key<input id="gh-key" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…"></label>
       </div>
+      <details style="margin-top:10px"><summary class="hint" style="cursor:pointer;margin:0">Site moved to a different repository?</summary>
+        <div class="row" style="margin-top:10px">
+          <label class="field">GitHub username<input id="gh-user" value="agsawesome101-creator" autocomplete="off" spellcheck="false"></label>
+          <label class="field">Repository name<input id="gh-repo" value="Bluelamb" autocomplete="off" spellcheck="false"></label>
+        </div>
+      </details>
       <div class="row" style="margin-top:12px"><button id="gh-connect">Connect</button></div>
       <p class="hint" style="margin-top:10px">The key is only saved in this browser. It isn't in this file or on your website.</p>
     </div>
@@ -270,7 +272,7 @@ async function ghApi(method, body){
   });
   if (!r.ok) {
     const why = r.status === 401 ? "GitHub didn't accept the key. It may be typed wrong or expired."
-      : r.status === 404 ? "Couldn't find availability.js in that repository. Check the username and repository name, and that the key was made for that repository."
+      : r.status === 404 ? "GitHub won't let this key into Bluelamb. Edit the key on GitHub: under Repository access pick Bluelamb, and set Contents to Read and write."
       : r.status === 403 ? 'The key needs Contents set to Read and write.'
       : r.status === 409 ? 'GitHub was busy. Try saving again.'
       : `GitHub said no (error ${r.status}).`;
@@ -284,7 +286,8 @@ function readFile(text){ const win = {}; new Function('window', text)(win); if (
 
 $('#gh-connect').addEventListener('click', async () => {
   const user = $('#gh-user').value.trim(), repo = $('#gh-repo').value.trim(), key = $('#gh-key').value.trim();
-  if (!user || !repo || !key) return ghMsg('Fill in all three boxes.');
+  if (!key) return ghMsg('Paste your key first.');
+  if (!user || !repo) return ghMsg('The username or repository name is empty.');
   gh = {user, repo, key};
   $('#gh-connect').disabled = true; ghMsg('Checking…', true);
   try {
