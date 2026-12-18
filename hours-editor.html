@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blue Lamb hours</title>
+<style>
+@font-face{font-family:"Saira Condensed";font-weight:800;src:url(https://bluelambdetailing.com/saira-condensed-800.woff2) format("woff2")}
+@font-face{font-family:"Manrope";font-weight:200 800;src:url(https://bluelambdetailing.com/manrope.woff2) format("woff2")}
+:root{--ink:#0d0f14;--mute:#5d6370;--line:#e2e4e8;--soft:#f1f2f4;--blue:#1446ff}
+*{box-sizing:border-box}
+body{margin:0;background:#f7f6f3;color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:32px 18px 80px}
+h1,h2{font-family:"Saira Condensed",sans-serif;font-weight:800;text-transform:uppercase;line-height:1;margin:0}
+h1{font-size:44px}h1 span{color:var(--blue)}
+h2{font-size:26px;margin-bottom:4px}
+.sub{color:var(--mute);margin:8px 0 0}
+section{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;margin-top:18px}
+.hint{color:var(--mute);font-size:14px;margin:0 0 14px}
+.day{display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:start;padding:12px 0;border-top:1px solid var(--line)}
+.day:first-of-type{border-top:0}
+.dname{display:flex;align-items:center;gap:8px;font-weight:700;padding-top:10px}
+.blocks{display:grid;gap:8px}
+.block,.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.closed{color:var(--mute);padding-top:10px}
+select,input[type=date],input[type=number]{font:15px Manrope,sans-serif;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--blue)}
+button{font:600 15px Manrope,sans-serif;border:0;border-radius:10px;padding:10px 14px;cursor:pointer;background:var(--soft);color:var(--ink)}
+button:hover{background:#e6e8ec}
+button.x{padding:8px 11px;background:none;color:var(--mute)}
+button.x:hover{color:#c0262d;background:#fdeceb}
+button.link{background:none;color:var(--blue);padding:6px 0}
+.list{display:grid;gap:6px;margin-top:12px}
+.item{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--soft);border-radius:10px;padding:8px 8px 8px 14px}
+.empty{color:var(--mute);font-size:14px;margin-top:10px}
+.save{position:sticky;bottom:14px;margin-top:22px;background:var(--ink);color:#fff;border-radius:18px;padding:16px 18px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;box-shadow:0 14px 30px -14px rgba(0,0,0,.5)}
+.save p{margin:0;font-size:14px;color:#c9ccd3}
+.save .btns{display:flex;gap:8px;flex-wrap:wrap}
+.save button{background:var(--blue);color:#fff}
+.save button.alt{background:#2a2d36}
+ol{margin:8px 0 0;padding-left:20px}ol li{margin:4px 0}
+.status{font-size:14px;color:var(--mute);margin-top:10px}
+.field{display:grid;gap:4px;font-size:14px;color:var(--mute);flex:1 1 180px}
+.field input{font:15px Manrope,sans-serif;padding:9px 10px;border:1px solid var(--line);border-radius:10px;color:var(--ink)}
+.connected{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:#eaf7ee;border-radius:12px;padding:10px 14px;color:#17663a;font-weight:600}
+.msg{margin-top:10px;font-size:14px}
+.msg.ok{color:#17663a}.msg.bad{color:#c0262d}
+@media(max-width:520px){.day{grid-template-columns:1fr}.dname{padding-top:0}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Blue Lamb <span>hours</span></h1>
+  <p class="sub">Set when you're free. The booking form on your site only shows these days and times.</p>
+  <p class="status" id="status">Loading your current hours…</p>
+
+  <section>
+    <h2>Every week</h2>
+    <p class="hint">Check the days you work and pick your earliest and latest start time.</p>
+    <div id="week"></div>
+  </section>
+
+  <section>
+    <h2>Days off</h2>
+    <p class="hint">Dates you can't work, even if that day is normally on.</p>
+    <div class="row"><input type="date" id="off-date"><button id="off-add">Add day off</button></div>
+    <div class="list" id="off-list"></div>
+  </section>
+
+  <section>
+    <h2>Special hours</h2>
+    <p class="hint">Different hours for one date. These beat the weekly hours.</p>
+    <div class="row"><input type="date" id="sp-date"><select id="sp-from"></select><span>to</span><select id="sp-to"></select><button id="sp-add">Add</button></div>
+    <div class="list" id="sp-list"></div>
+  </section>
+
+  <section>
+    <h2>How far ahead</h2>
+    <p class="hint">How many days ahead people can book.</p>
+    <div class="row"><input type="number" id="ahead" min="1" max="120" value="30" style="width:90px"><span>days</span></div>
+  </section>
+
+  <section id="gh">
+    <h2>Save to website</h2>
+    <div id="gh-on" hidden>
+      <div class="connected"><span id="gh-who"></span><button class="link" id="gh-forget">Disconnect</button></div>
+      <p class="hint" style="margin:10px 0 0">Hit <b>Save to website</b> below. Your booking form updates about a minute later.</p>
+    </div>
+    <div id="gh-off">
+      <p class="hint">Do this once on this device. After that, <b>Save to website</b> updates your site by itself.</p>
+      <ol>
+        <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a> (signed in to GitHub).</li>
+        <li><b>Token name:</b> Blue Lamb hours. <b>Expiration:</b> pick the longest option.</li>
+        <li><b>Repository access:</b> Only select repositories, then pick your site's repository.</li>
+        <li><b>Permissions:</b> under Repository permissions, set <b>Contents</b> to <b>Read and write</b>.</li>
+        <li>Click <b>Generate token</b>, copy it (starts with <code>github_pat_</code>) and paste it below.</li>
+      </ol>
+      <div class="row" style="margin-top:14px">
+        <label class="field">GitHub username<input id="gh-user" autocomplete="off" spellcheck="false"></label>
+        <label class="field">Repository name<input id="gh-repo" value="bluelambdetailing" autocomplete="off" spellcheck="false"></label>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <label class="field">Key<input id="gh-key" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…"></label>
+      </div>
+      <div class="row" style="margin-top:12px"><button id="gh-connect">Connect</button></div>
+      <p class="hint" style="margin-top:10px">The key is only saved in this browser. It isn't in this file or on your website.</p>
+    </div>
+    <p class="msg" id="gh-msg"></p>
+  </section>
+
+  <div class="save">
+    <p id="summary"></p>
+    <div class="btns"><button id="save">Save to website</button><button class="alt" id="dl">Download file</button></div>
+  </div>
+</main>
+<script>
+const DAYS = [['Sun','Sunday'],['Mon','Monday'],['Tue','Tuesday'],['Wed','Wednesday'],['Thu','Thursday'],['Fri','Friday'],['Sat','Saturday']];
+const pad = n => String(n).padStart(2,'0');
+const TIMES = [];
+for (let m = 6*60; m <= 21*60; m += 30) TIMES.push(`${Math.floor(m/60) % 12 || 12}:${pad(m % 60)} ${m < 720 ? 'AM' : 'PM'}`);
+const toMin = t => { const m = /^(\d{1,2}):(\d{2})\s*(AM|PM)$/i.exec(String(t).trim()); return m ? (+m[1] % 12 + (/pm/i.test(m[3]) ? 12 : 0)) * 60 + +m[2] : null; };
+const opts = sel => TIMES.map(t => `<option${t === sel ? ' selected' : ''}>${t}</option>`).join('');
+const nice = iso => { const [y,m,d] = iso.split('-').map(Number); return new Date(y, m-1, d).toLocaleDateString('en-US', {weekday:'short', month:'short', day:'numeric', year:'numeric'}); };
+const $ = s => document.querySelector(s);
+
+let state = {
+  hours: Object.fromEntries(DAYS.map(([k]) => [k, [['8:00 AM','6:00 PM']]])),
+  daysOff: [], specialDays: {}, daysAhead: 30
+};
+
+function load(av){
+  const hours = {};
+  for (const [k] of DAYS) {
+    let h = (av.hours || {})[k];
+    if (!h) { hours[k] = []; continue; }
+    if (!Array.isArray(h[0])) h = [h];
+    hours[k] = h.filter(b => toMin(b[0]) != null && toMin(b[1]) != null).map(b => [b[0], b[1]]);
+  }
+  state = {
+    hours,
+    daysOff: [...new Set(av.daysOff || [])].sort(),
+    specialDays: Object.fromEntries(Object.entries(av.specialDays || {}).map(([d,h]) => [d, Array.isArray(h[0]) ? h[0] : h])),
+    daysAhead: +av.daysAhead || 30
+  };
+}
+
+function render(){
+  $('#week').innerHTML = DAYS.map(([k, name]) => {
+    const blocks = state.hours[k];
+    const on = blocks.length > 0;
+    return `<div class="day" data-k="${k}">
+      <label class="dname"><input type="checkbox" class="on" ${on ? 'checked' : ''}>${name}</label>
+      <div class="blocks">${on ? blocks.map((b, i) => `<div class="block" data-i="${i}">
+          <select class="from">${opts(b[0])}</select><span>to</span><select class="to">${opts(b[1])}</select>
+          ${blocks.length > 1 ? '<button class="x rm" title="Remove">✕</button>' : ''}
+        </div>`).join('') + '<div><button class="link add">+ Add another time block</button></div>'
+        : '<div class="closed">Not working</div>'}</div>
+    </div>`;
+  }).join('');
+
+  $('#off-list').innerHTML = state.daysOff.length
+    ? state.daysOff.map(d => `<div class="item"><span>${nice(d)}</span><button class="x" data-off="${d}" title="Remove">✕</button></div>`).join('')
+    : '<div class="empty">No days off added.</div>';
+  const sp = Object.keys(state.specialDays).sort();
+  $('#sp-list').innerHTML = sp.length
+    ? sp.map(d => `<div class="item"><span>${nice(d)}: ${state.specialDays[d][0]} to ${state.specialDays[d][1]}</span><button class="x" data-sp="${d}" title="Remove">✕</button></div>`).join('')
+    : '<div class="empty">No special hours added.</div>';
+  $('#ahead').value = state.daysAhead;
+  const open = DAYS.filter(([k]) => state.hours[k].length).map(([k]) => k);
+  $('#summary').textContent = open.length ? `Open ${open.join(', ')}. ${state.daysOff.length} day${state.daysOff.length === 1 ? '' : 's'} off.` : 'No weekly days open.';
+}
+
+$('#week').addEventListener('change', e => {
+  const day = e.target.closest('.day'); if (!day) return;
+  const k = day.dataset.k;
+  if (e.target.classList.contains('on')) {
+    state.hours[k] = e.target.checked ? [['8:00 AM','6:00 PM']] : [];
+  } else {
+    const i = +e.target.closest('.block').dataset.i;
+    state.hours[k][i][e.target.classList.contains('from') ? 0 : 1] = e.target.value;
+  }
+  render();
+});
+$('#week').addEventListener('click', e => {
+  const day = e.target.closest('.day'); if (!day) return;
+  const k = day.dataset.k;
+  if (e.target.classList.contains('add')) { state.hours[k].push(['3:00 PM','6:00 PM']); render(); }
+  if (e.target.classList.contains('rm')) { state.hours[k].splice(+e.target.closest('.block').dataset.i, 1); render(); }
+});
+$('#off-add').addEventListener('click', () => {
+  const d = $('#off-date').value; if (!d) return;
+  if (!state.daysOff.includes(d)) state.daysOff.push(d);
+  state.daysOff.sort(); $('#off-date').value = ''; render();
+});
+$('#off-list').addEventListener('click', e => { const d = e.target.dataset.off; if (d) { state.daysOff = state.daysOff.filter(x => x !== d); render(); } });
+$('#sp-from').innerHTML = opts('10:00 AM'); $('#sp-to').innerHTML = opts('2:00 PM');
+$('#sp-add').addEventListener('click', () => {
+  const d = $('#sp-date').value; if (!d) return;
+  state.specialDays[d] = [$('#sp-from').value, $('#sp-to').value];
+  $('#sp-date').value = ''; render();
+});
+$('#sp-list').addEventListener('click', e => { const d = e.target.dataset.sp; if (d) { delete state.specialDays[d]; render(); } });
+$('#ahead').addEventListener('change', e => { state.daysAhead = Math.max(1, Math.min(120, +e.target.value || 30)); render(); });
+
+function problems(){
+  const bad = [];
+  for (const [k, name] of DAYS) for (const b of state.hours[k]) if (toMin(b[1]) < toMin(b[0])) bad.push(`${name}: the end time is before the start time.`);
+  for (const [d, b] of Object.entries(state.specialDays)) if (toMin(b[1]) < toMin(b[0])) bad.push(`${nice(d)}: the end time is before the start time.`);
+  return bad;
+}
+function fileText(){
+  const q = s => `'${s}'`;
+  const day = k => { const b = state.hours[k]; return !b.length ? 'null' : b.length === 1 ? `[${q(b[0][0])}, ${q(b[0][1])}]` : `[${b.map(x => `[${q(x[0])}, ${q(x[1])}]`).join(', ')}]`; };
+  const today = new Date(), todayIso = `${today.getFullYear()}-${pad(today.getMonth()+1)}-${pad(today.getDate())}`;
+  const off = state.daysOff.filter(d => d >= todayIso);
+  const sp = Object.keys(state.specialDays).filter(d => d >= todayIso).sort();
+  return `// YOUR HOURS. The booking form only shows the days and times you put here.
+// Easiest way to change this: open hours-editor.html (or
+// bluelambdetailing.com/hours-editor.html), set your hours, hit Save to website.
+//
+// Times look like '9:00 AM' or '3:30 PM' (use :00 or :30).
+// A day you don't work: null
+// Two blocks in one day: [['9:00 AM', '12:00 PM'], ['3:00 PM', '6:00 PM']]
+// The second time is the latest start time you'll take.
+
+window.AVAILABILITY = {
+  hours: {
+${DAYS.map(([k]) => `    ${k}: ${day(k)},`).join('\n')}
+  },
+
+  // Dates you can't work. Example: daysOff: ['2026-12-25', '2026-12-31'],
+  daysOff: [${off.map(q).join(', ')}],
+
+  // Different hours for one date. These beat the weekly hours.
+  // Example: specialDays: { '2026-12-27': ['10:00 AM', '2:00 PM'] },
+  specialDays: {${sp.length ? '\n' + sp.map(d => `    '${d}': [${q(state.specialDays[d][0])}, ${q(state.specialDays[d][1])}],`).join('\n') + '\n  ' : ''}},
+
+  // How many days ahead people can book
+  daysAhead: ${state.daysAhead},
+};
+`;
+}
+function ready(){
+  const bad = problems();
+  if (bad.length) { alert('Fix these first:\n\n' + bad.join('\n')); return false; }
+  return true;
+}
+$('#dl').addEventListener('click', () => {
+  if (!ready()) return;
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([fileText()], {type:'text/javascript'}));
+  a.download = 'availability.js'; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+});
+
+/* GitHub connection: key stays in this browser only */
+const GH_KEY = 'bluelamb-github';
+let gh = null;
+try { gh = JSON.parse(localStorage.getItem(GH_KEY)); } catch {}
+const ghMsg = (t, ok) => { $('#gh-msg').textContent = t; $('#gh-msg').className = 'msg ' + (ok ? 'ok' : t ? 'bad' : ''); };
+function ghShow(){
+  $('#gh-on').hidden = !gh; $('#gh-off').hidden = !!gh;
+  if (gh) $('#gh-who').textContent = `Connected to ${gh.user}/${gh.repo}`;
+}
+async function ghApi(method, body){
+  const r = await fetch(`https://api.github.com/repos/${encodeURIComponent(gh.user)}/${encodeURIComponent(gh.repo)}/contents/availability.js`, {
+    method, cache: 'no-store',
+    headers: {Authorization: `Bearer ${gh.key}`, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', ...(body ? {'Content-Type': 'application/json'} : {})},
+    body: body ? JSON.stringify(body) : undefined
+  });
+  if (!r.ok) {
+    const why = r.status === 401 ? "GitHub didn't accept the key. It may be typed wrong or expired."
+      : r.status === 404 ? "Couldn't find availability.js in that repository. Check the username and repository name, and that the key was made for that repository."
+      : r.status === 403 ? 'The key needs Contents set to Read and write.'
+      : r.status === 409 ? 'GitHub was busy. Try saving again.'
+      : `GitHub said no (error ${r.status}).`;
+    throw new Error(why);
+  }
+  return r.json();
+}
+const fromB64 = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g, '')), c => c.charCodeAt(0)));
+const toB64 = s => { let b = ''; for (const x of new TextEncoder().encode(s)) b += String.fromCharCode(x); return btoa(b); };
+function readFile(text){ const win = {}; new Function('window', text)(win); if (!win.AVAILABILITY) throw 0; return win.AVAILABILITY; }
+
+$('#gh-connect').addEventListener('click', async () => {
+  const user = $('#gh-user').value.trim(), repo = $('#gh-repo').value.trim(), key = $('#gh-key').value.trim();
+  if (!user || !repo || !key) return ghMsg('Fill in all three boxes.');
+  gh = {user, repo, key};
+  $('#gh-connect').disabled = true; ghMsg('Checking…', true);
+  try {
+    const f = await ghApi('GET');
+    load(readFile(fromB64(f.content)));
+    localStorage.setItem(GH_KEY, JSON.stringify(gh));
+    $('#gh-key').value = '';
+    ghShow(); render();
+    ghMsg('Connected. Loaded the hours saved on GitHub.', true);
+    $('#status').textContent = 'Loaded the hours saved on GitHub.';
+  } catch (err) { gh = null; ghMsg(err.message || "Couldn't read the file on GitHub."); }
+  $('#gh-connect').disabled = false;
+});
+$('#gh-forget').addEventListener('click', () => { localStorage.removeItem(GH_KEY); gh = null; ghShow(); ghMsg(''); });
+$('#save').addEventListener('click', async () => {
+  if (!gh) { $('#gh').scrollIntoView({behavior: 'smooth'}); return ghMsg('Connect to GitHub first (one time), or use Download file.'); }
+  if (!ready()) return;
+  const btn = $('#save'); btn.disabled = true; btn.textContent = 'Saving…';
+  try {
+    const cur = await ghApi('GET');
+    await ghApi('PUT', {message: 'Update hours', content: toB64(fileText()), sha: cur.sha});
+    btn.textContent = 'Saved ✓';
+    ghMsg('Saved! Your booking form shows the new hours in about a minute.', true);
+  } catch (err) {
+    btn.textContent = 'Save to website';
+    ghMsg((err.message || "Couldn't save.") + ' You can still use Download file and upload it yourself.');
+  }
+  btn.disabled = false;
+  setTimeout(() => { if (btn.textContent === 'Saved ✓') btn.textContent = 'Save to website'; }, 3000);
+});
+ghShow();
+
+/* start from the hours already on your site */
+(async () => {
+  try {
+    if (gh) {
+      load(readFile(fromB64((await ghApi('GET')).content)));
+      $('#status').textContent = 'Loaded the hours saved on GitHub.';
+    } else {
+      const r = await fetch('https://bluelambdetailing.com/availability.js?t=' + Date.now(), {cache:'no-store'});
+      if (!r.ok) throw 0;
+      load(readFile(await r.text()));
+      $('#status').textContent = 'Loaded the hours that are on your site right now.';
+    }
+  } catch {
+    $('#status').textContent = "Couldn't load your site's hours (no internet?), so this starts at every day 8:00 AM to 6:00 PM.";
+  }
+  render();
+})();
+render();
+</script>
+</body>
+</html>
