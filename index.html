@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Blue Lamb Detailing</title>
 <meta name="claude:search" content="A one-page website for Blue Lamb Detailing, a local car detailing and car photography service. Visitors scroll past a large blue supercar drawing that rolls with the page, a list of services, how booking works, and a call or text section. It looks like a clean, white automotive landing page with bold condensed type and a deep blue band.">
-<link rel="preload" href="fonts/saira-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="saira-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="manrope.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face{font-family:"Saira Condensed";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/saira-condensed-600.woff2) format("woff2")}
-@font-face{font-family:"Saira Condensed";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/saira-condensed-700.woff2) format("woff2")}
-@font-face{font-family:"Saira Condensed";font-style:normal;font-weight:800;font-display:swap;src:url(fonts/saira-condensed-800.woff2) format("woff2")}
-@font-face{font-family:"Manrope";font-style:normal;font-weight:200 800;font-display:swap;src:url(fonts/manrope.woff2) format("woff2")}
+@font-face{font-family:"Saira Condensed";font-style:normal;font-weight:600;font-display:swap;src:url(saira-condensed-600.woff2) format("woff2")}
+@font-face{font-family:"Saira Condensed";font-style:normal;font-weight:700;font-display:swap;src:url(saira-condensed-700.woff2) format("woff2")}
+@font-face{font-family:"Saira Condensed";font-style:normal;font-weight:800;font-display:swap;src:url(saira-condensed-800.woff2) format("woff2")}
+@font-face{font-family:"Manrope";font-style:normal;font-weight:200 800;font-display:swap;src:url(manrope.woff2) format("woff2")}
 </style>
 <style>
 :root{color-scheme:light;--bg:#fff;--soft:#f1f2f4;--ink:#0d0f14;--mute:#5d6370;--line:#e2e4e8;--blue:#1446ff;--deep:#0a1f8f;--night:#0b0c10}
@@ -151,6 +151,7 @@ input[type=date],select{color-scheme:dark}
 body.emailmode .email-only{display:flex}
 body.emailmode label.email-only{display:grid}
 .sendrow{display:flex;flex-wrap:wrap;gap:10px}
+body.emailmode .text-only{display:none}
 input:focus,select:focus,textarea:focus{outline:none;border-color:#7f9bff}
 .out{display:none;border:1px solid #2b2e38;padding:18px;background:#15171d}
 .out.open{display:block}
@@ -370,9 +371,9 @@ nav .gal{color:var(--ink)!important;font-weight:600}
     <div class="ghost" id="ghost">Blue Lamb</div>
     <div class="scar" id="scar">
       <div class="sshadow"></div><i class="cs f"></i><i class="cs r"></i>
-      <img class="body" src="img/huracan-side.png" alt="Blue Lamborghini Huracán, side view" width="1728" height="558">
-      <div class="whl f"><span><img class="spin" src="img/wheel-front.png" alt=""><img class="cal" src="img/caliper-front.png" alt=""></span></div>
-      <div class="whl r"><span><img class="spin" src="img/wheel-rear.png" alt=""><img class="cal" src="img/caliper-rear.png" alt=""></span></div>
+      <img class="body" src="huracan-side.png" alt="Blue Lamborghini Huracán, side view" width="1728" height="558">
+      <div class="whl f"><span><img class="spin" src="wheel-front.png" alt=""><img class="cal" src="caliper-front.png" alt=""></span></div>
+      <div class="whl r"><span><img class="spin" src="wheel-rear.png" alt=""><img class="cal" src="caliper-rear.png" alt=""></span></div>
     </div>
   </div>
 
@@ -403,7 +404,7 @@ nav .gal{color:var(--ink)!important;font-weight:600}
   <div class="wrap">
     <a class="tz" href="#work" aria-label="Open the gallery">
       <span class="tz-text"><h2>Gallery</h2><span>Cars I've washed and photos from @aguptacam</span><b>View gallery →</b></span>
-      <span class="tz-pics"><img src="img/huracan-night.jpg" alt="" loading="lazy"><img src="img/ig/ig2.jpg" alt="" loading="lazy"><img src="img/gallardo.jpg" alt="" loading="lazy"></span>
+      <span class="tz-pics"><img src="huracan-night.jpg" alt="" loading="lazy"><img src="ig2.jpg" alt="" loading="lazy"><img src="gallardo.jpg" alt="" loading="lazy"></span>
     </a>
   </div>
 </section>
@@ -465,7 +466,7 @@ nav .gal{color:var(--ink)!important;font-weight:600}
           <label>Address or area<input id="f-where" name="where" autocomplete="street-address" placeholder="Where the car will be"></label>
         </div>
         <label>Anything bothering you?<textarea id="f-note" name="notes" placeholder="Pet hair, stains, smells, dusty dash…"></textarea></label>
-        <div class="sendrow"><button class="btn" type="submit" id="sendbtn">Text my booking</button><button class="btn line email-only" type="button" id="textbtn">Text it instead</button></div>
+        <div class="sendrow"><button class="btn" type="submit" id="sendbtn">Text my booking</button><button class="btn line text-only" type="button" id="mailbtn">Email my booking</button><button class="btn line email-only" type="button" id="textbtn">Text it instead</button></div>
         <div class="out" id="out" aria-live="polite">
           <span id="out-head">Your text app should open with this message. Hit send and I'll confirm the time.</span>
           <pre id="msg"></pre>
@@ -485,13 +486,13 @@ nav .gal{color:var(--ink)!important;font-weight:600}
 
     <h3 class="wsec">Detailing</h3>
     <div class="wgrid">
-      <figure class="ph tall"><img src="img/huracan-wash.jpg" alt="Blue Lamborghini Huracán covered in foam" loading="lazy"><figcaption>Huracán, foam wash</figcaption></figure>
-      <figure class="ph"><img src="img/huracan-night.jpg" alt="Lamborghini Huracán at night with blue underglow" loading="lazy"><figcaption>Huracán, after dark</figcaption></figure>
-      <figure class="ph"><img src="img/gallardo.jpg" alt="Blue Lamborghini Gallardo Spyder" loading="lazy" style="object-position:50% 65%"><figcaption>Gallardo Spyder</figcaption></figure>
+      <figure class="ph tall"><img src="huracan-wash.jpg" alt="Blue Lamborghini Huracán covered in foam" loading="lazy"><figcaption>Huracán, foam wash</figcaption></figure>
+      <figure class="ph"><img src="huracan-night.jpg" alt="Lamborghini Huracán at night with blue underglow" loading="lazy"><figcaption>Huracán, after dark</figcaption></figure>
+      <figure class="ph"><img src="gallardo.jpg" alt="Blue Lamborghini Gallardo Spyder" loading="lazy" style="object-position:50% 65%"><figcaption>Gallardo Spyder</figcaption></figure>
     </div>
 
     <div class="ighead"><h3 class="wsec">Photography</h3><a class="btn line" href="https://www.instagram.com/aguptacam/">@aguptacam on Instagram</a></div>
-    <div class="iggrid"><figure class="ph"><img src="img/ig/ig1.jpg" alt="Car photo by @aguptacam" loading="lazy"></figure><figure class="ph wide"><img src="img/ig/ig2.jpg" alt="Car photo by @aguptacam" loading="lazy"></figure><figure class="ph"><img src="img/ig/ig3.jpg" alt="Car photo by @aguptacam" loading="lazy"></figure><figure class="ph wide"><img src="img/ig/ig4.jpg" alt="Car photo by @aguptacam" loading="lazy"></figure><figure class="ph"><img src="img/ig/ig5.jpg" alt="Car photo by @aguptacam" loading="lazy"></figure></div>
+    <div class="iggrid"><figure class="ph"><img src="ig1.jpg" alt="Car photo by @aguptacam" loading="lazy"></figure><figure class="ph wide"><img src="ig2.jpg" alt="Car photo by @aguptacam" loading="lazy"></figure><figure class="ph"><img src="ig3.jpg" alt="Car photo by @aguptacam" loading="lazy"></figure><figure class="ph wide"><img src="ig4.jpg" alt="Car photo by @aguptacam" loading="lazy"></figure><figure class="ph"><img src="ig5.jpg" alt="Car photo by @aguptacam" loading="lazy"></figure></div>
   </div>
 </section>
 
@@ -566,8 +567,13 @@ for (let h = 8; h <= 18; h++) for (const m of [0,30]) {
 }
 $('#f-time').innerHTML = slots.map(t => `<option>${t}</option>`).join('');
 const smsLink = body => `sms:+15125889811${/iPhone|iPad|iPod|Mac/.test(navigator.userAgent) ? '&' : '?'}body=${encodeURIComponent(body)}`;
-const bookUrl = /^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec/.test(window.BOOKING_URL || '') ? window.BOOKING_URL : '';
-const emailMode = !!bookUrl || document.documentElement.dataset.forms === 'netlify';
+/* booking emails go here */
+const BOOK_EMAIL = 'agsawesome101@gmail.com';
+const BOOK_CC = 'bluelambdetailing@gmail.com';
+const mailLink = body => `mailto:${BOOK_EMAIL}?cc=${BOOK_CC}&subject=${encodeURIComponent('Booking request')}&body=${encodeURIComponent(body)}`;
+if (!BOOK_EMAIL) $('#mailbtn').remove();
+else $('.lower p').textContent = 'Fill this out and pick text or email. Your phone opens it with everything already written. Just hit send.';
+const emailMode = document.documentElement.dataset.forms === 'netlify';
 if (emailMode) {
   document.body.classList.add('emailmode');
   $('#sendbtn').textContent = 'Send booking';
@@ -596,13 +602,24 @@ function buildMsg(){
 }
 function openText(){
   const body = buildMsg();
-  $('#out-head').textContent = "Your text app should open with this message. Hit send and I'll confirm the time.";
+  showOut(body, "Your text app should open with this message. Hit send and I'll confirm the time.",
+    smsLink(body), 'Open text again', 'On a computer? Copy it and text it to (512) 588-9811.');
+  location.href = smsLink(body);
+}
+function openMail(){
+  const body = buildMsg();
+  showOut(body, "Your email app should open with this message. Hit send and I'll get back to you.",
+    mailLink(body), 'Open email again', `No email app? Copy it and email it to ${BOOK_EMAIL}.`);
+  location.href = mailLink(body);
+}
+function showOut(body, head, link, again, note){
+  $('#out-head').textContent = head;
   $('#msg').textContent = body;
-  $('#resend').href = smsLink(body);
+  $('#resend').href = link; $('#resend').textContent = again;
+  $('#out small').textContent = note;
   $('.outbtns').hidden = false; $('#out small').hidden = false;
   $('#out').classList.add('open');
   $('#copy').textContent = 'Copy message';
-  location.href = smsLink(body);
 }
 $('#form').addEventListener('submit', async e => {
   e.preventDefault();
@@ -615,13 +632,8 @@ $('#form').addEventListener('submit', async e => {
   }
   const btn = $('#sendbtn'); btn.disabled = true; btn.textContent = 'Sending…';
   try {
-    const body = new URLSearchParams(new FormData($('#form'))).toString();
-    if (bookUrl) {
-      await fetch(bookUrl, {method:'POST', mode:'no-cors', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body});
-    } else {
-      const r = await fetch('/', {method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body});
-      if (!r.ok) throw new Error(r.status);
-    }
+    const r = await fetch('/', {method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:new URLSearchParams(new FormData($('#form'))).toString()});
+    if (!r.ok) throw new Error(r.status);
     $('#out-head').textContent = "Got it! Your booking was sent. I'll text you back to confirm the time.";
     $('#msg').textContent = ''; $('.outbtns').hidden = true; $('#out small').hidden = true;
     $('#form').reset(); btn.textContent = 'Sent';
@@ -634,6 +646,7 @@ $('#form').addEventListener('submit', async e => {
   $('#out').classList.add('open');
 });
 $('#textbtn').addEventListener('click', openText);
+$('#mailbtn')?.addEventListener('click', openMail);
 $('#copy').addEventListener('click', async () => {
   try { await navigator.clipboard.writeText($('#msg').textContent); $('#copy').textContent = 'Copied'; }
   catch { $('#copy').textContent = 'Select the text above to copy'; }
