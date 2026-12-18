@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Blue Lamb Detailing</title>
+<script src="availability.js"></script>
 <meta name="claude:search" content="A one-page website for Blue Lamb Detailing, a local car detailing and car photography service. Visitors scroll past a large blue supercar drawing that rolls with the page, a list of services, how booking works, and a call or text section. It looks like a clean, white automotive landing page with bold condensed type and a deep blue band.">
 <link rel="preload" href="saira-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="manrope.woff2" as="font" type="font/woff2" crossorigin>
@@ -267,9 +268,9 @@ html{scroll-padding-top:100px}
 }
 @media(max-width:560px){
   .menu{grid-template-columns:minmax(0,1fr)}
-  .tabs{flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1 * clamp(18px,4vw,40px));padding:4px clamp(18px,4vw,40px) 8px;scrollbar-width:none}
+  .tabs{position:relative;flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1 * clamp(18px,4vw,40px));padding:4px clamp(18px,4vw,40px) 8px;scrollbar-width:none}
   .tabs::-webkit-scrollbar{display:none}
-  .tab{flex:none;scroll-snap-align:start;flex-direction:column;align-items:flex-start;gap:6px;padding:14px 18px;background:rgba(255,255,255,.1)}
+  .tab{flex:none;scroll-snap-align:center;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;padding:14px 20px;background:rgba(255,255,255,.1)}
   .tab .tn{font-size:24px}
   .tab[aria-selected=true]{transform:none}
   .panel{position:static;min-height:0}
@@ -459,7 +460,7 @@ nav .gal{color:var(--ink)!important;font-weight:600}
         <label class="email-only">Your phone number<input id="f-phone" name="phone" type="tel" autocomplete="tel" placeholder="So I can text you back"></label>
         <div class="two">
           <label>Service<select id="f-svc" name="service"></select></label>
-          <label>Day<input id="f-date" name="day" type="date"></label>
+          <label>Day<select id="f-date" name="day"></select></label>
         </div>
         <div class="two">
           <label>Time<select id="f-time" name="time"></select></label>
@@ -470,7 +471,7 @@ nav .gal{color:var(--ink)!important;font-weight:600}
         <div class="out" id="out" aria-live="polite">
           <span id="out-head">Your text app should open with this message. Hit send and I'll confirm the time.</span>
           <pre id="msg"></pre>
-          <div class="outbtns"><a class="btn" id="resend" href="#">Open text again</a><button class="btn line" type="button" id="copy">Copy message</button></div>
+          <div class="outbtns"><a class="btn webmail" id="gmail" href="#" target="_blank" rel="noopener">Open in Gmail</a><a class="btn line webmail" id="outlook" href="#" target="_blank" rel="noopener">Open in Outlook</a><a class="btn" id="resend" href="#">Open text again</a><button class="btn line" type="button" id="copy">Copy message</button></div>
           <small>On a computer? Copy it and text it to (512) 588-9811.</small>
         </div>
       </form>
@@ -536,10 +537,16 @@ $('#strip').innerHTML = strip.map(s=>`<div><svg viewBox="0 0 24 24" fill="none" 
 const tabs = $('#tabs'), panel = $('#panel');
 tabs.innerHTML = services.map((s,i)=>`<button class="tab" role="tab" id="tab-${i}" aria-selected="false" data-i="${i}"><span class="tn">${s.t}</span><span class="tp">${s.p}</span></button>`).join('');
 const check = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+/* on phones, slide the chosen bubble to the middle */
+function centerTab(t){
+  if (tabs.scrollWidth <= tabs.clientWidth) return;
+  tabs.scrollTo({left: t.offsetLeft - (tabs.clientWidth - t.offsetWidth) / 2, behavior: 'smooth'});
+}
 function pick(i, focus){
   const s = services[i];
   tabs.querySelectorAll('.tab').forEach((t,k)=>{ t.setAttribute('aria-selected', k===i); t.tabIndex = k===i ? 0 : -1; });
-  if(focus) tabs.children[i].focus();
+  if(focus) tabs.children[i].focus({preventScroll:true});
+  centerTab(tabs.children[i]);
   panel.setAttribute('aria-labelledby','tab-'+i);
   panel.innerHTML = `<div class="pin"><div class="top"><span class="pprice">${s.p}</span></div><h3>${s.t}</h3><p class="desc">${s.d}</p><ul>${s.l.map(x=>`<li><i>${check}</i>${x}</li>`).join('')}</ul><div class="foot"><a class="btn" href="#contact">Book ${s.t.toLowerCase()}</a><span>Flexible pricing, just ask.</span></div></div>`;
   const f = $('#f-svc'); if(f) f.value = s.t;
@@ -558,14 +565,41 @@ pick(0);
 
 /* booking form: date + time pickers, opens a pre-written text */
 const pad = n => String(n).padStart(2,'0');
-const today = new Date();
-$('#f-date').min = `${today.getFullYear()}-${pad(today.getMonth()+1)}-${pad(today.getDate())}`;
-const slots = ['Any time'];
-for (let h = 8; h <= 18; h++) for (const m of [0,30]) {
-  if (h === 18 && m === 30) break;
-  slots.push(`${h % 12 || 12}:${pad(m)} ${h < 12 ? 'AM' : 'PM'}`);
+/* open days and times come from availability.js */
+const AV = window.AVAILABILITY || {hours:{Sun:['8:00 AM','6:00 PM'],Mon:['8:00 AM','6:00 PM'],Tue:['8:00 AM','6:00 PM'],Wed:['8:00 AM','6:00 PM'],Thu:['8:00 AM','6:00 PM'],Fri:['8:00 AM','6:00 PM'],Sat:['8:00 AM','6:00 PM']}};
+const WEEKDAYS = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const isoDay = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const toMin = t => { const m = /^(\d{1,2}):(\d{2})\s*(AM|PM)$/i.exec(String(t).trim()); if (!m) return null; return (+m[1] % 12 + (/pm/i.test(m[3]) ? 12 : 0)) * 60 + +m[2]; };
+const fmtMin = n => `${Math.floor(n/60) % 12 || 12}:${pad(n % 60)} ${n < 720 ? 'AM' : 'PM'}`;
+function slotsFor(d){
+  const key = isoDay(d);
+  if ((AV.daysOff || []).includes(key)) return [];
+  let hrs = AV.specialDays && key in AV.specialDays ? AV.specialDays[key] : (AV.hours || {})[WEEKDAYS[d.getDay()]];
+  if (!hrs) return [];
+  if (!Array.isArray(hrs[0])) hrs = [hrs];
+  const now = new Date(), soon = isoDay(now) === key ? now.getHours()*60 + now.getMinutes() + 60 : -1, out = [];
+  for (const [a, b] of hrs) {
+    const s = toMin(a), e = toMin(b);
+    if (s == null || e == null) continue;
+    for (let t = Math.ceil(s/30)*30; t <= e; t += 30) if (t >= soon && !out.includes(fmtMin(t))) out.push(fmtMin(t));
+  }
+  return out.sort((x, y) => toMin(x) - toMin(y));
 }
-$('#f-time').innerHTML = slots.map(t => `<option>${t}</option>`).join('');
+const openDays = [];
+for (let i = 0, d = new Date(); i < (AV.daysAhead || 30); i++, d.setDate(d.getDate() + 1)) {
+  const s = slotsFor(d);
+  if (s.length) openDays.push({key: isoDay(d), label: d.toLocaleDateString('en-US', {weekday:'short', month:'short', day:'numeric'}), slots: s});
+}
+$('#f-date').innerHTML = openDays.length
+  ? '<option value="">Pick a day</option>' + openDays.map(o => `<option value="${o.key}">${o.label}</option>`).join('')
+  : '<option value="">No open days right now, text me</option>';
+function fillTimes(){
+  const day = openDays.find(o => o.key === $('#f-date').value);
+  $('#f-time').innerHTML = '<option value="Any time">Any time</option>' + (day ? day.slots.map(t => `<option>${t}</option>`).join('') : '');
+}
+$('#f-date').addEventListener('change', fillTimes);
+$('#form').addEventListener('reset', () => setTimeout(fillTimes));
+fillTimes();
 const smsLink = body => `sms:+15125889811${/iPhone|iPad|iPod|Mac/.test(navigator.userAgent) ? '&' : '?'}body=${encodeURIComponent(body)}`;
 /* booking emails go here */
 const BOOK_EMAIL = 'agsawesome101@gmail.com';
@@ -606,13 +640,25 @@ function openText(){
     smsLink(body), 'Open text again', 'On a computer? Copy it and text it to (512) 588-9811.');
   location.href = smsLink(body);
 }
+const isPhone = /Android|iPhone|iPad|iPod/.test(navigator.userAgent) || (/Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
 function openMail(){
-  const body = buildMsg();
-  showOut(body, "Your email app should open with this message. Hit send and I'll get back to you.",
-    mailLink(body), 'Open email again', `No email app? Copy it and email it to ${BOOK_EMAIL}.`);
-  location.href = mailLink(body);
+  const body = buildMsg(), q = encodeURIComponent, subj = 'Booking request';
+  if (isPhone) {
+    showOut(body, "Your email app should open with this message. Hit send and I'll get back to you.",
+      mailLink(body), 'Open email again', `No email app? Copy it and email it to ${BOOK_EMAIL}.`);
+    location.href = mailLink(body);
+    return;
+  }
+  showOut(body, 'Pick how you want to email it. Your booking is already filled in, just hit send.',
+    mailLink(body), 'Mail app', `Or copy it and email it to ${BOOK_EMAIL}.`);
+  $('#gmail').href = `https://mail.google.com/mail/?view=cm&fs=1&to=${q(BOOK_EMAIL)}&cc=${q(BOOK_CC)}&su=${q(subj)}&body=${q(body)}`;
+  $('#outlook').href = `https://outlook.live.com/mail/0/deeplink/compose?to=${q(BOOK_EMAIL)}&cc=${q(BOOK_CC)}&subject=${q(subj)}&body=${q(body)}`;
+  $('#resend').className = 'btn line';
+  document.querySelectorAll('.webmail').forEach(a => a.hidden = false);
 }
 function showOut(body, head, link, again, note){
+  document.querySelectorAll('.webmail').forEach(a => a.hidden = true);
+  $('#resend').className = 'btn';
   $('#out-head').textContent = head;
   $('#msg').textContent = body;
   $('#resend').href = link; $('#resend').textContent = again;
