@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blue Lamb Detailing</title>
+<meta name="claude:search" content="A one-page website for Blue Lamb Detailing, a local car detailing and car photography service. Visitors scroll past a large blue supercar drawing that rolls with the page, a list of services, how booking works, and a call or text section. It looks like a clean, white automotive landing page with bold condensed type and a deep blue band.">
+<link rel="preload" href="fonts/saira-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Saira Condensed";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/saira-condensed-600.woff2) format("woff2")}
+@font-face{font-family:"Saira Condensed";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/saira-condensed-700.woff2) format("woff2")}
+@font-face{font-family:"Saira Condensed";font-style:normal;font-weight:800;font-display:swap;src:url(fonts/saira-condensed-800.woff2) format("woff2")}
+@font-face{font-family:"Manrope";font-style:normal;font-weight:200 800;font-display:swap;src:url(fonts/manrope.woff2) format("woff2")}
+</style>
+<style>
+:root{color-scheme:light;--bg:#fff;--soft:#f1f2f4;--ink:#0d0f14;--mute:#5d6370;--line:#e2e4e8;--blue:#1446ff;--deep:#0a1f8f;--night:#0b0c10}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Saira Condensed",Manrope,sans-serif;font-weight:800;line-height:.95;margin:0;letter-spacing:-.01em}
+a{color:inherit}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;font:600 17px Manrope,sans-serif;text-decoration:none;border:2px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.btn:hover{background:var(--blue);border-color:var(--blue)}
+.btn.line{background:transparent;color:var(--ink)}
+.btn.line:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn svg{width:18px;height:18px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+
+/* nav */
+nav{position:fixed;inset:0 0 auto;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .3s}
+nav.on{border-color:var(--line)}
+nav .wrap{height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font:800 26px/1 "Saira Condensed",sans-serif;text-decoration:none;letter-spacing:.01em}
+.logo span{color:var(--blue)}
+nav .links{display:flex;gap:28px;align-items:center;white-space:nowrap}
+nav .btn{min-height:44px;padding:0 18px}
+.logo{white-space:nowrap}
+nav .links a{text-decoration:none;font-weight:500;color:var(--mute)}
+nav .links a:hover{color:var(--ink)}
+nav .tel{font-weight:600;color:var(--ink)!important}
+@media(max-width:960px){nav .links a:not(.tel):not(.btn):not(.gal){display:none}}
+@media(max-width:520px){nav .tel{display:none}.logo{font-size:22px}}
+
+/* hero */
+.hero{padding-top:72px;position:relative;overflow:hidden}
+.hero .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;padding-top:clamp(40px,7vw,90px);align-items:end}
+.hero h1{font-size:clamp(56px,8.4vw,120px);text-transform:uppercase}
+.hero h1 .ln{display:block;overflow:hidden}
+.hero h1 .ln b{display:block;font-weight:800;transform:translateY(100%);animation:rise .9s cubic-bezier(.2,.75,.2,1) forwards}
+.hero h1 .ln:nth-child(2) b{animation-delay:.1s;color:var(--blue)}
+@keyframes rise{to{transform:none}}
+.hero .intro{max-width:460px;justify-self:end;padding-bottom:10px}
+.hero .intro p{font-size:19px;color:var(--mute);margin-bottom:26px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+@media(max-width:860px){.hero .top{grid-template-columns:minmax(0,1fr)}.hero .intro{justify-self:start}}
+.show{position:relative;height:clamp(240px,40vw,520px);margin-top:10px}
+.ghost{position:absolute;left:50%;top:6%;white-space:nowrap;font:800 clamp(90px,18vw,280px)/1 "Saira Condensed",sans-serif;text-transform:uppercase;color:var(--soft);transform:translateX(-50%);will-change:transform;user-select:none;pointer-events:none}
+.car{position:absolute;left:50%;bottom:0;width:min(92vw,1060px);transform:translateX(-50%);will-change:transform}
+.car svg{display:block;width:100%;height:auto}
+.car .wheel{transform-box:fill-box;transform-origin:center}
+.strip{border-top:1px solid var(--line);margin-top:20px}
+.strip .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.strip div{padding:22px 0;display:flex;gap:12px;align-items:center;font-weight:500}
+.strip div+div{padding-left:22px;border-left:1px solid var(--line)}
+.strip svg{width:22px;height:22px;color:var(--blue);flex:none}
+@media(max-width:860px){.strip .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.strip div:nth-child(3){padding-left:0;border-left:0}.strip div:nth-child(n+3){border-top:1px solid var(--line)}}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.75,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+section{padding:clamp(80px,11vw,140px) 0}
+.eyebrow{display:block;font-weight:600;color:var(--blue);margin-bottom:14px}
+h2{font-size:clamp(44px,6vw,84px);text-transform:uppercase}
+
+/* services band */
+.svc{background:var(--blue);color:#fff}
+.svc .eyebrow{color:#b9c7ff}
+.svc .head{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:50px}
+.svc .head p{max-width:420px;color:#dbe2ff}
+.row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.6fr) auto;gap:30px;align-items:center;padding:30px 0;border-top:1px solid rgba(255,255,255,.28)}
+.row:last-child{border-bottom:1px solid rgba(255,255,255,.28)}
+.row h3{font-size:clamp(34px,4vw,52px);text-transform:uppercase;transition:transform .35s}
+.row:hover h3{transform:translateX(10px)}
+.row p{color:#dbe2ff}
+.row a{color:#fff;font-weight:600;text-decoration:none;border-bottom:2px solid #fff;padding-bottom:2px;white-space:nowrap}
+@media(max-width:760px){.row{grid-template-columns:minmax(0,1fr);gap:10px}}
+.price{margin-top:40px;display:flex;gap:16px;align-items:center;font-size:19px}
+.price strong{font:800 30px/1 "Saira Condensed",sans-serif;text-transform:uppercase}
+
+/* why */
+.why .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,60px);margin-top:56px}
+.why .cols div{border-top:3px solid var(--ink);padding-top:22px}
+.why h3{font-size:42px;text-transform:uppercase;margin-bottom:12px}
+.why .cols p{color:var(--mute)}
+@media(max-width:760px){.why .cols{grid-template-columns:minmax(0,1fr)}}
+
+/* steps */
+.steps{background:var(--soft)}
+.steps .grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:60px}
+@media(max-width:860px){.steps .grid{grid-template-columns:minmax(0,1fr)}}
+.steps .sticky{position:sticky;top:120px;align-self:start}
+.steps .sticky p{color:var(--mute);margin-top:18px;max-width:380px}
+.tl{position:relative;padding-left:46px}
+.tl .rail{position:absolute;left:11px;top:8px;bottom:8px;width:3px;background:var(--line)}
+.tl .rail i{position:absolute;inset:0;background:var(--blue);transform-origin:top;transform:scaleY(0)}
+.st{position:relative;padding-bottom:56px}
+.st:last-child{padding-bottom:0}
+.st::before{content:"";position:absolute;left:-46px;top:6px;width:25px;height:25px;border-radius:50%;background:#fff;border:3px solid var(--line);transition:border-color .4s,background .4s}
+.st.on::before{border-color:var(--blue);background:var(--blue);box-shadow:inset 0 0 0 4px #fff}
+.st h3{font-size:36px;text-transform:uppercase;margin-bottom:8px}
+.st p{color:var(--mute);max-width:520px}
+
+/* about */
+.about .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,6vw,90px);align-items:start}
+.about .big{font:700 clamp(30px,3.6vw,46px)/1.1 "Saira Condensed",sans-serif}
+.about .big span{color:var(--blue)}
+.about .body p{color:var(--mute);margin-bottom:18px}
+.about .body p:last-child{margin:0}
+@media(max-width:860px){.about .grid{grid-template-columns:minmax(0,1fr)}}
+
+/* contact */
+.contact{background:var(--night);color:#fff;overflow:hidden;position:relative}
+.contact .eyebrow{color:#7f9bff}
+.contact .num{font-size:clamp(48px,7vw,96px);text-transform:uppercase;margin-bottom:20px}
+.contact .reach{color:#a5a9b5;font-size:19px;max-width:520px;margin-bottom:28px}
+.contact .reach a{color:#fff;text-decoration:none;border-bottom:1px solid #555a68}
+.contact .cta{display:flex;gap:12px;flex-wrap:wrap}
+.contact .btn{background:#fff;color:var(--night);border-color:#fff}
+.contact .btn:hover{background:var(--blue);color:#fff;border-color:var(--blue)}
+.contact .btn.line{background:transparent;color:#fff;border-color:#3a3d48}
+.contact .btn.line:hover{border-color:#fff}
+.contact .lower{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:56px;margin-top:80px;padding-top:60px;border-top:1px solid #23252d}
+@media(max-width:860px){.contact .lower{grid-template-columns:minmax(0,1fr)}}
+.contact .lower h3{font-size:40px;text-transform:uppercase;margin-bottom:12px}
+.contact .lower p{color:#a5a9b5}
+form{display:grid;gap:14px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:520px){.two{grid-template-columns:minmax(0,1fr)}}
+label{display:grid;gap:6px;font-size:15px;color:#a5a9b5}
+input,select,textarea{font:16px Manrope,sans-serif;color:#fff;background:#15171d;border:1px solid #2b2e38;padding:12px 14px;min-height:50px;width:100%;border-radius:0}
+textarea{min-height:100px;resize:vertical}
+input[type=date],select{color-scheme:dark}
+.outbtns{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:10px}
+.out small{color:#8d93a3}
+.hp{position:absolute;left:-9999px}
+.email-only{display:none}
+body.emailmode .email-only{display:flex}
+body.emailmode label.email-only{display:grid}
+.sendrow{display:flex;flex-wrap:wrap;gap:10px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#7f9bff}
+.out{display:none;border:1px solid #2b2e38;padding:18px;background:#15171d}
+.out.open{display:block}
+.out pre{white-space:pre-wrap;font:15px/1.5 Manrope,sans-serif;color:#dfe3ee;margin:8px 0 14px}
+footer{background:var(--night);color:#7d8190;border-top:1px solid #23252d;padding:28px 0;font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer .logo{color:#fff;font-size:22px}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .hero h1 .ln b{transform:none}
+  .rv{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
+
+/* ---- softer, comfier pass ---- */
+:root{--bg:#f7f6f3;--soft:#ecebe7;--ink:#16181d;--mute:#62666f;--line:#e3e1dc;--card:#fff}
+body{line-height:1.65}
+.btn{border-radius:14px;border-width:0;min-height:52px;padding:0 24px;box-shadow:0 1px 0 rgba(0,0,0,.04)}
+.btn:hover{transform:translateY(-1px)}
+.btn.line{box-shadow:inset 0 0 0 1.5px #c9c7c1}
+.btn.line:hover{box-shadow:none}
+.btn{transition:background .2s,color .2s,transform .2s,box-shadow .2s}
+
+nav{background:transparent;backdrop-filter:none;border:0;padding-top:12px}
+nav .wrap{height:auto}
+nav .bar{display:flex;align-items:center;justify-content:space-between;gap:20px;height:64px;padding:0 8px 0 14px;background:rgba(255,255,255,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:18px;transition:box-shadow .3s}
+nav.on .bar{box-shadow:0 8px 30px -12px rgba(20,24,40,.18)}
+.logo{display:flex;align-items:center;gap:10px;font-size:23px}
+.mark{width:36px;height:36px;flex:none}
+nav .links{gap:4px}
+nav .links a:not(.btn){padding:9px 14px;border-radius:10px;transition:background .2s,color .2s}
+nav .links a:not(.btn):hover{background:var(--soft)}
+nav .tel{margin-right:6px}
+nav .btn{min-height:46px;border-radius:12px}
+.hero{padding-top:96px}
+
+.strip{border:0;margin-top:28px}
+.strip .wrap>div{padding:18px 20px;border:0!important;background:var(--card);border-radius:16px}
+.strip .wrap{gap:10px}
+@media(max-width:860px){.strip .wrap>div{padding:16px 18px!important}}
+
+.svc,.steps,.contact{margin:0 clamp(8px,1.6vw,20px);border-radius:32px}
+.row{padding:28px 20px;margin:0 -20px;border-radius:18px;border-top:0;transition:background .3s}
+.row:last-child{border-bottom:0}
+.row+.row{box-shadow:0 -1px 0 rgba(255,255,255,.22)}
+.row:hover{background:rgba(255,255,255,.08)}
+.svc .head{margin-bottom:30px}
+.price{padding:22px 26px;background:rgba(255,255,255,.1);border-radius:18px;flex-wrap:wrap}
+
+.why .cols div{border:0;background:var(--card);border-radius:22px;padding:30px 28px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.why h3{font-size:38px}
+
+.steps .grid{gap:70px}
+.st::before{border-width:3px;background:var(--soft)}
+.st.on::before{box-shadow:inset 0 0 0 4px var(--soft)}
+
+.contact{margin-bottom:clamp(8px,1.6vw,20px)}
+.contact .btn{border-radius:14px}
+.contact .btn.line{box-shadow:inset 0 0 0 1.5px #3a3d48}
+input,select,textarea{border-radius:12px}
+.out{border-radius:16px}
+footer{background:var(--bg);color:var(--mute);border:0}
+footer .logo{color:var(--ink)}
+section{padding:clamp(72px,10vw,120px) 0}
+h2{margin-bottom:6px}
+nav .links a.btn{color:#fff}
+.strip>.wrap{padding:0 clamp(18px,4vw,40px)}
+
+/* keep rounded pieces from colliding */
+nav{background:var(--bg);padding:10px 0;box-shadow:0 10px 14px -6px var(--bg)}
+nav.on .bar{box-shadow:0 6px 20px -12px rgba(20,24,40,.25)}
+html{scroll-padding-top:100px}
+.hero{padding-top:100px}
+.strip{margin-top:32px}
+.svc{margin-top:28px}
+@media(max-width:860px){.steps .sticky{position:static}}
+@media(max-width:600px){.strip .wrap{grid-template-columns:minmax(0,1fr)}.strip .wrap>div{border-top:0!important}}
+
+
+
+
+.svc .head h2{margin:0}
+
+/* service picker */
+.menu{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px;align-items:start}
+.tabs{display:flex;flex-direction:column;gap:6px}
+.tab{all:unset;box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 22px;border-radius:20px;cursor:pointer;color:rgba(255,255,255,.62);transition:background .25s,color .25s,transform .25s}
+.tab .tn{font:800 clamp(28px,3.2vw,44px)/1 "Saira Condensed",sans-serif;text-transform:uppercase}
+.tab .tp{font-weight:600;font-size:15px;white-space:nowrap;opacity:.9}
+.tab:hover{color:#fff;background:rgba(255,255,255,.08)}
+.tab[aria-selected=true]{background:#fff;color:var(--ink);transform:translateX(6px)}
+.tab[aria-selected=true] .tp{color:var(--blue)}
+.tab:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.panel{position:sticky;top:110px;background:#fff;color:var(--ink);border-radius:28px;padding:clamp(26px,3.4vw,44px);min-height:420px;box-shadow:0 30px 60px -30px rgba(0,0,0,.45)}
+.panel .pin{animation:swap .4s cubic-bezier(.2,.75,.2,1)}
+@keyframes swap{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.panel .pprice{display:block;margin:0;padding:0;font:800 clamp(34px,4vw,48px)/1 "Saira Condensed",sans-serif;color:var(--blue)}
+.panel h3{font-size:clamp(36px,4vw,54px);text-transform:uppercase;margin:14px 0 12px}
+.panel .desc{color:var(--mute);font-size:18px;max-width:460px}
+.panel ul{list-style:none;padding:0;margin:26px 0 30px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
+.panel li{display:flex;gap:12px;align-items:center;padding:14px 16px;background:var(--bg);border-radius:14px;font-weight:500}
+.panel li i{flex:none;width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center}
+.panel li svg{width:14px;height:14px}
+.panel .foot{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.panel .foot span{color:var(--mute);font-size:15px}
+@media(max-width:860px) and (min-width:561px){
+  .menu{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:16px}
+  .tab{flex-direction:column;align-items:flex-start;gap:4px;padding:14px 16px}
+  .tab .tn{font-size:clamp(22px,3.4vw,28px)}
+  .tab[aria-selected=true]{transform:none}
+  .panel{top:96px;padding:24px}
+}
+@media(max-width:560px){
+  .menu{grid-template-columns:minmax(0,1fr)}
+  .tabs{flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1 * clamp(18px,4vw,40px));padding:4px clamp(18px,4vw,40px) 8px;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{flex:none;scroll-snap-align:start;flex-direction:column;align-items:flex-start;gap:6px;padding:14px 18px;background:rgba(255,255,255,.1)}
+  .tab .tn{font-size:24px}
+  .tab[aria-selected=true]{transform:none}
+  .panel{position:static;min-height:0}
+}
+.price.rv{background:none;padding:0;margin-top:44px}
+
+/* equal-size boxes under the car */
+.strip>.wrap{align-items:stretch}
+.strip .wrap>div{min-height:84px;line-height:1.3}
+
+body{font-size:16.5px}
+h1,h2,h3{letter-spacing:0;line-height:.92}
+.hero h1{letter-spacing:-.005em}
+
+
+/* animated Huracán (side view) */
+.show{height:auto;padding-top:clamp(40px,7vw,110px);margin-top:0}
+.ghost{top:0}
+.scar{position:relative;z-index:1;width:min(92vw,1080px);margin:0 auto;will-change:transform}
+.scar .body{position:relative;z-index:1;display:block;width:100%;height:auto;transform-origin:30% 90%;filter:drop-shadow(0 4px 6px rgba(10,15,30,.18))}
+.sshadow{position:absolute;z-index:0;left:3%;right:2%;bottom:1%;height:16%;border-radius:50%;background:radial-gradient(closest-side,rgba(13,15,25,.38),rgba(13,15,25,.12) 60%,transparent)}
+.scar::after{content:"";position:absolute;z-index:0;left:12%;right:10%;bottom:4.5%;height:5%;border-radius:50%;background:radial-gradient(closest-side,rgba(5,6,10,.55),transparent);filter:blur(2px)}
+.cs{position:absolute;z-index:0;height:7%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.75),transparent);filter:blur(1.5px)}
+.cs.f{left:26%;width:19%;bottom:3.5%}.cs.r{left:82%;width:14.5%;bottom:3.8%}
+.whl{position:absolute;z-index:2}
+.whl span{position:absolute;top:0;left:50%;height:100%;aspect-ratio:1;transform:translateX(-50%) scaleX(var(--k))}
+.whl img{position:absolute;inset:0;display:block;width:100%;height:100%}
+.whl .spin{will-change:transform,filter}
+.whl.f{left:27.31%;top:39.43%;width:16.67%;height:51.61%;--k:1}
+.whl.r{left:82.78%;top:44.98%;width:12.92%;height:43.01%;--k:.93}
+@media (prefers-reduced-motion:reduce){.scar{transform:none!important}}
+
+/* work page (#work) */
+.workpage{display:none;padding-top:120px}
+body.wv .workpage{display:block}
+body.wv > header, body.wv > section:not(.workpage){display:none}
+.workpage h2{margin:10px 0 8px}
+.workpage .sub{color:var(--mute);margin-bottom:40px}
+.back{display:inline-block;color:var(--blue);font-weight:600;text-decoration:none;margin-bottom:18px}
+.wsec{font-size:34px;text-transform:uppercase;margin:0 0 18px}
+.ighead{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin:64px 0 18px}
+.ighead .wsec{margin:0}
+.wgrid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:16px}
+.iggrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.ph{--py:0px;position:relative;margin:0;border-radius:24px;overflow:hidden;background:#0b0c10;aspect-ratio:4/3;clip-path:inset(10% 10% 10% 10% round 24px);opacity:0;transition:clip-path 1s cubic-bezier(.7,0,.2,1),opacity .6s}
+.ph.in{clip-path:inset(0 0 0 0 round 24px);opacity:1}
+.wgrid .ph.tall{grid-row:span 2;aspect-ratio:auto;min-height:100%}
+.iggrid .ph{aspect-ratio:1}
+.iggrid .ph.wide{grid-column:span 2;aspect-ratio:auto}
+.ph img{position:absolute;left:0;top:-6%;width:100%;height:112%;object-fit:cover;transform:translateY(var(--py)) scale(1.04);transition:transform .6s ease-out}
+.ph:hover img{transform:translateY(var(--py)) scale(1.09)}
+.ph figcaption{position:absolute;left:14px;bottom:14px;padding:7px 13px;border-radius:99px;background:rgba(255,255,255,.92);font-weight:600;font-size:14px}
+@media(max-width:760px){.wgrid,.iggrid{grid-template-columns:minmax(0,1fr)}.wgrid .ph.tall{grid-row:auto;aspect-ratio:3/4}.iggrid .ph.wide{grid-column:auto;aspect-ratio:4/3}}
+@media (prefers-reduced-motion:reduce){.ph{clip-path:none;opacity:1}.ph img{transform:none!important}}
+
+/* gallery teaser on home */
+.teaser{padding:0 0 clamp(60px,8vw,100px)}
+.tz{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:24px;align-items:center;padding:clamp(20px,3vw,32px);border-radius:28px;background:var(--ink);color:#fff;text-decoration:none;transition:transform .3s}
+.tz:hover{transform:translateY(-3px)}
+.tz-text{display:grid;gap:10px}
+.tz-text span{color:#b9bdc8}
+.tz-text b{color:#7f9bff;font-weight:600}
+.tz-pics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tz-pics img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:16px;transition:transform .4s}
+.tz:hover .tz-pics img:nth-child(1){transform:rotate(-3deg) translateY(-4px)}
+.tz:hover .tz-pics img:nth-child(3){transform:rotate(3deg) translateY(-4px)}
+@media(max-width:760px){.tz{grid-template-columns:minmax(0,1fr)}}
+nav .gal{color:var(--ink)!important;font-weight:600}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="wrap"><div class="bar">
+    <a class="logo" href="#top"><svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#1446ff"/><path d="M9 25c2-6 7-9 13-9 4 0 7 2 9 5l-2 4H9z" fill="#fff"/><circle cx="14" cy="26" r="3" fill="#0a1f8f"/><circle cx="27" cy="26" r="3" fill="#0a1f8f"/></svg>BLUE LAMB <span>DETAILING</span></a>
+    <div class="links">
+      <a href="#services">Services</a>
+      <a href="#how">How it works</a>
+      <a href="#about">About</a>
+      <a class="gal" href="#work">Gallery</a>
+      <a class="btn" href="#contact">Book now</a>
+    </div>
+  </div></div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap top">
+    <h1><span class="ln"><b>Clean cars.</b></span><span class="ln"><b>Fair prices.</b></span></h1>
+    <div class="intro">
+      <p>Hand washes, interiors, full details and car photography around the Steiner area.</p>
+      <div class="cta">
+        <a class="btn" href="#contact">Get a quote</a>
+        <a class="btn line" href="#services">See services</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="show">
+    <div class="ghost" id="ghost">Blue Lamb</div>
+    <div class="scar" id="scar">
+      <div class="sshadow"></div><i class="cs f"></i><i class="cs r"></i>
+      <img class="body" src="img/huracan-side.png" alt="Blue Lamborghini Huracán, side view" width="1728" height="558">
+      <div class="whl f"><span><img class="spin" src="img/wheel-front.png" alt=""><img class="cal" src="img/caliper-front.png" alt=""></span></div>
+      <div class="whl r"><span><img class="spin" src="img/wheel-rear.png" alt=""><img class="cal" src="img/caliper-rear.png" alt=""></span></div>
+    </div>
+  </div>
+
+  <div class="strip">
+    <div class="wrap" id="strip"></div>
+  </div>
+</header>
+
+<section class="svc" id="services">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="rv">What I do</h2>
+      <p class="rv">Everything is done by hand. Tell me about your car and what you're looking for, and I'll suggest what makes sense.</p>
+    </div>
+    <div class="menu rv"><div class="tabs" role="tablist" aria-label="Services" id="tabs"></div><div class="panel" id="panel" role="tabpanel" aria-live="polite"></div></div>
+    <div class="price rv"><strong>Competitive pricing.</strong><span>Prices are flexible. Tell me what you're looking for and we'll work it out.</span></div>
+  </div>
+</section>
+
+<section class="why">
+  <div class="wrap">
+    <h2 class="rv">What you can<br>expect</h2>
+    <div class="cols" id="cols"></div>
+  </div>
+</section>
+
+<section class="teaser" id="gallery-teaser">
+  <div class="wrap">
+    <a class="tz" href="#work" aria-label="Open the gallery">
+      <span class="tz-text"><h2>Gallery</h2><span>Cars I've washed and photos from @aguptacam</span><b>View gallery →</b></span>
+      <span class="tz-pics"><img src="img/huracan-night.jpg" alt="" loading="lazy"><img src="img/ig/ig2.jpg" alt="" loading="lazy"><img src="img/gallardo.jpg" alt="" loading="lazy"></span>
+    </a>
+  </div>
+</section>
+
+<section class="steps" id="how">
+  <div class="wrap grid">
+    <div class="sticky">
+      <h2>Booking is easy</h2>
+      <p>Just send a text.</p>
+    </div>
+    <div class="tl" id="tl">
+      <div class="rail"><i id="rail"></i></div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap grid">
+    <div>
+      <p class="big rv">I'm a high schooler who's <span>deep in the car scene</span>, and detailing is how I get to work on cars every week.</p>
+    </div>
+    <div class="body rv">
+      <p>Blue Lamb Detailing is my business. When you book, the person you text is the person who shows up and works on your car. I take my time on each car.</p>
+      <p>I also do car photography. I've worked on everything from daily drivers to a couple of Lamborghinis.</p>
+      
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2 class="num rv">Let's get your<br>car clean.</h2>
+    <p class="reach rv">Call or text <a href="tel:+15125889811">(512) 588-9811</a> and I'll get back to you with a time and a quote.</p>
+    <div class="cta rv">
+      <a class="btn" href="sms:+15125889811">Text me</a>
+      <a class="btn line" href="tel:+15125889811">Call</a>
+    </div>
+
+    <div class="lower">
+      <div class="rv">
+        <h3>Book in one tap</h3>
+        <p>Fill this out, tap the button, and your phone opens a text to me with everything already written. Just hit send.</p>
+      </div>
+      <form id="form" class="rv" name="booking" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+        <input type="hidden" name="form-name" value="booking">
+        <input type="hidden" name="when" id="f-whenall">
+        <p class="hp" aria-hidden="true"><label>Leave this empty<input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+        <div class="two">
+          <label>Your name<input id="f-name" name="name" autocomplete="name"></label>
+          <label>Vehicle<input id="f-car" name="car" placeholder="Year, make, model"></label>
+        </div>
+        <label class="email-only">Your phone number<input id="f-phone" name="phone" type="tel" autocomplete="tel" placeholder="So I can text you back"></label>
+        <div class="two">
+          <label>Service<select id="f-svc" name="service"></select></label>
+          <label>Day<input id="f-date" name="day" type="date"></label>
+        </div>
+        <div class="two">
+          <label>Time<select id="f-time" name="time"></select></label>
+          <label>Address or area<input id="f-where" name="where" autocomplete="street-address" placeholder="Where the car will be"></label>
+        </div>
+        <label>Anything bothering you?<textarea id="f-note" name="notes" placeholder="Pet hair, stains, smells, dusty dash…"></textarea></label>
+        <div class="sendrow"><button class="btn" type="submit" id="sendbtn">Text my booking</button><button class="btn line email-only" type="button" id="textbtn">Text it instead</button></div>
+        <div class="out" id="out" aria-live="polite">
+          <span id="out-head">Your text app should open with this message. Hit send and I'll confirm the time.</span>
+          <pre id="msg"></pre>
+          <div class="outbtns"><a class="btn" id="resend" href="#">Open text again</a><button class="btn line" type="button" id="copy">Copy message</button></div>
+          <small>On a computer? Copy it and text it to (512) 588-9811.</small>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="workpage" id="work-page" aria-labelledby="work-h">
+  <div class="wrap">
+    <a class="back" href="#top">← Back to home</a>
+    <h2 id="work-h">Gallery</h2>
+    <p class="sub">Cars I've washed, and photos from my photography account.</p>
+
+    <h3 class="wsec">Detailing</h3>
+    <div class="wgrid">
+      <figure class="ph tall"><img src="img/huracan-wash.jpg" alt="Blue Lamborghini Huracán covered in foam" loading="lazy"><figcaption>Huracán, foam wash</figcaption></figure>
+      <figure class="ph"><img src="img/huracan-night.jpg" alt="Lamborghini Huracán at night with blue underglow" loading="lazy"><figcaption>Huracán, after dark</figcaption></figure>
+      <figure class="ph"><img src="img/gallardo.jpg" alt="Blue Lamborghini Gallardo Spyder" loading="lazy" style="object-position:50% 65%"><figcaption>Gallardo Spyder</figcaption></figure>
+    </div>
+
+    <div class="ighead"><h3 class="wsec">Photography</h3><a class="btn line" href="https://www.instagram.com/aguptacam/">@aguptacam on Instagram</a></div>
+    <div class="iggrid"><figure class="ph"><img src="img/ig/ig1.jpg" alt="Car photo by @aguptacam" loading="lazy"></figure><figure class="ph wide"><img src="img/ig/ig2.jpg" alt="Car photo by @aguptacam" loading="lazy"></figure><figure class="ph"><img src="img/ig/ig3.jpg" alt="Car photo by @aguptacam" loading="lazy"></figure><figure class="ph wide"><img src="img/ig/ig4.jpg" alt="Car photo by @aguptacam" loading="lazy"></figure><figure class="ph"><img src="img/ig/ig5.jpg" alt="Car photo by @aguptacam" loading="lazy"></figure></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span class="logo">BLUE LAMB <span>DETAILING</span></span>
+    <span>Detailing &amp; car photography · Steiner area · (512) 588-9811</span>
+  </div>
+</footer>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+
+const services = [
+  {t:'Standard wash', p:'$100', s:'$100', d:'Outside wash with pink suds.', l:['Pink suds','Full wash and dry','Wheels cleaned']},
+  {t:'Detail wash', p:'$125', s:'$125', d:'The standard wash plus tire shine and a water-blocking layer.', l:['Pink suds','Full wash and dry','Wheels cleaned and tire shine','H2O water-blocking layer']},
+  {t:'Interior', p:'$75–150', s:'$75–150', d:'Priced by how much work the inside needs.', l:["Quote is based on how clean the car is","I'll give you the price before I start"]},
+  {t:'Clay & wax', p:'$250', s:'$250', d:'Clay bar and wax, done together with a detail wash.', l:['Detail wash included (required)','Clay bar','Wax']},
+  {t:'Car photography', p:'Ask', s:'Ask', d:'Photos of your car, fresh off a wash, for a sale listing, or just because it looks good.', l:['Text me what you have in mind and I will get back to you']}
+];
+const why = [
+  {t:'On time', d:'I show up at the time we agree on.'},
+  {t:'By hand', d:'Every car is washed and cleaned by hand.'},
+  {t:'Upfront quote', d:'Competitive pricing, and you know the price before any work starts.'}
+];
+const steps = [
+  {t:'Text me', d:'Send your car, what you want done and when works for you.'},
+  {t:'Get a quote', d:'I reply with a price and a time.'},
+  {t:'I do the work', d:"I do the work and let you know when it's done."},
+  {t:'You check it', d:"Look it over. If anything isn't right, tell me and I'll fix it."}
+];
+const strip = [
+  ['<path d="M12 2.7s7 7.3 7 12.3a7 7 0 01-14 0c0-5 7-12.3 7-12.3z"/>','Hand wash only'],
+  ['<path d="M12 1v22M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/>','Competitive pricing'],
+  ['<path d="M12 22s8-6 8-12a8 8 0 10-16 0c0 6 8 12 8 12z"/><circle cx="12" cy="10" r="3"/>','Steiner area'],
+  ['<path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/>','Car photography']
+];
+
+$('#strip').innerHTML = strip.map(s=>`<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${s[0]}</svg>${s[1]}</div>`).join('');
+const tabs = $('#tabs'), panel = $('#panel');
+tabs.innerHTML = services.map((s,i)=>`<button class="tab" role="tab" id="tab-${i}" aria-selected="false" data-i="${i}"><span class="tn">${s.t}</span><span class="tp">${s.p}</span></button>`).join('');
+const check = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+function pick(i, focus){
+  const s = services[i];
+  tabs.querySelectorAll('.tab').forEach((t,k)=>{ t.setAttribute('aria-selected', k===i); t.tabIndex = k===i ? 0 : -1; });
+  if(focus) tabs.children[i].focus();
+  panel.setAttribute('aria-labelledby','tab-'+i);
+  panel.innerHTML = `<div class="pin"><div class="top"><span class="pprice">${s.p}</span></div><h3>${s.t}</h3><p class="desc">${s.d}</p><ul>${s.l.map(x=>`<li><i>${check}</i>${x}</li>`).join('')}</ul><div class="foot"><a class="btn" href="#contact">Book ${s.t.toLowerCase()}</a><span>Flexible pricing, just ask.</span></div></div>`;
+  const f = $('#f-svc'); if(f) f.value = s.t;
+}
+tabs.addEventListener('click', e => { const b = e.target.closest('.tab'); if(b) pick(+b.dataset.i); });
+tabs.addEventListener('keydown', e => {
+  const cur = [...tabs.children].findIndex(t=>t.getAttribute('aria-selected')==='true');
+  const n = services.length;
+  if(['ArrowDown','ArrowRight'].includes(e.key)){ e.preventDefault(); pick((cur+1)%n, true); }
+  if(['ArrowUp','ArrowLeft'].includes(e.key)){ e.preventDefault(); pick((cur-1+n)%n, true); }
+});
+$('#cols').innerHTML = why.map((w,i)=>`<div class="rv" style="transition-delay:${i*120}ms"><h3>${w.t}</h3><p>${w.d}</p></div>`).join('');
+$('#tl').insertAdjacentHTML('beforeend', steps.map(s=>`<div class="st"><h3>${s.t}</h3><p>${s.d}</p></div>`).join(''));
+$('#f-svc').innerHTML = services.map(s=>`<option>${s.t}</option>`).join('') + '<option>Not sure yet</option>';
+pick(0);
+
+/* booking form: date + time pickers, opens a pre-written text */
+const pad = n => String(n).padStart(2,'0');
+const today = new Date();
+$('#f-date').min = `${today.getFullYear()}-${pad(today.getMonth()+1)}-${pad(today.getDate())}`;
+const slots = ['Any time'];
+for (let h = 8; h <= 18; h++) for (const m of [0,30]) {
+  if (h === 18 && m === 30) break;
+  slots.push(`${h % 12 || 12}:${pad(m)} ${h < 12 ? 'AM' : 'PM'}`);
+}
+$('#f-time').innerHTML = slots.map(t => `<option>${t}</option>`).join('');
+const smsLink = body => `sms:+15125889811${/iPhone|iPad|iPod|Mac/.test(navigator.userAgent) ? '&' : '?'}body=${encodeURIComponent(body)}`;
+const bookUrl = /^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec/.test(window.BOOKING_URL || '') ? window.BOOKING_URL : '';
+const emailMode = !!bookUrl || document.documentElement.dataset.forms === 'netlify';
+if (emailMode) {
+  document.body.classList.add('emailmode');
+  $('#sendbtn').textContent = 'Send booking';
+  $('.lower h3').textContent = 'Book in one tap';
+  $('.lower p').textContent = "Fill this out and hit send. It comes straight to me, and I'll text you back to confirm.";
+}
+function buildMsg(){
+  const v = id => $('#'+id).value.trim();
+  let when = '';
+  if (v('f-date')) {
+    const [y,m,d] = v('f-date').split('-').map(Number);
+    when = new Date(y, m-1, d).toLocaleDateString('en-US', {weekday:'long', month:'short', day:'numeric'});
+  }
+  if (v('f-time') !== 'Any time') when = when ? `${when} at ${v('f-time')}` : v('f-time');
+  else if (when) when += ', any time';
+  $('#f-whenall').value = when;
+  return [
+    `Hi! I'd like to book with Blue Lamb Detailing.`,
+    v('f-name') && `Name: ${v('f-name')}`,
+    v('f-car') && `Car: ${v('f-car')}`,
+    `Service: ${v('f-svc')}`,
+    when && `When: ${when}`,
+    v('f-where') && `Where: ${v('f-where')}`,
+    v('f-note') && `Notes: ${v('f-note')}`
+  ].filter(Boolean).join('\n');
+}
+function openText(){
+  const body = buildMsg();
+  $('#out-head').textContent = "Your text app should open with this message. Hit send and I'll confirm the time.";
+  $('#msg').textContent = body;
+  $('#resend').href = smsLink(body);
+  $('.outbtns').hidden = false; $('#out small').hidden = false;
+  $('#out').classList.add('open');
+  $('#copy').textContent = 'Copy message';
+  location.href = smsLink(body);
+}
+$('#form').addEventListener('submit', async e => {
+  e.preventDefault();
+  if (!emailMode) return openText();
+  buildMsg();
+  if (!$('#f-name').value.trim() || !$('#f-phone').value.trim()) {
+    $('#out-head').textContent = 'Add your name and phone number so I can text you back.';
+    $('#msg').textContent = ''; $('.outbtns').hidden = true; $('#out small').hidden = true;
+    $('#out').classList.add('open'); return;
+  }
+  const btn = $('#sendbtn'); btn.disabled = true; btn.textContent = 'Sending…';
+  try {
+    const body = new URLSearchParams(new FormData($('#form'))).toString();
+    if (bookUrl) {
+      await fetch(bookUrl, {method:'POST', mode:'no-cors', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body});
+    } else {
+      const r = await fetch('/', {method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body});
+      if (!r.ok) throw new Error(r.status);
+    }
+    $('#out-head').textContent = "Got it! Your booking was sent. I'll text you back to confirm the time.";
+    $('#msg').textContent = ''; $('.outbtns').hidden = true; $('#out small').hidden = true;
+    $('#form').reset(); btn.textContent = 'Sent';
+  } catch {
+    $('#out-head').textContent = "That didn't go through. Tap “Text it instead” or text (512) 588-9811.";
+    $('#msg').textContent = ''; $('.outbtns').hidden = true; $('#out small').hidden = true;
+    btn.textContent = 'Send booking';
+  }
+  btn.disabled = false;
+  $('#out').classList.add('open');
+});
+$('#textbtn').addEventListener('click', openText);
+$('#copy').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText($('#msg').textContent); $('#copy').textContent = 'Copied'; }
+  catch { $('#copy').textContent = 'Select the text above to copy'; }
+});
+
+/* reveal on scroll */
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const revealObs = new IntersectionObserver(es => es.forEach(en => {
+  if(en.isIntersecting){ en.target.classList.add('in'); revealObs.unobserve(en.target); }
+}), {threshold:.15, rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.rv, .ph').forEach(el => revealObs.observe(el));
+
+/* Work page lives at #work */
+function route(){
+  const w = location.hash === '#work';
+  const was = document.body.classList.contains('wv');
+  document.body.classList.toggle('wv', w);
+  if(w){ scrollTo(0,0); return; }
+  if(was){ const t = location.hash && document.getElementById(location.hash.slice(1)); t ? t.scrollIntoView() : scrollTo(0,0); }
+}
+addEventListener('hashchange', route);
+route();
+
+/* scroll motion */
+const clamp = (x,a=0,b=1) => Math.min(b,Math.max(a,x));
+const nav = $('#nav'), scar = $('#scar'), ghost = $('#ghost');
+const spins = scar.querySelectorAll('.whl .spin');
+/* wheels turn exactly as far as the car moves: angle = distance / radius */
+const showEl = scar.parentElement;
+let lastX = null, spinUntil = 0;
+function wheelSync(){
+  const rest = showEl.getBoundingClientRect().left + (showEl.clientWidth - scar.offsetWidth) / 2;
+  const x = scar.getBoundingClientRect().left - rest;
+  const speed = lastX === null ? 0 : Math.abs(x - lastX);
+  lastX = x;
+  const blur = Math.min(2.5, speed / 14);
+  spins.forEach(w => {
+    const r = w.offsetHeight / 2 || 1;
+    w.style.transform = `rotate(${x / r * 180 / Math.PI}deg)`;
+    w.style.filter = blur > .15 ? `blur(${blur.toFixed(2)}px)` : '';
+  });
+}
+function spinLoop(){ wheelSync(); if(performance.now() < spinUntil) requestAnimationFrame(spinLoop); }
+function spinFor(ms){ const go = performance.now() >= spinUntil; spinUntil = Math.max(spinUntil, performance.now() + ms); if(go) requestAnimationFrame(spinLoop); }
+const phs = document.querySelectorAll('.ph');
+const tl = $('#tl'), rail = $('#rail'), sts = document.querySelectorAll('.st');
+
+let ticking = false;
+function frame(){
+  ticking = false;
+  const y = scrollY;
+  nav.classList.toggle('on', y > 10);
+  if(reduce){ rail.style.transform = 'scaleY(1)'; sts.forEach(s=>s.classList.add('on')); return; }
+
+  /* Huracán drives forward (left) as you scroll, wheels turn to match */
+  const h = clamp(y / (innerHeight * 0.9));
+  const dx = h * innerWidth * 0.22;
+  scar.style.transform = `translateX(${-dx}px)`;
+  spinFor(200);
+  ghost.style.transform = `translateX(calc(-50% - ${h * 160}px))`;
+
+  /* work page photos drift inside their frames */
+  if(document.body.classList.contains('wv')) phs.forEach(f => {
+    const r = f.getBoundingClientRect();
+    if(r.bottom < 0 || r.top > innerHeight) return;
+    f.style.setProperty('--py', ((r.top + r.height/2 - innerHeight/2) / innerHeight * -40).toFixed(1) + 'px');
+  });
+
+  /* timeline fills as it passes the middle of the screen */
+  const r = tl.getBoundingClientRect();
+  const p = clamp((innerHeight * 0.6 - r.top) / r.height);
+  rail.style.transform = `scaleY(${p})`;
+  sts.forEach(s => s.classList.toggle('on', s.getBoundingClientRect().top < innerHeight * 0.6));
+}
+addEventListener('scroll', () => { if(!ticking){ ticking = true; requestAnimationFrame(frame); } }, {passive:true});
+addEventListener('resize', frame);
+
+/* drive the car in on load */
+if(!reduce){
+  scar.animate([
+    {transform:'translateX(115vw)'},
+    {transform:'translateX(-1.5%)', offset:.85},
+    {transform:'translateX(.4%)', offset:.94},
+    {transform:'translateX(0)'}
+  ], {duration:1800, easing:'cubic-bezier(.16,.8,.2,1)'});
+  spinFor(2000);
+  scar.querySelector('.body').animate([{transform:'rotate(0deg)'},{transform:'rotate(.9deg)', offset:.86},{transform:'rotate(-.3deg)', offset:.94},{transform:'rotate(0deg)'}], {duration:1800, easing:'ease-out'});
+}
+frame();
+}
+</script>
+</body>
+</html>
