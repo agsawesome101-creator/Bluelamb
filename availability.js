@@ -1,5 +1,6 @@
 // YOUR HOURS. The booking form only shows the days and times you put here.
-// To change it: open this file on GitHub, click the pencil, edit, then Commit changes.
+// Easiest way to change this: open hours-editor.html (or
+// bluelambdetailing.com/hours-editor.html), set your hours, hit Save to website.
 //
 // Times look like '9:00 AM' or '3:30 PM' (use :00 or :30).
 // A day you don't work: null
