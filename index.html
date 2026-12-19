@@ -354,6 +354,70 @@ nav .gal{color:var(--ink)!important;font-weight:600}
   nav .btn{padding:0 11px}
 }
 @media(max-width:360px){.logo span{display:none}}
+
+/* service time */
+.panel .ptime{display:inline-flex;align-items:center;gap:7px;margin-top:10px;font-weight:600;font-size:15px;color:var(--mute)}
+.panel .ptime svg{width:17px;height:17px}
+
+/* holiday deal */
+.holiday{position:relative;overflow:hidden;margin:28px clamp(8px,1.6vw,20px) 0;border-radius:32px;color:#fff;
+  background:radial-gradient(120% 90% at 85% 0%,#2a55ff 0%,rgba(42,85,255,0) 55%),radial-gradient(90% 80% at 0% 100%,#0a1f8f 0%,rgba(10,31,143,0) 60%),#06103f;
+  padding:clamp(46px,6vw,80px) 0}
+.holiday .wrap{position:relative;z-index:1}
+.holiday .snow{position:absolute;inset:-40% 0 0;pointer-events:none;opacity:.55;
+  background-image:radial-gradient(2px 2px at 20px 30px,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 90px 120px,#fff 50%,transparent 51%),radial-gradient(2.5px 2.5px at 160px 60px,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 230px 170px,#fff 50%,transparent 51%),radial-gradient(2px 2px at 300px 90px,#fff 50%,transparent 51%);
+  background-size:320px 200px;animation:snow 14s linear infinite}
+@keyframes snow{to{transform:translateY(40%)}}
+@media(prefers-reduced-motion:reduce){.holiday .snow{animation:none}}
+.hd-top{display:flex;flex-direction:column;gap:16px;margin-bottom:34px}
+.hd-tag{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:99px;background:#e0313f;font-weight:700;font-size:14px;letter-spacing:.04em;text-transform:uppercase}
+.hd-tag svg{width:16px;height:16px}
+.holiday h2{font-size:clamp(40px,6vw,76px);text-transform:uppercase;line-height:.95;margin:0}
+.hd-offers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.hd-card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:24px;padding:26px 26px 24px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.hd-big{display:block;font:800 clamp(46px,6vw,72px)/.95 "Saira Condensed",sans-serif;text-transform:uppercase;margin-bottom:10px}
+.hd-big span{font-size:.55em;color:#b9c7ff}
+.hd-card p{margin:0;color:#dbe2ff;font-size:18px}
+.holiday .hd-btn{margin-top:26px;background:#fff;color:#06103f;border-color:#fff;border-radius:14px}
+.holiday .hd-btn:hover{background:#e0313f;border-color:#e0313f;color:#fff}
+@media(max-width:640px){.hd-offers{grid-template-columns:minmax(0,1fr)}}
+
+/* review */
+.review{margin:22px 0 0;background:var(--card,#fff);border-radius:22px;padding:30px 28px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 30px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.review blockquote{margin:0;font:800 clamp(28px,3.4vw,42px)/1.05 "Saira Condensed",sans-serif;text-transform:uppercase}
+.review figcaption{display:flex;flex-direction:column;color:var(--mute);font-size:15px}
+.review figcaption b{color:var(--ink);font-size:17px}
+
+/* payment + what I need */
+.contact .know{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:28px;max-width:640px}
+.contact .know div{background:#15171d;border:1px solid #23252d;border-radius:16px;padding:16px 18px}
+.contact .know h4{margin:0 0 4px;font:800 20px/1 "Saira Condensed",sans-serif;text-transform:uppercase;color:#fff}
+.contact .know p{margin:0;color:#a5a9b5;font-size:15px}
+@media(max-width:560px){.contact .know{grid-template-columns:minmax(0,1fr)}}
+
+/* gallery: inside */
+.wgrid + .wsec{margin-top:48px}
+.ingrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.ingrid .ph{aspect-ratio:3/4}
+@media(max-width:760px){.ingrid{grid-template-columns:repeat(2,minmax(0,1fr))}.ingrid .ph:first-child{grid-column:span 2;aspect-ratio:4/5}}
+
+/* service checklist: smaller, even boxes */
+.panel{min-height:0}
+.panel ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:22px 0 26px}
+.panel li{padding:10px 12px;gap:10px;font-size:15px;line-height:1.35;border-radius:12px}
+.panel li i{width:22px;height:22px}
+.panel li svg{width:12px;height:12px}
+.panel li:last-child:nth-child(odd){grid-column:1/-1}
+@media(max-width:420px){.panel ul{grid-template-columns:minmax(0,1fr)}}
+
+/* two reviews side by side */
+.reviews{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:22px}
+.reviews .review{margin:0;flex-direction:column;align-items:flex-start;justify-content:space-between}
+@media(max-width:700px){.reviews{grid-template-columns:minmax(0,1fr)}}
+
+/* required fields */
+#form em.opt{font-style:normal;color:#6c7080;font-size:13px}
+#form label.bad input,#form label.bad select{border-color:#e0313f;box-shadow:0 0 0 1px #e0313f}
 </style>
 </head>
 <body>
@@ -398,6 +462,27 @@ nav .gal{color:var(--ink)!important;font-weight:600}
   </div>
 </header>
 
+<section class="holiday" id="deal" aria-labelledby="deal-h">
+  <div class="snow" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="hd-top rv">
+      <span class="hd-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1M12 2l-2 2M12 2l2 2M12 22l-2-2M12 22l2-2M2 12l2-2M2 12l2 2M22 12l-2-2M22 12l-2 2" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>Holiday deal</span>
+      <h2 id="deal-h">Christmas through<br>New Year's</h2>
+    </div>
+    <div class="hd-offers">
+      <div class="hd-card rv">
+        <b class="hd-big">25% off</b>
+        <p>your first detail with me.</p>
+      </div>
+      <div class="hd-card rv">
+        <b class="hd-big">Free<span> Quick Wash</span></b>
+        <p>Recommend me to your friends and your next Quick Wash is on me.</p>
+      </div>
+    </div>
+    <a class="btn hd-btn rv" href="#contact">Book your holiday wash</a>
+  </div>
+</section>
+
 <section class="svc" id="services">
   <div class="wrap">
     <div class="head">
@@ -405,7 +490,7 @@ nav .gal{color:var(--ink)!important;font-weight:600}
       <p class="rv">Everything is done by hand. Tell me about your car and what you're looking for, and I'll suggest what makes sense.</p>
     </div>
     <div class="menu rv"><div class="tabs" role="tablist" aria-label="Services" id="tabs"></div><div class="panel" id="panel" role="tabpanel" aria-live="polite"></div></div>
-    <div class="price rv"><strong>Competitive pricing.</strong><span>Prices are flexible. Tell me what you're looking for and we'll work it out.</span></div>
+    <div class="price rv"><strong>Starting prices.</strong><span>SUVs are typically more pricey, and interior cost rises with bigger cars. Message me for an exact price.</span></div>
   </div>
 </section>
 
@@ -413,6 +498,16 @@ nav .gal{color:var(--ink)!important;font-weight:600}
   <div class="wrap">
     <h2 class="rv">What you can<br>expect</h2>
     <div class="cols" id="cols"></div>
+    <div class="reviews">
+      <figure class="review rv">
+        <blockquote>“It looks great! You are amazing.”</blockquote>
+        <figcaption><b>Mandy M.</b><span>Gallardo Spyder</span></figcaption>
+      </figure>
+      <figure class="review rv">
+        <blockquote>“Good job dude!”</blockquote>
+        <figcaption><b>Shirish G.</b><span>Customer</span></figcaption>
+      </figure>
+    </div>
   </div>
 </section>
 
@@ -458,6 +553,10 @@ nav .gal{color:var(--ink)!important;font-weight:600}
       <a class="btn" href="sms:+15125889811">Text me</a>
       <a class="btn line" href="tel:+15125889811">Call</a>
     </div>
+    <div class="know rv">
+      <div><h4>How to pay</h4><p>Cash (preferred), Venmo or Zelle.</p></div>
+      <div><h4>What I need</h4><p>A hose with water and an open driveway.</p></div>
+    </div>
 
     <div class="lower">
       <div class="rv">
@@ -469,19 +568,19 @@ nav .gal{color:var(--ink)!important;font-weight:600}
         <input type="hidden" name="when" id="f-whenall">
         <p class="hp" aria-hidden="true"><label>Leave this empty<input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
         <div class="two">
-          <label>Your name<input id="f-name" name="name" autocomplete="name"></label>
-          <label>Vehicle<input id="f-car" name="car" placeholder="Year, make, model"></label>
+          <label>Your name<input id="f-name" required name="name" autocomplete="name"></label>
+          <label>Vehicle<input id="f-car" required name="car" placeholder="Year, make, model"></label>
         </div>
-        <label class="email-only">Your phone number<input id="f-phone" name="phone" type="tel" autocomplete="tel" placeholder="So I can text you back"></label>
+        <label class="email-only">Your phone number<input id="f-phone" required name="phone" type="tel" autocomplete="tel" placeholder="So I can text you back"></label>
         <div class="two">
           <label>Service<select id="f-svc" name="service"></select></label>
-          <label>Day<select id="f-date" name="day"></select></label>
+          <label>Day<select id="f-date" name="day" required></select></label>
         </div>
         <div class="two">
           <label>Time of day<select id="f-time" name="time"></select></label>
-          <label>Address or area<input id="f-where" name="where" autocomplete="street-address" placeholder="Where the car will be"></label>
+          <label>Address or area<input id="f-where" required name="where" autocomplete="street-address" placeholder="Where the car will be"></label>
         </div>
-        <label>Anything bothering you?<textarea id="f-note" name="notes" placeholder="Pet hair, stains, smells, dusty dash…"></textarea></label>
+        <label>Anything bothering you? <em class="opt">(optional)</em><textarea id="f-note" name="notes" placeholder="Pet hair, stains, smells, dusty dash…"></textarea></label>
         <div class="sendrow"><button class="btn" type="submit" id="sendbtn">Text my booking</button><button class="btn line text-only" type="button" id="mailbtn">Email my booking</button><button class="btn line email-only" type="button" id="textbtn">Text it instead</button></div>
         <div class="out" id="out" aria-live="polite">
           <span id="out-head">Your text app should open with this message. Hit send and I'll confirm the time.</span>
@@ -500,11 +599,18 @@ nav .gal{color:var(--ink)!important;font-weight:600}
     <h2 id="work-h">Gallery</h2>
     <p class="sub">Cars I've washed, and photos from my photography account.</p>
 
-    <h3 class="wsec">Detailing</h3>
+    <h3 class="wsec">Exterior</h3>
     <div class="wgrid">
       <figure class="ph tall"><img src="huracan-wash.jpg" alt="Blue Lamborghini Huracán covered in foam" loading="lazy"><figcaption>Huracán, foam wash</figcaption></figure>
       <figure class="ph"><img src="huracan-night.jpg" alt="Lamborghini Huracán at night with blue underglow" loading="lazy"><figcaption>Huracán, after dark</figcaption></figure>
       <figure class="ph"><img src="gallardo.jpg" alt="Blue Lamborghini Gallardo Spyder" loading="lazy" style="object-position:50% 65%"><figcaption>Gallardo Spyder</figcaption></figure>
+    </div>
+
+    <h3 class="wsec">Interior</h3>
+    <div class="ingrid">
+      <figure class="ph"><img src="huracan-interior.jpg" alt="Lamborghini Huracán interior with blue ambient lighting" loading="lazy"><figcaption>Huracán interior</figcaption></figure>
+      <figure class="ph"><img src="buckle-before.jpg" alt="Faded, dirty red seat belt buckle before cleaning" loading="lazy"><figcaption>Before</figcaption></figure>
+      <figure class="ph"><img src="buckle-after.jpg" alt="Clean bright red seat belt buckle after cleaning" loading="lazy"><figcaption>After</figcaption></figure>
     </div>
 
     <div class="ighead"><h3 class="wsec">Photography</h3><a class="btn line" href="https://www.instagram.com/aguptacam/">@aguptacam on Instagram</a></div>
@@ -524,12 +630,12 @@ nav .gal{color:var(--ink)!important;font-weight:600}
 const $ = s => document.querySelector(s);
 
 const services = [
-  {t:'Quick Wash', p:'$80', s:'$80', d:'A pink suds wash for a car that just needs a refresh.', l:['Pink suds foam','Full wash and dry','Wheels sprayed and rinsed']},
-  {t:'Full Wash', p:'$105', s:'$105', d:'Everything in the quick wash, plus rims deep-scrubbed and brake dust lifted off.', l:['Pink suds foam','Full wash and dry','Rims deep-scrubbed with a rotary drill brush']},
-  {t:'The Blue Lamb', p:'$125', s:'$125', d:'The full wash, finished with tire shine and a water-blocking layer.', l:['Pink suds foam','Full wash and dry','Rims deep-scrubbed with a rotary drill brush','Tire shine','H2O water-blocking layer']},
-  {t:'Interior', p:'$75–150', s:'$75–150', d:'The inside cleaned up, priced by how much work it needs.', l:["Price depends on how clean the car is","You get the price before I start"]},
-  {t:'Clay & wax', p:'$250', s:'$250', d:'The Blue Lamb wash, then a clay bar and wax for a smooth, glossy finish.', l:['The Blue Lamb wash included (required)','Clay bar treatment','Coat of wax']},
-  {t:'Car photography', p:'Ask', s:'Ask', d:'Photos of your car, fresh off a wash, for a sale listing, or just because it looks good.', l:['Tell me what you have in mind and I\'ll get back to you with a price']}
+  {t:'Quick Wash', p:'From $80', m:'30–45 min', d:'A pink suds wash for a car that just needs a refresh.', l:['Pink suds foam','Full wash and dry','Wheels sprayed and rinsed']},
+  {t:'Full Wash', p:'From $105', m:'45–60 min', d:'Everything in the quick wash, plus rims deep-scrubbed and brake dust lifted off.', l:['Pink suds foam','Full wash and dry','Rims deep-scrubbed with a rotary drill brush']},
+  {t:'The Blue Lamb', p:'From $125', m:'About 1 hour', d:'The full wash, finished with tire shine and a water-blocking layer.', l:['Pink suds foam','Full wash and dry','Rims deep-scrubbed with a rotary drill brush','Tire shine','H2O water-blocking layer']},
+  {t:'Interior', p:'From $75', m:'About 100–180 min', d:'The inside cleaned up, priced by how much work it needs.', l:["Price depends on how clean the car is","You get the price before I start"]},
+  {t:'Clay & wax', p:'From $250', m:'About 2 hours', d:'The Blue Lamb wash, then a clay bar and wax for a smooth, glossy finish.', l:['The Blue Lamb wash included (required)','Clay bar treatment','Coat of wax']},
+  {t:'Car photography', p:'Ask for price', d:'Photos of your car, fresh off a wash, for a sale listing, or just because it looks good.', l:['Tell me what you have in mind and I\'ll get back to you with a price']}
 ];
 const why = [
   {t:'On time', d:'I show up at the time we agree on.'},
@@ -564,7 +670,7 @@ function pick(i, focus){
   if(focus) tabs.children[i].focus({preventScroll:true});
   centerTab(tabs.children[i]);
   panel.setAttribute('aria-labelledby','tab-'+i);
-  panel.innerHTML = `<div class="pin"><div class="top"><span class="pprice">${s.p}</span></div><h3>${s.t}</h3><p class="desc">${s.d}</p><ul>${s.l.map(x=>`<li><i>${check}</i>${x}</li>`).join('')}</ul><div class="foot"><a class="btn" href="#contact">Book ${/Blue Lamb/.test(s.t) ? s.t : s.t.toLowerCase()}</a><span>Flexible pricing, just ask.</span></div></div>`;
+  panel.innerHTML = `<div class="pin"><div class="top"><span class="pprice">${s.p}</span>${s.m ? `<span class="ptime"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>${s.m}</span>` : ''}</div><h3>${s.t}</h3><p class="desc">${s.d}</p><ul>${s.l.map(x=>`<li><i>${check}</i>${x}</li>`).join('')}</ul><div class="foot"><a class="btn" href="#contact">Book ${/Blue Lamb/.test(s.t) ? s.t : s.t.toLowerCase()}</a><span>Message me for an exact price.</span></div></div>`;
   const f = $('#f-svc'); if(f) f.value = s.t;
 }
 tabs.addEventListener('click', e => { const b = e.target.closest('.tab'); if(b) pick(+b.dataset.i); });
@@ -619,8 +725,13 @@ function fillTimes(){
     if (!s.length) continue;
     const runs = [];
     for (const t of s) { const r = runs[runs.length - 1]; if (r && toMin(t) - toMin(r[r.length - 1]) === 30) r.push(t); else runs.push([t]); }
-    const range = runs.map(r => r.length === 1 ? r[0] : `${r[0]} to ${r[r.length - 1]}`).join(', ');
-    html += `<option value="${name.toLowerCase()} (${range})">${name} (${range})</option>`;
+    const short = n => { const t = fmtMin(n); return t.replace(':00 ', ' '); };
+    const range = runs.map(r => {
+      const s0 = toMin(r[0]), last = toMin(r[r.length - 1]);
+      const end = last + 30 === b ? b : last;          // runs into the next frame: show the frame edge
+      return end === s0 ? short(s0) : `${short(s0)}–${short(end)}`;
+    }).join(', ');
+    html += `<option value="${name.toLowerCase()} (${range})">${name} · ${range}</option>`;
   }
   $('#f-time').innerHTML = html;
 }
@@ -661,7 +772,28 @@ function buildMsg(){
     v('f-note') && `Notes: ${v('f-note')}`
   ].filter(Boolean).join('\n');
 }
+function missing(){
+  const need = [['f-name','your name'],['f-car','your vehicle'],['f-date','a day'],['f-where','the address or area']];
+  if (emailMode) need.splice(1, 0, ['f-phone','your phone number']);
+  const miss = [];
+  for (const [id, label] of need) {
+    const el = $('#'+id); const bad = !el.value.trim();
+    el.closest('label').classList.toggle('bad', bad);
+    if (bad) miss.push(label);
+  }
+  if (!miss.length) return false;
+  const list = miss.length > 1 ? miss.slice(0, -1).join(', ') + ' and ' + miss[miss.length - 1] : miss[0];
+  $('#out-head').textContent = `Please add ${list}.`;
+  $('#msg').textContent = ''; $('.outbtns').hidden = true; $('#out small').hidden = true;
+  document.querySelectorAll('.webmail').forEach(a => a.hidden = true);
+  $('#out').classList.add('open');
+  $('#form .bad input, #form .bad select')?.focus();
+  return true;
+}
+$('#form').addEventListener('input', e => e.target.closest('label')?.classList.remove('bad'));
+$('#form').addEventListener('change', e => e.target.closest('label')?.classList.remove('bad'));
 function openText(){
+  if (missing()) return;
   const body = buildMsg();
   showOut(body, "Your text app should open with this message. Hit send and I'll confirm the time.",
     smsLink(body), 'Open text again', 'On a computer? Copy it and text it to (512) 588-9811.');
@@ -669,6 +801,7 @@ function openText(){
 }
 const isPhone = /Android|iPhone|iPad|iPod/.test(navigator.userAgent) || (/Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
 function openMail(){
+  if (missing()) return;
   const body = buildMsg(), q = encodeURIComponent, subj = 'Booking request';
   if (isPhone) {
     showOut(body, "Your email app should open with this message. Hit send and I'll get back to you.",
@@ -698,11 +831,7 @@ $('#form').addEventListener('submit', async e => {
   e.preventDefault();
   if (!emailMode) return openText();
   buildMsg();
-  if (!$('#f-name').value.trim() || !$('#f-phone').value.trim()) {
-    $('#out-head').textContent = 'Add your name and phone number so I can text you back.';
-    $('#msg').textContent = ''; $('.outbtns').hidden = true; $('#out small').hidden = true;
-    $('#out').classList.add('open'); return;
-  }
+  if (missing()) return;
   const btn = $('#sendbtn'); btn.disabled = true; btn.textContent = 'Sending…';
   try {
     const r = await fetch('/', {method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:new URLSearchParams(new FormData($('#form'))).toString()});
