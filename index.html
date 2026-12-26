@@ -6,12 +6,12 @@
 <title>Blue Lamb Detailing | Car detailing in the Steiner area</title>
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="description" content="Blue Lamb Detailing: hand car washes, interiors, clay &amp; wax and car photography in the Steiner area. Washes from $80. Text (512) 588-9811 to book.">
+<meta name="description" content="Blue Lamb Detailing: hand car washes, interiors, engine bays, clay &amp; wax and car photography in the Steiner area. Washes from $100. Text (512) 588-9811 to book.">
 <link rel="canonical" href="https://bluelambdetailing.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Blue Lamb Detailing">
 <meta property="og:title" content="Blue Lamb Detailing | Car detailing in the Steiner area">
-<meta property="og:description" content="Blue Lamb Detailing: hand car washes, interiors, clay &amp; wax and car photography in the Steiner area. Washes from $80. Text (512) 588-9811 to book.">
+<meta property="og:description" content="Blue Lamb Detailing: hand car washes, interiors, engine bays, clay &amp; wax and car photography in the Steiner area. Washes from $100. Text (512) 588-9811 to book.">
 <meta property="og:url" content="https://bluelambdetailing.com/">
 <meta property="og:image" content="https://bluelambdetailing.com/huracan-side.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -254,14 +254,6 @@ html{scroll-padding-top:100px}
 
 /* service picker */
 .menu{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px;align-items:start}
-.tabs{display:flex;flex-direction:column;gap:6px}
-.tab{all:unset;box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 22px;border-radius:20px;cursor:pointer;color:rgba(255,255,255,.62);transition:background .25s,color .25s,transform .25s}
-.tab .tn{font:800 clamp(28px,3.2vw,44px)/1 "Saira Condensed",sans-serif;text-transform:uppercase}
-.tab .tp{font-weight:600;font-size:15px;white-space:nowrap;opacity:.9}
-.tab:hover{color:#fff;background:rgba(255,255,255,.08)}
-.tab[aria-selected=true]{background:#fff;color:var(--ink);transform:translateX(6px)}
-.tab[aria-selected=true] .tp{color:var(--blue)}
-.tab:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .panel{position:sticky;top:110px;background:#fff;color:var(--ink);border-radius:28px;padding:clamp(26px,3.4vw,44px);min-height:420px;box-shadow:0 30px 60px -30px rgba(0,0,0,.45)}
 .panel .pin{animation:swap .4s cubic-bezier(.2,.75,.2,1)}
 @keyframes swap{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
@@ -276,18 +268,10 @@ html{scroll-padding-top:100px}
 .panel .foot span{color:var(--mute);font-size:15px}
 @media(max-width:860px) and (min-width:561px){
   .menu{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:16px}
-  .tab{flex-direction:column;align-items:flex-start;gap:4px;padding:14px 16px}
-  .tab .tn{font-size:clamp(22px,3.4vw,28px)}
-  .tab[aria-selected=true]{transform:none}
   .panel{top:96px;padding:24px}
 }
 @media(max-width:560px){
   .menu{grid-template-columns:minmax(0,1fr)}
-  .tabs{position:relative;flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1 * clamp(18px,4vw,40px));padding:4px clamp(18px,4vw,40px) 8px;scrollbar-width:none}
-  .tabs::-webkit-scrollbar{display:none}
-  .tab{flex:none;scroll-snap-align:center;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;padding:14px 20px;background:rgba(255,255,255,.1)}
-  .tab .tn{font-size:24px}
-  .tab[aria-selected=true]{transform:none}
   .panel{position:static;min-height:0}
 }
 .price.rv{background:none;padding:0;margin-top:44px}
@@ -434,6 +418,98 @@ nav .gal{color:var(--ink)!important;font-weight:600}
 #form em.opt{font-style:normal;color:#6c7080;font-size:13px}
 #form label.bad input,#form label.bad select{border-color:#e0313f;box-shadow:0 0 0 1px #e0313f}
 
+/* wash + add-ons */
+.build{display:grid;gap:10px}
+.base{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 18px;background:#fff;color:var(--ink);border-radius:20px;padding:18px 20px}
+.base h3{font-size:clamp(28px,3vw,38px);text-transform:uppercase;margin:0 0 6px}
+.base p{grid-column:1/-1;margin:0;color:var(--mute);font-size:15px}
+.base b{font:800 26px/1 "Saira Condensed",sans-serif;color:var(--blue);white-space:nowrap;padding-top:4px;flex:none}
+.addh{margin:10px 0 0;font:800 22px/1 "Saira Condensed",sans-serif;text-transform:uppercase;color:#fff}
+.adds{display:grid;gap:8px}
+.add{all:unset;box-sizing:border-box;display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:13px 18px;border-radius:18px;cursor:pointer;color:#fff;background:rgba(255,255,255,.1);transition:background .2s,color .2s}
+.add:hover{background:rgba(255,255,255,.18)}
+.add:focus-visible,.chip:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.add i{width:24px;height:24px;border-radius:8px;border:2px solid rgba(255,255,255,.6);display:grid;place-items:center;box-sizing:border-box}
+.add i svg{width:14px;height:14px;opacity:0}
+.add strong{font:800 24px/1.05 "Saira Condensed",sans-serif;text-transform:uppercase}
+.add em{font-style:normal;font-weight:700;font-size:15px;white-space:nowrap}
+.add span{grid-column:2/-1;font-size:14.5px;line-height:1.4;color:rgba(255,255,255,.85)}
+.add[aria-pressed=true]{background:#fff;color:var(--ink)}
+.add[aria-pressed=true] i{background:var(--blue);border-color:var(--blue);color:#fff}
+.add[aria-pressed=true] i svg{opacity:1}
+.add[aria-pressed=true] em{color:var(--blue)}
+.add[aria-pressed=true] span{color:var(--mute)}
+.panel .sum{display:block;margin:14px 0 0}
+.panel .sum li{display:flex;justify-content:space-between;gap:14px;background:none;border-radius:0;padding:9px 0;border-bottom:1px solid var(--line);font-weight:600}
+.panel .sum li span:last-child{white-space:nowrap}
+.panel .tot{display:flex;justify-content:space-between;align-items:baseline;gap:14px;margin:16px 0 4px}
+.panel .tot b{font:800 clamp(38px,4vw,50px)/1 "Saira Condensed",sans-serif;color:var(--blue)}
+.panel .tot span{font-weight:700}
+.panel .mo{margin:0 0 18px;color:var(--mute);font-size:15px}
+.panel .note{margin:12px 0 0;font-size:14.5px;color:var(--mute)}
+.fpick>span{font-weight:600;font-size:14px;display:block;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{all:unset;box-sizing:border-box;cursor:pointer;padding:9px 14px;border-radius:12px;border:1px solid #343743;font-size:15px;font-weight:600;color:#c9ccd6}
+.chip:hover{border-color:#7f9bff}
+.chip[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+#f-total{margin:10px 0 0;font-size:15px;color:#a5a9b5}
+/* spa day */
+.spa{all:unset;box-sizing:border-box;cursor:pointer;position:relative;overflow:hidden;display:grid;gap:8px;padding:20px;border-radius:20px;color:#3d0a28;background:radial-gradient(circle at calc(100% - 34px) 30px,#fff 0 22px,transparent 23px),radial-gradient(circle at calc(100% - 74px) 8px,rgba(255,255,255,.75) 0 28px,transparent 29px),radial-gradient(circle at calc(100% - 4px) 62px,rgba(255,255,255,.6) 0 13px,transparent 14px),#ffc2e0;transition:transform .2s cubic-bezier(.3,1.6,.5,1)}
+.spa:hover{transform:translateY(-2px)}
+.spa:active{transform:scale(.98)}
+.spa:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.spa-t{font:800 clamp(40px,4.6vw,58px)/.9 "Saira Condensed",sans-serif;text-transform:uppercase}
+.spa-t{padding-right:86px;white-space:nowrap}
+.spa-d{margin-top:8px;font-size:15.5px;line-height:1.45;max-width:400px}
+.spa-go{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:4px}
+.spa-go b,.spa-go i{white-space:nowrap}
+.spa-go b{font:800 28px/1 "Saira Condensed",sans-serif}
+.spa-go i{font-style:normal;font-weight:700;font-size:15px;background:#3d0a28;color:#fff;border-radius:12px;padding:11px 16px}
+.bath{position:relative;margin:0 0 18px;padding:26px 10px 14px;border-radius:18px;background:var(--soft);overflow:hidden}
+.bath img{display:block;width:100%;height:auto;transition:filter .5s}
+.bath.dirty img{filter:saturate(.35) brightness(.72) sepia(.35)}
+.foam{position:absolute;inset:0;pointer-events:none}
+.foam i{position:absolute;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff 0 18%,#ffe3f1 45%,#ffb9db 100%);transform:translate(-50%,-50%) scale(0);animation:foamin .5s cubic-bezier(.3,1.7,.5,1) forwards}
+.foam i.pop{animation:foampop .32s ease-in forwards}
+@keyframes foamin{to{transform:translate(-50%,-50%) scale(1)}}
+@keyframes foampop{from{transform:translate(-50%,-50%) scale(1);opacity:1}40%{transform:translate(-50%,-50%) scale(1.25)}to{transform:translate(-50%,-10%) scale(0);opacity:0}}
+.shine{position:absolute;inset:0;opacity:0;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.9) 50%,transparent 58%);transform:translateX(-70%);mix-blend-mode:soft-light}
+.shine.go{animation:shine .9s ease-out}
+@keyframes shine{0%{opacity:1;transform:translateX(-70%)}100%{opacity:1;transform:translateX(70%)}}
+.add[aria-pressed=true] i,.chip[aria-pressed=true]{animation:tick .35s cubic-bezier(.3,1.8,.5,1)}
+@keyframes tick{0%{transform:scale(.7)}60%{transform:scale(1.18)}100%{transform:scale(1)}}
+.bub{position:fixed;z-index:50;pointer-events:none;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff 0 20%,#ffd6ea 60%,#ffb9db)}
+@media(prefers-reduced-motion:reduce){.foam i,.shine.go,.add i,.chip,.spa{animation:none!important;transition:none}}
+/* phones: nothing touches */
+footer .ph-no{white-space:nowrap}
+@media(max-width:600px){.ghost{display:none}.show{padding-top:26px}.holiday .snow{opacity:.3}}
+@media(max-width:400px){
+  nav .bar{gap:4px}
+  .logo{font-size:16px}
+  nav .links{gap:8px}
+  .base h3{font-size:25px}
+  .base b{font-size:22px}
+  .add{padding:13px 14px;gap:4px 12px}
+  .add strong{font-size:21px}
+  .add em{font-size:14px}
+}
+@media(max-width:350px){
+  .base h3,.base b,.base p{grid-column:1/-1}
+  .base b{padding:0 0 6px}
+  .add{grid-template-columns:26px minmax(0,1fr)}
+  .add em{grid-column:2}
+  .spa-go b{font-size:24px}
+  .spa-go i{padding:11px 12px;font-size:14px}
+}
+/* monthly plan */
+.mcard{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.9fr);gap:28px;align-items:center;background:var(--soft);border-radius:28px;padding:clamp(24px,3.4vw,44px)}
+.mcard h2{font-size:clamp(40px,5vw,64px);text-transform:uppercase;margin:0 0 14px}
+.mcard p{margin:0;max-width:520px;color:var(--mute)}
+.mside{background:var(--blue);color:#fff;border-radius:22px;padding:24px;display:grid;gap:8px;justify-items:start}
+.mside b{font:800 clamp(48px,5vw,64px)/.95 "Saira Condensed",sans-serif;text-transform:uppercase}
+.mside .btn{margin-top:8px;background:#fff;border-color:#fff;color:var(--ink)}
+@media(max-width:760px){.mcard{grid-template-columns:minmax(0,1fr)}}
+
 /* tighter spacing everywhere */
 section{padding:clamp(44px,6vw,76px) 0}
 .hero .top{padding-top:clamp(20px,4vw,52px)}
@@ -449,7 +525,6 @@ section{padding:clamp(44px,6vw,76px) 0}
 .holiday .hd-btn{margin-top:18px}
 .svc{margin-top:18px}
 .svc .head{margin-bottom:20px}
-.tab{padding:12px 18px}
 .panel{padding:clamp(20px,2.6vw,32px)}
 .panel h3{font-size:clamp(30px,3.2vw,44px);margin:8px 0 6px}
 .panel .desc{font-size:16px}
@@ -499,7 +574,7 @@ textarea{min-height:84px}
   <div class="wrap top">
     <h1><span class="ln"><b>Clean cars.</b></span><span class="ln"><b>Fair prices.</b></span></h1>
     <div class="intro">
-      <p>Hand washes, interiors, full details and car photography around the Steiner area.</p>
+      <p>Hand washes, interiors, engine bays and car photography around the Steiner area.</p>
       <div class="cta">
         <a class="btn" href="#contact">Get a quote</a>
         <a class="btn line" href="#services">See services</a>
@@ -535,8 +610,8 @@ textarea{min-height:84px}
         <p>your first detail with me.</p>
       </div>
       <div class="hd-card rv">
-        <b class="hd-big">Free<span> Quick Wash</span></b>
-        <p>Recommend me to your friends and your next Quick Wash is on me.</p>
+        <b class="hd-big">Free<span> wash</span></b>
+        <p>Recommend me to your friends and your next Blue Lamb Wash is on me.</p>
       </div>
     </div>
     <a class="btn hd-btn rv" href="#contact">Book your holiday wash</a>
@@ -547,10 +622,22 @@ textarea{min-height:84px}
   <div class="wrap">
     <div class="head">
       <h2 class="rv">What I do</h2>
-      <p class="rv">Everything is done by hand. Tell me about your car and what you're looking for, and I'll suggest what makes sense.</p>
+      <p class="rv">Every car starts with the Blue Lamb Wash. Tap what you want to add and see the starting price as you go.</p>
     </div>
-    <div class="menu rv"><div class="tabs" role="tablist" aria-label="Services" id="tabs"></div><div class="panel" id="panel" role="tabpanel" aria-live="polite"></div></div>
-    <div class="price rv"><strong>Starting prices.</strong><span>SUVs are typically more pricey, and interior cost rises with bigger cars. Message me for an exact price.</span></div>
+    <div class="menu rv">
+      <div class="build">
+        <div class="base"><h3>The Blue Lamb Wash</h3><b>From $100</b><p>Pink suds foam, a full hand wash and dry, wheels sprayed and rinsed. 30–45 min.</p></div>
+        <button type="button" class="spa" id="spa" aria-pressed="false">
+          <span class="spa-t">Spa Day</span>
+          <span class="spa-d">The whole car, top to bottom: wash, rims, tires, interior, engine bay, clay and wax. It takes a few hours, so go relax.</span>
+          <span class="spa-go"><b id="spa-p"></b><i id="spa-l">Run the bath</i></span>
+        </button>
+        <h4 class="addh">Or pick your own add-ons</h4>
+        <div class="adds" id="adds" role="group" aria-label="Add-ons"></div>
+      </div>
+      <div class="panel" id="panel"><div class="bath" id="bath" aria-hidden="true"><img src="huracan-side.png" alt=""><div class="shine"></div><div class="foam" id="foam"></div></div><div id="bill"></div></div>
+    </div>
+    <div class="price rv"><strong>Starting prices.</strong><span>Prices can go up depending on the size of your car and how much work it needs. SUVs are typically more pricey, and interior cost rises with bigger cars. Message me for an exact price.</span></div>
   </div>
 </section>
 
@@ -632,8 +719,9 @@ textarea{min-height:84px}
           <label>Vehicle<input id="f-car" required name="car" placeholder="Year, make, model"></label>
         </div>
         <label class="email-only">Your phone number<input id="f-phone" required name="phone" type="tel" autocomplete="tel" placeholder="So I can text you back"></label>
+        <div class="fpick"><span id="fpick-l">Blue Lamb Wash, plus</span><div class="chips" id="chips" role="group" aria-labelledby="fpick-l"></div><p id="f-total"></p><input type="hidden" id="f-svc" name="service"></div>
         <div class="two">
-          <label>Service<select id="f-svc" name="service"></select></label>
+          <label>How often<select id="f-plan" name="plan"><option value="once">Just this once</option><option value="monthly">Monthly plan (25% off)</option></select></label>
           <label>Day<select id="f-date" name="day" required></select></label>
         </div>
         <div class="two">
@@ -649,6 +737,22 @@ textarea{min-height:84px}
           <small>On a computer? Copy it and text it to (512) 588-9811.</small>
         </div>
       </form>
+    </div>
+  </div>
+</section>
+
+<section class="monthly" id="monthly">
+  <div class="wrap">
+    <div class="mcard rv">
+      <div>
+        <h2>Get on a<br>monthly plan</h2>
+        <p>I come back every month and your car stays clean. No hassle, and if you want to stop, just text me. Having regulars helps me a lot, and I really appreciate it.</p>
+      </div>
+      <div class="mside">
+        <b>25% off</b>
+        <span>every month. The Blue Lamb Wash goes from $100 to $75.</span>
+        <a class="btn" href="#form" id="gomonthly">Start a monthly plan</a>
+      </div>
     </div>
   </div>
 </section>
@@ -681,7 +785,7 @@ textarea{min-height:84px}
 <footer>
   <div class="wrap">
     <span class="logo">BLUE LAMB <span>DETAILING</span></span>
-    <span>Detailing &amp; car photography · Steiner area · (512) 588-9811</span>
+    <span>Detailing &amp; car photography · Steiner area · <b class="ph-no" style="font-weight:inherit">(512) 588-9811</b></span>
     <span><a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a></span>
   </div>
 </footer>
@@ -690,13 +794,15 @@ textarea{min-height:84px}
 {
 const $ = s => document.querySelector(s);
 
-const services = [
-  {t:'Quick Wash', p:'From $80', m:'30–45 min', d:'A pink suds wash for a car that just needs a refresh.', l:['Pink suds foam','Full wash and dry','Wheels sprayed and rinsed']},
-  {t:'Full Wash', p:'From $105', m:'45–60 min', d:'Everything in the quick wash, plus rims deep-scrubbed and brake dust lifted off.', l:['Pink suds foam','Full wash and dry','Rims deep-scrubbed with a rotary drill brush']},
-  {t:'The Blue Lamb', p:'From $125', m:'About 1 hour', d:'The full wash, finished with tire shine and a water-blocking layer.', l:['Pink suds foam','Full wash and dry','Rims deep-scrubbed with a rotary drill brush','Tire shine','H2O water-blocking layer']},
-  {t:'Interior', p:'From $115', m:'About 100–180 min', d:'The inside cleaned up, priced by how much work it needs.', l:["Price depends on how clean the car is","You get the price before I start"]},
-  {t:'Clay & wax', p:'From $250', m:'About 2 hours', d:'The Blue Lamb wash, then a clay bar and wax for a smooth, glossy finish.', l:['The Blue Lamb wash included (required)','Clay bar treatment','Coat of wax']},
-  {t:'Car photography', p:'Ask for price', d:'Photos of your car, fresh off a wash, for a sale listing, or just because it looks good.', l:['Tell me what you have in mind and I\'ll get back to you with a price']}
+const BASE = 100, MONTHLY_OFF = .25;
+/* add-ons: change a price here and the whole page follows. "needs" = has to go with these */
+const addons = [
+  {id:'rims', t:'Rim deep-scrub', p:30, m:'about 15 min', d:'Brake dust is what makes a clean car still look dirty. I scrub it out of every spoke with a rotary drill brush.'},
+  {id:'gloss', t:'Gloss & guard', p:35, d:'Dark, fresh tires and a water-blocking layer, so rain beads up on the paint.'},
+  {id:'interior', t:'Interior detail', p:140, m:'about 100–180 min', d:"It's the part of the car you actually sit in. Seats, mats, dash and the small spots people skip."},
+  {id:'engine', t:'Engine bay detail', p:100, up:true, d:"The part almost nobody cleans. Dust and grime cleaned off by hand, so it looks right when the hood's up."},
+  {id:'clay', t:'Clay & wax', p:160, m:'about 1 hour', needs:['rims','gloss'], d:'A clay bar pulls out what washing leaves behind, then wax for a smooth, deep shine.'},
+  {id:'photo', t:'Car photography', p:null, d:'Photos of your car right after it gets cleaned, for a sale listing or just because it looks good.'}
 ];
 const why = [
   {t:'On time', d:'I show up at the time we agree on.'},
@@ -717,34 +823,103 @@ const strip = [
 ];
 
 $('#strip').innerHTML = strip.map(s=>`<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${s[0]}</svg>${s[1]}</div>`).join('');
-const tabs = $('#tabs'), panel = $('#panel');
-tabs.innerHTML = services.map((s,i)=>`<button class="tab" role="tab" id="tab-${i}" aria-selected="false" data-i="${i}"><span class="tn">${s.t}</span><span class="tp">${s.p}</span></button>`).join('');
-const check = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
-/* on phones, slide the chosen bubble to the middle */
-function centerTab(t){
-  if (tabs.scrollWidth <= tabs.clientWidth) return;
-  tabs.scrollTo({left: t.offsetLeft - (tabs.clientWidth - t.offsetWidth) / 2, behavior: 'smooth'});
+const bill = $('#bill'), picked = new Set();
+const check = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+const byId = id => addons.find(a => a.id === id);
+const cost = a => a.p === null ? 'Ask for price' : `+$${a.p}${a.up ? ' & up' : ''}`;
+$('#adds').innerHTML = addons.map(a => `<button type="button" class="add" data-add="${a.id}" aria-pressed="false"><i>${check}</i><strong>${a.t}</strong><em>${cost(a)}</em><span>${a.d}${a.m ? ` Adds ${a.m}.` : ''}${a.needs ? ` Goes with ${a.needs.map(n => byId(n).t.toLowerCase()).join(' and ')}.` : ''}</span></button>`).join('');
+$('#chips').innerHTML = '<button type="button" class="chip" id="spachip" aria-pressed="false">Spa Day (all of it)</button>' + addons.map(a => `<button type="button" class="chip" data-add="${a.id}" aria-pressed="false">${a.t}</button>`).join('');
+const SPA = addons.filter(a => a.id !== 'photo');
+const isSpa = () => SPA.every(a => picked.has(a.id));
+$('#spa-p').textContent = 'From $' + SPA.reduce((n, a) => n + a.p, BASE);
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* the total rolls to its new number */
+let shown = BASE, roll = 0;
+function countTo(n){
+  cancelAnimationFrame(roll);
+  const from = shown, t0 = performance.now(), el = $('#tot');
+  shown = n;
+  if (calm || from === n) return;
+  el.textContent = money(from);
+  const step = t => { const k = Math.min(1, Math.max(0, (t - t0) / 380)); el.textContent = money(Math.round(from + (n - from) * (1 - (1 - k) ** 3))); if (k < 1) roll = requestAnimationFrame(step); };
+  roll = requestAnimationFrame(step);
+  setTimeout(() => { if (shown === n && $('#tot')) $('#tot').textContent = money(n); }, 450);
 }
-function pick(i, focus){
-  const s = services[i];
-  tabs.querySelectorAll('.tab').forEach((t,k)=>{ t.setAttribute('aria-selected', k===i); t.tabIndex = k===i ? 0 : -1; });
-  if(focus) tabs.children[i].focus({preventScroll:true});
-  centerTab(tabs.children[i]);
-  panel.setAttribute('aria-labelledby','tab-'+i);
-  panel.innerHTML = `<div class="pin"><div class="top"><span class="pprice">${s.p}</span>${s.m ? `<span class="ptime"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>${s.m}</span>` : ''}</div><h3>${s.t}</h3><p class="desc">${s.d}</p><ul>${s.l.map(x=>`<li><i>${check}</i>${x}</li>`).join('')}</ul><div class="foot"><a class="btn" href="#contact">Book ${/Blue Lamb/.test(s.t) ? s.t : s.t.toLowerCase()}</a><span>Message me for an exact price.</span></div></div>`;
-  const f = $('#f-svc'); if(f) f.value = s.t;
+/* little bubbles off whatever you tap */
+function bubbles(el){
+  if (calm) return;
+  const b = el.getBoundingClientRect();
+  for (let i = 0; i < 9; i++) {
+    const d = document.createElement('i'), z = 8 + Math.random() * 16;
+    d.className = 'bub';
+    d.style.cssText = `width:${z}px;height:${z}px;left:${b.left + 30 + Math.random() * Math.min(150, b.width - 40)}px;top:${b.top + b.height / 2}px`;
+    document.body.append(d);
+    d.animate([{transform:'translate(0,0) scale(.4)', opacity:1}, {transform:`translate(${Math.random() * 70 - 35}px,${-50 - Math.random() * 80}px) scale(1)`, opacity:0}], {duration:700 + Math.random() * 500, easing:'cubic-bezier(.2,.7,.3,1)'}).finished.finally(() => d.remove());
+  }
 }
-tabs.addEventListener('click', e => { const b = e.target.closest('.tab'); if(b) pick(+b.dataset.i); });
-tabs.addEventListener('keydown', e => {
-  const cur = [...tabs.children].findIndex(t=>t.getAttribute('aria-selected')==='true');
-  const n = services.length;
-  if(['ArrowDown','ArrowRight'].includes(e.key)){ e.preventDefault(); pick((cur+1)%n, true); }
-  if(['ArrowUp','ArrowLeft'].includes(e.key)){ e.preventDefault(); pick((cur-1+n)%n, true); }
+function glint(){ if (calm) return; const g = $('.shine'); g.classList.remove('go'); void g.offsetWidth; g.classList.add('go'); }
+/* spa day: foam the car, tick everything off one by one, rinse, shine */
+let bath = [];
+const later = (f, ms) => bath.push(setTimeout(f, ms));
+function drain(){ bath.forEach(clearTimeout); bath = []; $('#foam').innerHTML = ''; $('#bath').classList.remove('dirty'); }
+function spaDay(){
+  const off = isSpa();
+  drain();
+  if (off) { SPA.forEach(a => picked.delete(a.id)); draw(); return; }
+  if (calm) { SPA.forEach(a => picked.add(a.id)); draw(); return; }
+  $('#bath').classList.add('dirty');
+  const foam = $('#foam'), dots = [];
+  for (let i = 0; i < 90; i++) {
+    const d = document.createElement('i'), x = Math.random() * 100, z = 7 + Math.random() * 11;
+    d.style.cssText = `left:${x}%;top:${28 + Math.random() * 66}%;width:${z}%;aspect-ratio:1;animation-delay:${Math.round(x * 5 + Math.random() * 500)}ms`;
+    dots.push([x, d]); foam.append(d);
+  }
+  SPA.forEach((a, i) => later(() => { picked.add(a.id); draw(); }, 250 + i * 260));
+  later(() => $('#bath').classList.remove('dirty'), 1500);
+  dots.forEach(([x, d]) => later(() => { d.style.animationDelay = '0ms'; d.className = 'pop'; }, 1900 + x * 9));
+  later(glint, 2900);
+  later(() => { foam.innerHTML = ''; }, 3400);
+}
+const total = () => addons.reduce((n, a) => n + (picked.has(a.id) ? a.p || 0 : 0), BASE);
+const money = n => '$' + Math.floor(n);
+const monthly = () => $('#f-plan').value === 'monthly';
+const priceLine = () => `From ${money(monthly() ? total() * (1 - MONTHLY_OFF) : total())}${monthly() ? ' a month' : ''}${picked.has('photo') ? ', plus photography' : ''}`;
+function toggle(id){
+  if (picked.has(id)) {
+    picked.delete(id);
+    addons.forEach(a => { if (a.needs?.includes(id)) picked.delete(a.id); });
+  } else {
+    picked.add(id);
+    byId(id).needs?.forEach(n => picked.add(n));
+  }
+  draw();
+}
+function draw(){
+  document.querySelectorAll('[data-add]').forEach(b => b.setAttribute('aria-pressed', picked.has(b.dataset.add)));
+  const mine = addons.filter(a => picked.has(a.id));
+  const spa = isSpa();
+  $('#spa').setAttribute('aria-pressed', spa); $('#spachip').setAttribute('aria-pressed', spa);
+  $('#spa-l').textContent = spa ? 'Start over' : 'Run the bath';
+  bill.innerHTML = `<h3>${spa ? 'Spa Day' : 'Your car gets'}</h3><ul class="sum"><li><span>The Blue Lamb Wash</span><span>$${BASE}</span></li>${mine.map(a => `<li><span>${a.t}</span><span>${cost(a)}</span></li>`).join('')}</ul>${picked.has('clay') && !spa ? '<p class="note">Clay &amp; wax has to go with the rim deep-scrub and gloss &amp; guard, so they are included here.</p>' : ''}<div class="tot"><span>Starts at</span><b id="tot">${money(total())}</b></div><p class="mo">${money(total() * (1 - MONTHLY_OFF))} a month on the <a href="#monthly">monthly plan</a>.${picked.has('photo') ? ' Photography is priced separately.' : ''}</p><div class="foot"><a class="btn" href="#form">Book this</a><span>Message me for an exact price.</span></div>`;
+  countTo(total());
+  $('#f-svc').value = (spa ? 'Spa Day: ' : '') + ['Blue Lamb Wash', ...mine.map(a => a.t)].join(' + ');
+  $('#f-total').textContent = priceLine() + '. I\'ll confirm the exact price.';
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-add]'); if (!b) return;
+  drain(); toggle(b.dataset.add);
+  if (picked.has(b.dataset.add)) { bubbles(b); glint(); }
 });
+$('#spa').addEventListener('click', e => { if (!isSpa()) bubbles(e.currentTarget); spaDay();
+  if (isSpa() || calm || !bath.length) return;
+  /* on phones the car is further down, so bring it into view */
+  if (innerWidth <= 560) $('#panel').scrollIntoView({behavior:'smooth', block:'start'}); });
+$('#spachip').addEventListener('click', e => { if (!isSpa()) bubbles(e.currentTarget); spaDay(); });
+$('#f-plan').addEventListener('change', draw);
+$('#gomonthly').addEventListener('click', () => { $('#f-plan').value = 'monthly'; draw(); });
+draw();
 $('#cols').innerHTML = why.map((w,i)=>`<div class="rv" style="transition-delay:${i*120}ms"><h3>${w.t}</h3><p>${w.d}</p></div>`).join('');
 $('#tl').insertAdjacentHTML('beforeend', steps.map(s=>`<div class="st"><h3>${s.t}</h3><p>${s.d}</p></div>`).join(''));
-$('#f-svc').innerHTML = services.map(s=>`<option>${s.t}</option>`).join('') + '<option>Not sure yet</option>';
-pick(0);
 
 /* booking form: date + time pickers, opens a pre-written text */
 const pad = n => String(n).padStart(2,'0');
@@ -797,7 +972,7 @@ function fillTimes(){
   $('#f-time').innerHTML = html;
 }
 $('#f-date').addEventListener('change', fillTimes);
-$('#form').addEventListener('reset', () => setTimeout(fillTimes));
+$('#form').addEventListener('reset', () => setTimeout(() => { fillTimes(); drain(); picked.clear(); draw(); }));
 fillTimes();
 const smsLink = body => `sms:+15125889811${/iPhone|iPad|iPod|Mac/.test(navigator.userAgent) ? '&' : '?'}body=${encodeURIComponent(body)}`;
 /* booking emails go here */
@@ -828,6 +1003,8 @@ function buildMsg(){
     v('f-name') && `Name: ${v('f-name')}`,
     v('f-car') && `Car: ${v('f-car')}`,
     `Service: ${v('f-svc')}`,
+    `Starting price: ${priceLine()}`,
+    monthly() && 'Plan: Monthly (25% off)',
     when && `When: ${when}`,
     v('f-where') && `Where: ${v('f-where')}`,
     v('f-note') && `Notes: ${v('f-note')}`
