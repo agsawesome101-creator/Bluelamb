@@ -575,6 +575,81 @@ textarea{min-height:84px}
 .tl .st{padding-bottom:30px}
 .tl .st:last-child{padding-bottom:0}
 .tl .st h3{font-size:clamp(28px,3vw,34px)}
+
+/* booking: every answer washes a bit more of the car */
+.contact{overflow:clip}
+.contact .lower{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:18px;align-items:start}
+.contact .lower{scroll-margin-top:60px}
+.lhead{grid-column:1/-1;margin-bottom:8px}.lhead p{max-width:560px}
+.ticket{position:sticky;top:104px;background:var(--blue);border-radius:26px;padding:26px;overflow:hidden}
+.tcar{position:relative;aspect-ratio:1728/558;margin:4px -8px 20px}
+.tcar img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.tdirt{transition:clip-path .8s cubic-bezier(.3,.8,.3,1)}
+.tcar .shine{-webkit-mask:url(huracan-side.png) center/100% 100%;mask:url(huracan-side.png) center/100% 100%}
+.tbody b{font:800 28px/1.05 "Saira Condensed",sans-serif;text-transform:uppercase;display:block}
+.tbar{height:10px;border-radius:9px;background:rgba(255,255,255,.22);overflow:hidden;margin:12px 0 18px}
+.tbar i{display:block;height:100%;border-radius:9px;background:#fff;transform-origin:0 50%;transform:scaleX(0);transition:transform .6s cubic-bezier(.3,1.4,.5,1)}
+.ticket dl{margin:0;display:grid;gap:9px;font-size:15.5px;line-height:1.4}
+.ticket dl div{display:grid;grid-template-columns:62px minmax(0,1fr);gap:10px}
+.ticket dt{color:rgba(255,255,255,.75)}.ticket dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.ttot{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:18px;padding-top:16px;border-top:2px dashed rgba(255,255,255,.35)}
+.ttot strong{font:800 52px/1 "Saira Condensed",sans-serif}
+#form{background:#fff;color:var(--ink);border-radius:26px;padding:clamp(20px,2.8vw,36px);gap:34px}
+#form .hp{position:absolute}
+.q{display:grid;gap:12px}
+.q h4{margin:0;font:800 30px/1 "Saira Condensed",sans-serif;text-transform:uppercase}
+.contact .lower .hint{color:var(--mute);font-size:15px;margin-top:-6px}
+#form label{color:var(--ink);font-weight:600}
+#form em.opt{color:var(--mute);font-weight:500}
+#form input,#form textarea{color:var(--ink);background:var(--bg);border:2px solid transparent;border-radius:14px;min-height:54px;transition:border-color .2s,background .2s}
+#form input:focus,#form textarea:focus{border-color:var(--blue);background:#fff}
+#form button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;background:var(--soft);border-radius:16px}
+.seg button{all:unset;box-sizing:border-box;text-align:center;cursor:pointer;padding:13px 0;border-radius:12px;font:800 24px/1 "Saira Condensed",sans-serif;text-transform:uppercase;transition:background .2s,color .2s}
+.seg [aria-pressed=true]{background:var(--blue);color:#fff}
+#chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#chips .chip{display:grid;grid-template-columns:26px minmax(0,1fr);gap:0 10px;align-items:center;padding:13px 14px;border:0;border-radius:16px;background:var(--bg);color:var(--ink);transition:background .2s,color .2s,transform .15s}
+#chips .chip i{grid-row:span 2;width:26px;height:26px;border-radius:50%;box-shadow:inset 0 0 0 2px #c9c7c1;display:grid;place-items:center;color:var(--blue)}
+#chips .chip svg{width:15px;height:15px;transform:scale(0);transition:transform .3s cubic-bezier(.3,1.8,.5,1)}
+#chips .chip b{font:800 21px/1.05 "Saira Condensed",sans-serif;text-transform:uppercase}
+#chips .chip em{font-style:normal;font-weight:600;font-size:14.5px;color:var(--mute)}
+#chips .chip em small{font:inherit}
+#chips .chip[aria-pressed=true]{background:var(--blue);color:#fff}
+#chips .chip[aria-pressed=true] em{color:rgba(255,255,255,.85)}
+#chips .chip[aria-pressed=true] i{background:#fff;box-shadow:none}#chips .chip[aria-pressed=true] svg{transform:none}
+#chips #spachip{grid-column:1/-1;background:#f6c1de;color:#3d0a28}#chips #spachip em{color:#3d0a28}
+#chips #spachip i{box-shadow:inset 0 0 0 2px rgba(61,10,40,.4)}
+#chips #spachip[aria-pressed=true]{background:#3d0a28;color:#fff}#chips #spachip[aria-pressed=true] em{color:#f6c1de}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pl{all:unset;box-sizing:border-box;cursor:pointer;display:grid;gap:5px;align-content:start;padding:18px;border-radius:20px;background:var(--bg);transition:background .2s,color .2s,transform .15s}
+.pl b{font-weight:700;font-size:16px}.pl strong{font:800 46px/1 "Saira Condensed",sans-serif}.pl span{font-size:15px;color:var(--mute);line-height:1.35}
+.pl[aria-pressed=true]{background:var(--blue);color:#fff}.pl[aria-pressed=true] span{color:rgba(255,255,255,.85)}
+.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:8px}
+.day{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;padding:10px 4px 9px;border-radius:16px;background:var(--bg);font-size:14px;font-weight:600;line-height:1.25;transition:background .2s,color .2s,transform .15s}
+.day b{display:block;font:800 34px/1 "Saira Condensed",sans-serif}
+.times{display:flex;flex-wrap:wrap;gap:8px}
+.time{all:unset;box-sizing:border-box;cursor:pointer;padding:13px 16px;border-radius:14px;background:var(--bg);font-weight:600;font-size:15px;transition:background .2s,color .2s,transform .15s}
+.day[aria-pressed=true],.time[aria-pressed=true]{background:var(--blue);color:#fff}
+#form .chip:active,.pl:active,.day:active,.time:active{transform:scale(.95)}
+@media(hover:hover){.day:hover:not([aria-pressed=true]),.time:hover:not([aria-pressed=true]),.pl:hover:not([aria-pressed=true]),#chips .chip:hover:not([aria-pressed=true]):not(#spachip){background:var(--soft)}}
+.day[aria-pressed=true],.pl[aria-pressed=true],.time[aria-pressed=true]{animation:tick .35s cubic-bezier(.3,1.8,.5,1)}
+#form .fday.bad .day{box-shadow:inset 0 0 0 2px #e0313f}
+#form .btn{background:var(--ink);color:#fff;min-height:58px;flex:1 1 200px}#form .btn:hover{background:var(--blue);color:#fff}
+#form .btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px #c9c7c1}#form .btn.line:hover{background:var(--ink);color:#fff}
+#form.ready #sendbtn{background:var(--blue)}
+#form .out{background:var(--bg);border:0;border-radius:18px}#form .out pre{color:var(--ink)}#form .out small{color:var(--mute)}
+@media(max-width:860px){
+  .contact .lower{grid-template-columns:minmax(0,1fr);gap:12px}
+  .ticket{top:88px;z-index:6;display:grid;grid-template-columns:112px minmax(0,1fr);gap:14px;align-items:center;padding:12px 16px 12px 12px;border-radius:18px;box-shadow:0 14px 24px -14px rgba(0,0,0,.6)}
+  .tcar{margin:0}.ticket dl{display:none}
+  .tbody{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;align-items:center}
+  .tbody b{font-size:19px}.tbar{grid-column:1/-1;grid-row:2;margin:0;height:8px}
+  .ttot{margin:0;padding:0;border:0}.ttot span{display:none}.ttot strong{font-size:30px}
+  #form{scroll-margin-top:190px}
+}
+@media(max-width:480px){#form{padding:20px 14px}#chips{gap:8px}#chips .chip{padding:12px 9px;gap:2px 7px;grid-template-columns:20px minmax(0,1fr);align-content:center}#chips .chip i{width:20px;height:20px}#chips .chip svg{width:12px;height:12px}#chips .chip b{font-size:18px}#chips .chip em{font-size:14px;line-height:1.3}.pl{padding:15px}.pl strong{font-size:40px}.q h4{font-size:27px}}
+@media(max-width:360px){#chips,.plans{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.tdirt,.tbar i,.day,.pl,.time{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
@@ -586,6 +661,7 @@ textarea{min-height:84px}
       <a href="#services">Services</a>
       <a href="#how">How it works</a>
       <a href="#about">About</a>
+      <a href="monthly.html">Monthly plan</a>
       <a class="gal" href="#work">Gallery</a>
       <a class="btn" href="#contact">Book now</a>
     </div>
@@ -736,30 +812,54 @@ textarea{min-height:84px}
     </div>
 
     <div class="lower">
-      <div class="rv">
+      <div class="lhead">
         <h3>Book in one tap</h3>
         <p>Fill this out, tap the button, and your phone opens a text to me with everything already written. Just hit send.</p>
       </div>
-      <form id="form" class="rv" name="booking" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+      <aside class="ticket" id="ticket" aria-label="Your booking so far">
+        <div class="tcar"><img src="huracan-side.png" alt="" width="1728" height="558"><img class="tdirt" id="tdirt" src="car-dirt.webp" alt=""><div class="shine" id="tshine"></div></div>
+        <div class="tbody">
+          <b id="tstat" aria-live="polite">0% clean</b>
+          <div class="tbar"><i id="tbar"></i></div>
+          <dl id="tlist"></dl>
+          <div class="ttot"><span id="tper">Starts at</span><strong id="tsum"></strong></div>
+        </div>
+      </aside>
+      <form id="form" name="booking" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
         <input type="hidden" name="form-name" value="booking">
         <input type="hidden" name="when" id="f-whenall">
         <p class="hp" aria-hidden="true"><label>Leave this empty<input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
-        <div class="two">
+
+        <div class="q"><h4 id="fsize-l">What are you driving?</h4>
+          <div class="seg" role="group" aria-labelledby="fsize-l"><button type="button" data-size="car" aria-pressed="true">Car</button><button type="button" data-size="suv" aria-pressed="false">SUV</button></div><input type="hidden" id="f-size" name="size" value="Car">
+          <label>Year, make and model<input id="f-car" required name="car"></label>
+        </div>
+
+        <div class="q"><h4 id="fpick-l">What does it need?</h4>
+          <p class="hint">The Blue Lamb Wash is always included. Tap anything you want to add.</p>
+          <div class="chips" id="chips" role="group" aria-labelledby="fpick-l"></div><p id="f-total" hidden></p><input type="hidden" id="f-svc" name="service">
+        </div>
+
+        <div class="q"><h4 id="fplan-l">How often?</h4>
+          <div class="plans" role="group" aria-labelledby="fplan-l">
+            <button type="button" class="pl" data-plan="once"><b>Just this once</b><strong id="pl-once"></strong><span>One visit</span></button>
+            <button type="button" class="pl" data-plan="monthly"><b>Every month</b><strong id="pl-mo"></strong><span id="pl-save"></span></button>
+          </div>
+          <select id="f-plan" name="plan" hidden aria-hidden="true" tabindex="-1"><option value="once">Just this once</option><option value="monthly">Monthly plan (25% off)</option></select>
+        </div>
+
+        <div class="q fday"><h4 id="fday-l">What day works?</h4>
+          <div class="days" id="days" role="group" aria-labelledby="fday-l"></div>
+          <div class="times" id="times" role="group" aria-label="Time of day"></div>
+          <select id="f-date" name="day" hidden aria-hidden="true" tabindex="-1"></select><select id="f-time" name="time" hidden aria-hidden="true" tabindex="-1"></select>
+        </div>
+
+        <div class="q"><h4>Where, and who?</h4>
+          <label>Address or area<input id="f-where" required name="where" autocomplete="street-address"></label>
           <label>Your name<input id="f-name" required name="name" autocomplete="name"></label>
-          <label>Vehicle<input id="f-car" required name="car" placeholder="Year, make, model"></label>
+          <label class="email-only">Your phone number<input id="f-phone" required name="phone" type="tel" autocomplete="tel"></label>
+          <label><span>Anything bothering you? <em class="opt">(optional)</em></span><textarea id="f-note" name="notes" placeholder="Pet hair, stains, smells, dusty dash…"></textarea></label>
         </div>
-        <label class="email-only">Your phone number<input id="f-phone" required name="phone" type="tel" autocomplete="tel" placeholder="So I can text you back"></label>
-        <div class="fpick"><span id="fsize-l">Size</span><div class="chips" role="group" aria-labelledby="fsize-l"><button type="button" class="chip" data-size="car" aria-pressed="true">Car</button><button type="button" class="chip" data-size="suv" aria-pressed="false">SUV</button></div><input type="hidden" id="f-size" name="size" value="Car"></div>
-        <div class="fpick"><span id="fpick-l">Blue Lamb Wash, plus</span><div class="chips" id="chips" role="group" aria-labelledby="fpick-l"></div><p id="f-total"></p><input type="hidden" id="f-svc" name="service"></div>
-        <div class="two">
-          <label>How often<select id="f-plan" name="plan"><option value="once">Just this once</option><option value="monthly">Monthly plan (25% off)</option></select></label>
-          <label>Day<select id="f-date" name="day" required></select></label>
-        </div>
-        <div class="two">
-          <label>Time of day<select id="f-time" name="time"></select></label>
-          <label>Address or area<input id="f-where" required name="where" autocomplete="street-address" placeholder="Where the car will be"></label>
-        </div>
-        <label>Anything bothering you? <em class="opt">(optional)</em><textarea id="f-note" name="notes" placeholder="Pet hair, stains, smells, dusty dash…"></textarea></label>
         <div class="sendrow"><button class="btn" type="submit" id="sendbtn">Text my booking</button><button class="btn line text-only" type="button" id="mailbtn">Email my booking</button><button class="btn line email-only" type="button" id="textbtn">Text it instead</button></div>
         <div class="out" id="out" aria-live="polite">
           <span id="out-head">Your text app should open with this message. Hit send and I'll confirm the time.</span>
@@ -782,7 +882,7 @@ textarea{min-height:84px}
       <div class="mside">
         <b>25% off</b>
         <span>every month. The Blue Lamb Wash goes from $75 to $56, or from $90 to $67 for an SUV.</span>
-        <a class="btn" href="#form" id="gomonthly">Start a monthly plan</a>
+        <a class="btn" href="monthly.html">See the monthly plan</a>
       </div>
     </div>
   </div>
@@ -867,11 +967,12 @@ const byId = id => addons.find(a => a.id === id);
 const price = a => size === 'suv' && a.suv ? a.suv : a.p;
 const cost = a => a.p === null ? '<small>Ask for price</small>' : `${a.up ? '<small>from</small> ' : ''}$${price(a)}`;
 $('#adds').innerHTML = addons.map(a => `<button type="button" class="add" data-add="${a.id}" aria-pressed="false"><i>${check}</i><strong>${a.t}</strong><em>${cost(a)}</em><span>${a.d}${a.m ? ` Adds ${a.m}.` : ''}${a.needs ? ` Goes with ${a.needs.map(n => byId(n).t.toLowerCase()).join(' and ')}.` : ''}</span></button>`).join('');
-$('#chips').innerHTML = '<button type="button" class="chip" id="spachip" aria-pressed="false">Spa Day (all of it)</button>' + addons.map(a => `<button type="button" class="chip" data-add="${a.id}" aria-pressed="false">${a.t}</button>`).join('');
+$('#chips').innerHTML = `<button type="button" class="chip" id="spachip" aria-pressed="false"><i>${check}</i><b>Spa Day</b><em></em></button>` + addons.map(a => `<button type="button" class="chip" data-add="${a.id}" aria-pressed="false"><i>${check}</i><b>${a.t}</b><em>${cost(a)}</em></button>`).join('');
 const SPA = addons.filter(a => a.id !== 'photo');
 const isSpa = () => SPA.every(a => picked.has(a.id));
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* the total rolls to its new number */
+let booking = false;
 let shown = base(), roll = 0;
 function countTo(n){
   cancelAnimationFrame(roll);
@@ -937,20 +1038,28 @@ function draw(){
   const mine = addons.filter(a => picked.has(a.id));
   const spa = isSpa();
   document.querySelectorAll('[data-size]').forEach(b => b.setAttribute('aria-pressed', b.dataset.size === size));
-  document.querySelectorAll('.add em').forEach(e => { e.innerHTML = cost(byId(e.parentNode.dataset.add)); });
+  document.querySelectorAll('.add em, .chip[data-add] em').forEach(e => { e.innerHTML = cost(byId(e.parentNode.dataset.add)); });
   $('#base-p').textContent = 'From $' + base();
   $('#spa-p').textContent = 'From $' + SPA.reduce((n, a) => n + price(a), base());
   $('#spa').setAttribute('aria-pressed', spa); $('#spachip').setAttribute('aria-pressed', spa);
   $('#spa-l').textContent = spa ? 'Start over' : 'Run the bath';
-  bill.innerHTML = `<h3>${spa ? 'Spa Day' : 'Your car gets'}</h3><ul class="sum"><li><span>The Blue Lamb Wash${size === 'suv' ? ' (SUV)' : ''}</span><span>$${base()}</span></li>${mine.map(a => `<li><span>${a.t}</span><span>${cost(a)}</span></li>`).join('')}</ul>${picked.has('interior') ? '<p class="note">Pet hair and heavy stains cost extra, but only if your car has them.</p>' : ''}${picked.has('clay') && !spa ? '<p class="note">Clay &amp; wax has to go with the rim deep-scrub and gloss &amp; guard, so they are included here.</p>' : ''}<div class="tot"><span>Starts at</span><b id="tot">${money(total())}</b></div><p class="mo">${money(total() * (1 - MONTHLY_OFF))} a month on the <a href="#monthly">monthly plan</a>.${picked.has('photo') ? ' Photography is priced separately.' : ''}</p><div class="foot"><a class="btn" href="#form">Book this</a><span>Message me for an exact price.</span></div>`;
+  bill.innerHTML = `<h3>${spa ? 'Spa Day' : 'Your car gets'}</h3><ul class="sum"><li><span>The Blue Lamb Wash${size === 'suv' ? ' (SUV)' : ''}</span><span>$${base()}</span></li>${mine.map(a => `<li><span>${a.t}</span><span>${cost(a)}</span></li>`).join('')}</ul>${picked.has('interior') ? '<p class="note">Pet hair and heavy stains cost extra, but only if your car has them.</p>' : ''}${picked.has('clay') && !spa ? '<p class="note">Clay &amp; wax has to go with the rim deep-scrub and gloss &amp; guard, so they are included here.</p>' : ''}<div class="tot"><span>Starts at</span><b id="tot">${money(total())}</b></div><p class="mo">${money(total() * (1 - MONTHLY_OFF))} a month on the <a href="monthly.html">monthly plan</a>.${picked.has('photo') ? ' Photography is priced separately.' : ''}</p><div class="foot"><a class="btn" href="#form">Book this</a><span>Message me for an exact price.</span></div>`;
   countTo(total());
   $('#f-size').value = size === 'suv' ? 'SUV' : 'Car';
+  $('#spachip em').textContent = `Everything here except photos, ${$('#spa-p').textContent.toLowerCase()}`;
+  const mo = Math.floor(total() * (1 - MONTHLY_OFF));
+  $('#pl-once').textContent = money(total()); $('#pl-mo').textContent = money(mo);
+  $('#pl-save').textContent = `25% off, you save ${money(total() - mo)} each visit`;
+  document.querySelectorAll('[data-plan]').forEach(b => b.setAttribute('aria-pressed', b.dataset.plan === $('#f-plan').value));
+  if (booking) syncBook();
   $('#f-svc').value = (spa ? 'Spa Day: ' : '') + ['Blue Lamb Wash', ...mine.map(a => a.t)].join(' + ');
   $('#f-total').textContent = priceLine() + '. I\'ll confirm the exact price.';
 }
 document.addEventListener('click', e => {
   const z = e.target.closest('[data-size]');
   if (z) { size = z.dataset.size; draw(); return; }
+  const pl = e.target.closest('[data-plan]');
+  if (pl) { $('#f-plan').value = pl.dataset.plan; draw(); bubbles(pl); return; }
   const b = e.target.closest('[data-add]'); if (!b) return;
   drain(); toggle(b.dataset.add);
   if (picked.has(b.dataset.add)) { bubbles(b); glint(); }
@@ -961,13 +1070,20 @@ $('#spa').addEventListener('click', e => { if (!isSpa()) bubbles(e.currentTarget
   if (innerWidth <= 560) $('#panel').scrollIntoView({behavior:'smooth', block:'start'}); });
 $('#spachip').addEventListener('click', e => { if (!isSpa()) bubbles(e.currentTarget); spaDay(); });
 $('#f-plan').addEventListener('change', draw);
-$('#gomonthly').addEventListener('click', () => { $('#f-plan').value = 'monthly'; draw(); });
+/* coming from monthly.html: fill in the plan they built */
+const want = new URLSearchParams(location.search);
+if (want.get('plan') === 'monthly') {
+  $('#f-plan').value = 'monthly';
+  if (want.get('size') === 'suv') size = 'suv';
+  (want.get('add') || '').split(',').forEach(id => { if (byId(id)) { picked.add(id); byId(id).needs?.forEach(n => picked.add(n)); } });
+}
 draw();
 $('#cols').innerHTML = why.map((w,i)=>`<div class="rv" style="transition-delay:${i*120}ms"><h3>${w.t}</h3><p>${w.d}</p></div>`).join('');
 $('#tl').insertAdjacentHTML('beforeend', steps.map(s=>`<div class="st"><h3>${s.t}</h3><p>${s.d}</p></div>`).join(''));
 
 /* booking form: date + time pickers, opens a pre-written text */
 const pad = n => String(n).padStart(2,'0');
+const emailMode = document.documentElement.dataset.forms === 'netlify';
 /* open days and times come from availability.js */
 const AV = window.AVAILABILITY || {hours:{Sun:['8:00 AM','6:00 PM'],Mon:['8:00 AM','6:00 PM'],Tue:['8:00 AM','6:00 PM'],Wed:['8:00 AM','6:00 PM'],Thu:['8:00 AM','6:00 PM'],Fri:['8:00 AM','6:00 PM'],Sat:['8:00 AM','6:00 PM']}};
 const WEEKDAYS = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
@@ -1016,8 +1132,39 @@ function fillTimes(){
   }
   $('#f-time').innerHTML = html;
 }
-$('#f-date').addEventListener('change', fillTimes);
-$('#form').addEventListener('reset', () => setTimeout(() => { fillTimes(); drain(); picked.clear(); size = 'car'; draw(); }));
+/* tap a day, tap a time. The hidden selects hold the answer */
+$('#days').innerHTML = openDays.length ? openDays.map(o => { const [y, m, d] = o.key.split('-').map(Number), t = new Date(y, m - 1, d); return `<button type="button" class="day" data-day="${o.key}" aria-pressed="false">${t.toLocaleDateString('en-US', {weekday:'short'})}<b>${d}</b>${t.toLocaleDateString('en-US', {month:'short'})}</button>`; }).join('') : '<p class="hint">No open days right now. Text me and we can figure it out.</p>';
+function showTimes(){
+  $('#times').innerHTML = $('#f-date').value ? [...$('#f-time').options].map(o => `<button type="button" class="time" data-time="${o.value}" aria-pressed="${o.selected}">${o.textContent}</button>`).join('') : '';
+}
+$('#days').addEventListener('click', e => {
+  const b = e.target.closest('.day'); if (!b) return;
+  $('#f-date').value = b.dataset.day; fillTimes(); showTimes(); $('.fday').classList.remove('bad'); bubbles(b); syncBook();
+});
+$('#times').addEventListener('click', e => {
+  const b = e.target.closest('.time'); if (!b) return;
+  $('#f-time').value = b.dataset.time;
+  document.querySelectorAll('.time').forEach(t => t.setAttribute('aria-pressed', t === b)); bubbles(b); syncBook();
+});
+let washed = 0;
+function syncBook(){
+  const v = id => $('#' + id).value.trim(), day = openDays.find(o => o.key === v('f-date'));
+  const need = [v('f-car').length > 1, !!day, v('f-where').length > 2, v('f-name').length > 1, ...(emailMode ? [v('f-phone').length > 6] : [])];
+  const n = need.filter(Boolean).length, k = n / need.length;
+  $('#tdirt').style.clipPath = `inset(0 0 0 ${k * 100}%)`;
+  $('#tbar').style.transform = `scaleX(${k})`;
+  $('#tstat').textContent = k === 1 ? 'All clean' : `${Math.round(k * 100)}% clean`;
+  $('#form').classList.toggle('ready', k === 1);
+  document.querySelectorAll('.day').forEach(b => b.setAttribute('aria-pressed', b.dataset.day === v('f-date')));
+  const list = [['Car', v('f-car') || (size === 'suv' ? 'SUV' : 'Car')], ['Getting', isSpa() ? 'Spa Day' + (picked.has('photo') ? ' + photography' : '') : v('f-svc')], ['When', day ? day.label + ($('#f-time').value !== 'Any time' ? ', ' + $('#f-time').value : '') : ''], ['Where', v('f-where')]];
+  $('#tlist').replaceChildren(...list.filter(l => l[1]).map(l => { const d = document.createElement('div'), t = document.createElement('dt'), x = document.createElement('dd'); t.textContent = l[0]; x.textContent = l[1]; d.append(t, x); return d; }));
+  $('#tsum').textContent = money(monthly() ? total() * (1 - MONTHLY_OFF) : total());
+  $('#tper').textContent = monthly() ? 'Starts at, a month' : 'Starts at';
+  if (n > washed && !calm) { bubbles($('.tcar')); if (k === 1) { const t = $('#tshine'); t.classList.remove('go'); void t.offsetWidth; t.classList.add('go'); bubbles($('.tcar')); bubbles($('.tbody')); } }
+  washed = n;
+}
+$('#form').addEventListener('input', () => syncBook());
+$('#form').addEventListener('reset', () => setTimeout(() => { fillTimes(); showTimes(); drain(); picked.clear(); size = 'car'; draw(); }));
 fillTimes();
 const smsLink = body => `sms:+15125889811${/iPhone|iPad|iPod|Mac/.test(navigator.userAgent) ? '&' : '?'}body=${encodeURIComponent(body)}`;
 /* booking emails go here */
@@ -1026,7 +1173,6 @@ const BOOK_CC = 'bluelambdetailing@gmail.com';
 const mailLink = body => `mailto:${BOOK_EMAIL}?cc=${BOOK_CC}&subject=${encodeURIComponent('Booking request')}&body=${encodeURIComponent(body)}`;
 if (!BOOK_EMAIL) $('#mailbtn').remove();
 else $('.lower p').textContent = 'Fill this out and pick text or email. Your phone opens it with everything already written. Just hit send.';
-const emailMode = document.documentElement.dataset.forms === 'netlify';
 if (emailMode) {
   document.body.classList.add('emailmode');
   $('#sendbtn').textContent = 'Send booking';
@@ -1062,7 +1208,7 @@ function missing(){
   const miss = [];
   for (const [id, label] of need) {
     const el = $('#'+id); const bad = !el.value.trim();
-    el.closest('label').classList.toggle('bad', bad);
+    el.closest('label, .fday').classList.toggle('bad', bad);
     if (bad) miss.push(label);
   }
   if (!miss.length) return false;
@@ -1071,7 +1217,7 @@ function missing(){
   $('#msg').textContent = ''; $('.outbtns').hidden = true; $('#out small').hidden = true;
   document.querySelectorAll('.webmail').forEach(a => a.hidden = true);
   $('#out').classList.add('open');
-  $('#form .bad input, #form .bad select')?.focus();
+  $('#form .bad input, #form .bad .day')?.focus();
   return true;
 }
 $('#form').addEventListener('input', e => e.target.closest('label')?.classList.remove('bad'));
@@ -1137,6 +1283,9 @@ $('#copy').addEventListener('click', async () => {
   try { await navigator.clipboard.writeText($('#msg').textContent); $('#copy').textContent = 'Copied'; }
   catch { $('#copy').textContent = 'Select the text above to copy'; }
 });
+
+booking = true; syncBook();
+if (want.get('plan')) addEventListener('load', () => setTimeout(() => $('.lower').scrollIntoView({behavior:'instant'}), 60));
 
 /* reveal on scroll */
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
