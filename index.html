@@ -546,6 +546,7 @@ section{padding:clamp(44px,6vw,76px) 0}
 .reviews{margin-top:14px;gap:14px}
 .review{padding:20px 22px}
 .review blockquote{font-size:clamp(24px,2.6vw,32px)}
+.reviews .big{grid-column:1/-1;gap:16px}
 .teaser{padding-bottom:clamp(36px,5vw,60px)}
 .tz{padding:clamp(16px,2.2vw,24px)}
 .steps .grid{gap:36px}
@@ -658,13 +659,17 @@ textarea{min-height:84px}
     <h2 class="rv">What you can<br>expect</h2>
     <div class="cols" id="cols"></div>
     <div class="reviews">
+      <figure class="review big rv">
+        <blockquote>“Atharv did a great job detailing and cleaning our two cars. His attention to detail was exceptional. I would recommend his services.”</blockquote>
+        <figcaption><b>Kara C.</b><span>5 star Google review</span></figcaption>
+      </figure>
       <figure class="review rv">
         <blockquote>“It looks great! You are amazing.”</blockquote>
         <figcaption><b>Mandy M.</b><span>Gallardo Spyder</span></figcaption>
       </figure>
       <figure class="review rv">
-        <blockquote>“Good job dude!”</blockquote>
-        <figcaption><b>Shirish G.</b><span>Customer</span></figcaption>
+        <blockquote>“Great attention to detail. Very happy after entrusting my Huracán to Blue Lamb Detailing! I'll never go to anyone else as long as they're here.”</blockquote>
+        <figcaption><b>Shirish G.</b><span>Huracán</span></figcaption>
       </figure>
     </div>
   </div>
@@ -821,7 +826,7 @@ const addons = [
   {id:'gloss', t:'Gloss & guard', p:35, d:'Dark, fresh tires and a water-blocking layer, so rain beads up on the paint.'},
   {id:'interior', t:'Interior detail', p:100, suv:125, up:true, m:'about 100–180 min', d:"It's the part of the car you actually sit in. Seats, mats, dash and the small spots people skip are all included. Pet hair is extra."},
   {id:'engine', t:'Engine bay detail', p:75, up:true, d:"The part almost nobody cleans. Dust and grime cleaned off by hand, so it looks right when the hood's up."},
-  {id:'clay', t:'Clay & wax', p:160, m:'about 1 hour', needs:['rims','gloss'], d:'A clay bar pulls out what washing leaves behind, then wax for a smooth, deep shine.'},
+  {id:'clay', t:'Clay & wax', p:160, suv:190, m:'about 1 hour', needs:['rims','gloss'], d:'A clay bar pulls out what washing leaves behind, then wax for a smooth, deep shine.'},
   {id:'photo', t:'Car photography', p:null, d:'Photos of your car right after it gets cleaned, for a sale listing or just because it looks good.'}
 ];
 const why = [
