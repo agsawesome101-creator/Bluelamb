@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book online | Blue Lamb Detailing</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="description" content="Book a car detail in the Steiner area. Pick a size and a day, and I will reply with a price and a time.">
+<link rel="canonical" href="https://bluelambdetailing.com/book.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Blue Lamb Detailing">
+<meta property="og:title" content="Book online | Blue Lamb Detailing">
+<meta property="og:description" content="Book a car detail in the Steiner area. Pick a size and a day, and I will reply with a price and a time.">
+<meta property="og:url" content="https://bluelambdetailing.com/book.html">
+<meta property="og:image" content="https://bluelambdetailing.com/huracan-side.png">
+<meta name="twitter:card" content="summary_large_image">
+<script src="availability.js"></script>
+<script src="wash.js?v=4"></script>
+<script src="prices.js"></script>
+<link rel="preload" href="saira-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+<nav id="nav">
+  <div class="wrap"><div class="bar">
+    <a class="logo" href="index.html#top"><svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#1446ff"/><path d="M9 25c2-6 7-9 13-9 4 0 7 2 9 5l-2 4H9z" fill="#fff"/><circle cx="14" cy="26" r="3" fill="#0a1f8f"/><circle cx="27" cy="26" r="3" fill="#0a1f8f"/></svg>BLUE LAMB <span>DETAILING</span></a>
+    <div class="links">
+      <a href="index.html#services">Services</a>
+      <a href="index.html#how">How it works</a>
+      <a href="index.html#about">About</a>
+      <a href="monthly.html">Monthly plan</a>
+      <a class="gal" href="index.html#work">Gallery</a>
+      <a class="btn" href="book.html" aria-current="page">Book now</a>
+    </div>
+  </div></div>
+</nav>
+
+<main>
+<header class="sub"><div class="wrap">
+  <h1>Book online</h1>
+  <p class="lead">It takes about a minute. Your text or email opens already written, so you just hit send. Rather talk? <a href="sms:+15125889811">Text</a> or <a href="tel:+15125889811">call</a> me.</p>
+</div></header>
+<section class="contact page"><div class="wrap">
+    <div class="lower" id="book">
+      <aside class="ticket" id="ticket" aria-label="Your booking so far">
+        <div class="tcar"><img src="car-ferrari.webp" alt="" width="960" height="450" draggable="false"><canvas class="tdirt" id="tdirt" width="960" height="450" aria-hidden="true"></canvas><div class="shine" id="tshine"></div></div>
+        <div class="tbody">
+          <b id="tstat">0% clean</b>
+          <div class="tbar"><i id="tbar"></i></div>
+          <p id="tleft" aria-live="polite"></p>
+          <dl id="tlist"></dl>
+          <div class="ttot"><span id="tper">Your price</span><strong id="tsum"></strong></div>
+        </div>
+      </aside>
+      <form id="form" name="booking" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+        <input type="hidden" name="form-name" value="booking">
+        <input type="hidden" name="when" id="f-whenall">
+        <p class="hp" aria-hidden="true"><label>Leave this empty<input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+
+        <div class="q"><h4 id="fsize-l">What are you driving?</h4>
+          <div class="seg" role="group" aria-labelledby="fsize-l"><button type="button" data-size="car" aria-pressed="true">Car</button><button type="button" data-size="suv" aria-pressed="false">SUV</button></div><input type="hidden" id="f-size" name="size" value="Car">
+          <div class="exact"><p>Know the exact car? <em>Skip this if you want, the size is enough.</em></p>
+            <div class="ymm"><select id="c-year" aria-label="Year"><option value="">Year</option></select><select id="c-make" aria-label="Make"><option value="">Make</option></select><select id="c-model" aria-label="Model" disabled><option value="">Model</option></select></div>
+            <input id="c-other" aria-label="Type your car" placeholder="Type your car" hidden></div><input type="hidden" id="f-car" name="car">
+        </div>
+
+        <div class="q"><h4 id="fpick-l">What do you have in mind?</h4>
+          <p class="hint">A rough idea is fine. We can figure out the rest together.</p>
+          <div class="ideas" id="ideas" role="group" aria-labelledby="fpick-l"></div>
+          <label class="story"><span>Tell me about it <em class="opt">(optional)</em></span><textarea id="f-note" name="notes" placeholder="Dog hair in the back, coffee stain, just really dusty…"></textarea></label>
+          <details class="pick" id="pick"><summary>Already know what you want? Pick exact services</summary><div class="chips" id="chips" role="group" aria-label="Exact services"></div></details><p class="petn">Pet hair can add a little to the price because it takes longer to get out. You'll always know the price before I start.</p><p id="f-total" hidden></p><input type="hidden" id="f-svc" name="service">
+        </div>
+
+        <div class="q"><h4 id="fplan-l">How often?</h4>
+          <div class="plans" role="group" aria-labelledby="fplan-l">
+            <button type="button" class="pl" data-plan="once"><b>Just this once</b><strong id="pl-once"></strong><span>One visit</span></button>
+            <button type="button" class="pl" data-plan="monthly"><b>Every month</b><strong id="pl-mo"></strong><span id="pl-save"></span></button>
+          </div>
+          <select id="f-plan" name="plan" hidden aria-hidden="true" tabindex="-1"><option value="once">Just this once</option><option value="monthly">Monthly plan (25% off the wash)</option></select>
+        </div>
+
+        <div class="q fday"><div class="dhead"><h4 id="fday-l">What day works?</h4><div class="darr"><button type="button" id="dprev" aria-label="Earlier days"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" id="dnext" aria-label="Later days"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
+          <div class="days" id="days" role="group" aria-labelledby="fday-l"></div>
+          <div class="times" id="times" role="group" aria-label="Time of day"></div>
+          <select id="f-date" name="day" hidden aria-hidden="true" tabindex="-1"></select><select id="f-time" name="time" hidden aria-hidden="true" tabindex="-1"></select>
+        </div>
+
+        <div class="q"><h4>Where, and who?</h4>
+          <label>Address or area<input id="f-where" required name="where" autocomplete="street-address"></label>
+          <label>Your name<input id="f-name" required name="name" autocomplete="name"></label>
+          <label class="email-only">Your phone number<input id="f-phone" required name="phone" type="tel" autocomplete="tel"></label>
+        </div>
+        <div class="sendrow"><button class="btn" type="submit" id="sendbtn">Text my booking</button><button class="btn line text-only" type="button" id="mailbtn">Email my booking</button><button class="btn line email-only" type="button" id="textbtn">Text it instead</button></div>
+        <div class="out" id="out" aria-live="polite">
+          <span id="out-head">Your text app should open with this message. Hit send and I'll confirm the time.</span>
+          <pre id="msg"></pre>
+          <div class="outbtns"><a class="btn webmail" id="gmail" href="#" target="_blank" rel="noopener">Open in Gmail</a><a class="btn line webmail" id="outlook" href="#" target="_blank" rel="noopener">Open in Outlook</a><a class="btn" id="resend" href="#">Open text again</a><button class="btn line" type="button" id="copy">Copy message</button></div>
+          <small>On a computer? Copy it and text it to (512) 588-9811.</small>
+        </div>
+      </form>
+    </div>
+</div></section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="logo">BLUE LAMB <span>DETAILING</span></span>
+    <span>Detailing &amp; car photography · Steiner area · <b class="ph-no" style="font-weight:inherit">(512) 588-9811</b></span>
+    <span><a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a></span>
+  </div>
+</footer>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+
+/* starting price of the wash: car and SUV */
+const WASH = PRICES.wash, MONTHLY_OFF = PRICES.monthlyOff;
+let size = 'car', kind = 'car', unsure = true; /* unsure: they want help picking */
+const setKind = k => { kind = window.SIZES?.[k] ? k : k === 'big' ? 'suv' : k; size = kind === 'car' ? 'car' : 'suv'; };
+const kindName = () => window.SIZES?.[kind].full || (size === 'suv' ? 'SUV' : 'Car');
+if (window.sizeCards) document.querySelectorAll('#form .seg').forEach(e => { e.innerHTML = sizeCards(WASH); });
+const base = () => WASH[size];
+/* prices come from prices.js */
+const addons = PRICES.addons;
+const picked = new Set();
+const check = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+const byId = id => addons.find(a => a.id === id);
+const price = a => kind === 'big' && a.big ? a.big : size === 'suv' && a.suv ? a.suv : a.p;
+const cost = a => a.p === null ? '<small>Ask for price</small>' : `<small>from</small> $${price(a)}`;
+$('#chips').innerHTML = `<button type="button" class="chip" id="spachip" aria-pressed="false"><i>${check}</i><b>Spa Day</b><em></em></button>` + addons.map(a => `<button type="button" class="chip" data-add="${a.id}" aria-pressed="false"><i>${check}</i><b>${a.t}</b><em>${cost(a)}</em></button>`).join('');
+const SPA = addons.filter(a => a.id !== 'photo');
+const isSpa = () => SPA.every(a => picked.has(a.id));
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let booking = false;
+function sud(x, y){
+  if (calm) return;
+  const d = document.createElement('i'), z = 6 + Math.random() * 13; d.className = 'bub';
+  d.style.cssText = `width:${z}px;height:${z}px;left:${x + Math.random() * 24 - 12}px;top:${y - z / 2}px`; document.body.append(d);
+  d.animate([{transform:'scale(.4)', opacity:1}, {transform:`translate(${Math.random() * 40 - 20}px,${-30 - Math.random() * 60}px)`, opacity:0}], {duration:700}).finished.finally(() => d.remove());
+}
+function spaDay(){ const off = isSpa(); unsure = false; SPA.forEach(a => off ? picked.delete(a.id) : picked.add(a.id)); draw(); }
+const spaFrom = () => SPA.reduce((n, a) => n + price(a), base());
+const total = () => addons.reduce((n, a) => n + (picked.has(a.id) ? price(a) || 0 : 0), base());
+/* monthly plan: the discount is only on the wash, add-ons stay regular price */
+const moTotal = () => total() - base() + Math.floor(base() * (1 - MONTHLY_OFF));
+const money = n => '$' + Math.floor(n);
+const monthly = () => $('#f-plan').value === 'monthly';
+const priceLine = () => `From ${money(monthly() ? moTotal() : total())}${monthly() ? ' a month' : ''}${picked.has('photo') ? ', plus photography' : ''}`;
+function toggle(id){
+  if (picked.has(id)) {
+    picked.delete(id);
+    addons.forEach(a => { if (a.needs?.includes(id)) picked.delete(a.id); });
+  } else {
+    picked.add(id);
+    byId(id).needs?.forEach(n => picked.add(n));
+  }
+  draw();
+}
+function draw(){
+  document.querySelectorAll('[data-add]').forEach(b => b.setAttribute('aria-pressed', picked.has(b.dataset.add)));
+  const mine = addons.filter(a => picked.has(a.id));
+  const spa = isSpa();
+  document.querySelectorAll('[data-size]').forEach(b => b.setAttribute('aria-pressed', b.dataset.size === kind));
+  document.querySelectorAll('.chip[data-add] em').forEach(e => { e.innerHTML = cost(byId(e.parentNode.dataset.add)); });
+  $('#spachip').setAttribute('aria-pressed', spa);
+  const idea = !picked.size ? (unsure ? 'help' : 'wash') : spa ? 'spa' : picked.size === 1 && picked.has('interior') ? 'inout' : '';
+  $('#ideas').innerHTML || ($('#ideas').innerHTML = [['help', 'Help me pick'], ['wash', 'Just a wash'], ['inout', 'Inside and out'], ['spa', 'Spa Day']].map(([k, t]) => `<button type="button" data-idea="${k}"><b>${t}</b><em></em></button>`).join(''));
+  const say = {help:'Not sure yet, and that\'s fine', wash:`Outside only, from $${base()}`, inout:`Wash and interior, from $${base() + price(byId('interior'))}`, spa:`Full detail, from $${spaFrom()}`};
+  document.querySelectorAll('[data-idea]').forEach(b => { b.setAttribute('aria-pressed', b.dataset.idea === idea); b.querySelector('em').textContent = say[b.dataset.idea]; });
+  if (!idea) $('#pick').open = true;
+  $('#f-size').value = kindName();
+  $('#spachip em').textContent = `Everything here except photos, from $${spaFrom()}`;
+  const mo = moTotal();
+  $('#pl-once').innerHTML = '<small class="fr">from</small> ' + money(total()); $('#pl-mo').innerHTML = '<small class="fr">from</small> ' + money(mo);
+  $('#pl-save').textContent = `25% off the wash, you save ${money(total() - mo)} each visit`;
+  document.querySelectorAll('[data-plan]').forEach(b => b.setAttribute('aria-pressed', b.dataset.plan === $('#f-plan').value));
+  $('#f-svc').value = idea === 'help' ? 'Not sure yet, help me pick' : (spa ? 'Spa Day: ' : '') + ['Blue Lamb Wash', ...mine.map(a => a.t)].join(' + ');
+  if (booking) syncBook();
+  $('#f-total').textContent = priceLine() + '. I\'ll confirm the exact price.';
+}
+document.addEventListener('click', e => {
+  const z = e.target.closest('[data-size]');
+  if (z) { setKind(z.dataset.size); draw(); return; }
+  const pl = e.target.closest('[data-plan]');
+  if (pl) { $('#f-plan').value = pl.dataset.plan; draw(); return; }
+  const id = e.target.closest('[data-idea]');
+  if (id) { const w = id.dataset.idea; picked.clear(); unsure = w === 'help'; if (w === 'inout') picked.add('interior'); if (w === 'spa') SPA.forEach(a => picked.add(a.id)); draw(); return; }
+  const b = e.target.closest('[data-add]'); if (!b) return;
+  unsure = false;
+  toggle(b.dataset.add);
+});
+$('#spachip').addEventListener('click', e => { spaDay(); });
+$('#f-plan').addEventListener('change', draw);
+/* coming from the home page or the monthly page: fill in what they picked there */
+const want = new URLSearchParams(location.search);
+if (want.has('size') || want.has('plan')) unsure = false;
+if (want.get('plan') === 'monthly') $('#f-plan').value = 'monthly';
+if (['suv', 'big'].includes(want.get('size'))) setKind(want.get('size'));
+(want.get('add') || '').split(',').forEach(id => { if (byId(id)) { picked.add(id); byId(id).needs?.forEach(n => picked.add(n)); } });
+draw();
+
+/* booking form: date + time pickers, opens a pre-written text */
+const pad = n => String(n).padStart(2,'0');
+const emailMode = document.documentElement.dataset.forms === 'netlify';
+/* open days and times come from availability.js */
+const AV = window.AVAILABILITY || {hours:{Sun:['8:00 AM','6:00 PM'],Mon:['8:00 AM','6:00 PM'],Tue:['8:00 AM','6:00 PM'],Wed:['8:00 AM','6:00 PM'],Thu:['8:00 AM','6:00 PM'],Fri:['8:00 AM','6:00 PM'],Sat:['8:00 AM','6:00 PM']}};
+const WEEKDAYS = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const isoDay = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const toMin = t => { const m = /^(\d{1,2}):(\d{2})\s*(AM|PM)$/i.exec(String(t).trim()); if (!m) return null; return (+m[1] % 12 + (/pm/i.test(m[3]) ? 12 : 0)) * 60 + +m[2]; };
+const fmtMin = n => `${Math.floor(n/60) % 12 || 12}:${pad(n % 60)} ${n < 720 ? 'AM' : 'PM'}`;
+function slotsFor(d){
+  const key = isoDay(d);
+  if ((AV.daysOff || []).includes(key)) return [];
+  let hrs = AV.specialDays && key in AV.specialDays ? AV.specialDays[key] : (AV.hours || {})[WEEKDAYS[d.getDay()]];
+  if (!hrs) return [];
+  if (!Array.isArray(hrs[0])) hrs = [hrs];
+  const now = new Date(), soon = isoDay(now) === key ? now.getHours()*60 + now.getMinutes() + 60 : -1, out = [];
+  for (const [a, b] of hrs) {
+    const s = toMin(a), e = toMin(b);
+    if (s == null || e == null) continue;
+    for (let t = Math.ceil(s/30)*30; t <= e; t += 30) if (t >= soon && !out.includes(fmtMin(t))) out.push(fmtMin(t));
+  }
+  return out.sort((x, y) => toMin(x) - toMin(y));
+}
+const openDays = [];
+for (let i = 0, d = new Date(); i < (AV.daysAhead || 30); i++, d.setDate(d.getDate() + 1)) {
+  const s = slotsFor(d);
+  if (s.length) openDays.push({key: isoDay(d), label: d.toLocaleDateString('en-US', {weekday:'short', month:'short', day:'numeric'}), slots: s});
+}
+$('#f-date').innerHTML = openDays.length
+  ? '<option value="">Pick a day</option>' + openDays.map(o => `<option value="${o.key}">${o.label}</option>`).join('')
+  : '<option value="">No open days right now, text me</option>';
+function fillTimes(){
+  const day = openDays.find(o => o.key === $('#f-date').value);
+  /* time frames built from your open times that day */
+  const frames = [['Morning', 0, 720], ['Afternoon', 720, 960], ['Evening', 960, 1440]];
+  let html = `<option value="Any time">${day ? 'Any time that day' : 'Any time'}</option>`;
+  if (day) for (const [name, a, b] of frames) {
+    const s = day.slots.filter(t => toMin(t) >= a && toMin(t) < b);
+    if (!s.length) continue;
+    const runs = [];
+    for (const t of s) { const r = runs[runs.length - 1]; if (r && toMin(t) - toMin(r[r.length - 1]) === 30) r.push(t); else runs.push([t]); }
+    const short = n => { const t = fmtMin(n); return t.replace(':00 ', ' '); };
+    const range = runs.map(r => {
+      const s0 = toMin(r[0]), last = toMin(r[r.length - 1]);
+      const end = last + 30 === b ? b : last;          // runs into the next frame: show the frame edge
+      return end === s0 ? short(s0) : `${short(s0)}–${short(end)}`;
+    }).join(', ');
+    html += `<option value="${name.toLowerCase()} (${range})">${name} · ${range}</option>`;
+  }
+  $('#f-time').innerHTML = html;
+}
+/* tap a day, tap a time. The hidden selects hold the answer */
+$('#days').innerHTML = openDays.length ? openDays.map(o => { const [y, m, d] = o.key.split('-').map(Number), t = new Date(y, m - 1, d); return `<button type="button" class="day" data-day="${o.key}" aria-pressed="false">${t.toLocaleDateString('en-US', {weekday:'short'})}<b>${d}</b>${t.toLocaleDateString('en-US', {month:'short'})}</button>`; }).join('') : '<p class="hint">No open days right now. Text me and we can figure it out.</p>';
+function showTimes(){
+  $('#times').innerHTML = $('#f-date').value ? [...$('#f-time').options].map(o => `<button type="button" class="time" data-time="${o.value}" aria-pressed="${o.selected}">${o.textContent.split(' · ').map(x => `<span>${x}</span>`).join(' · ')}</button>`).join('') : '';
+}
+{
+  const d = $('#days'), ends = () => { $('#dprev').disabled = d.scrollLeft < 8; $('#dnext').disabled = d.scrollLeft + d.clientWidth > d.scrollWidth - 8; };
+  const move = n => d.scrollBy({left: n * Math.max(80, Math.floor(d.clientWidth / 80) * 80 - 80), behavior: calm ? 'auto' : 'smooth'});
+  $('#dprev').addEventListener('click', () => move(-1)); $('#dnext').addEventListener('click', () => move(1));
+  d.addEventListener('scroll', ends, {passive:true}); new ResizeObserver(ends).observe(d); ends();
+}
+$('#days').addEventListener('click', e => {
+  const b = e.target.closest('.day'); if (!b) return;
+  $('#f-date').value = b.dataset.day; fillTimes(); showTimes(); $('.fday').classList.remove('bad'); syncBook();
+});
+$('#times').addEventListener('click', e => {
+  const b = e.target.closest('.time'); if (!b) return;
+  $('#f-time').value = b.dataset.time;
+  document.querySelectorAll('.time').forEach(t => t.setAttribute('aria-pressed', t === b)); syncBook();
+});
+let washed = 0;
+const tshine = () => { if (calm) return; const t = $('#tshine'); t.classList.remove('go'); void t.offsetWidth; t.classList.add('go'); };
+/* the car on the booking card: wipe it by hand, or it washes as you fill things in */
+const tcar = window.dirtyCar?.($('#tdirt'), {
+  car:'ferrari', src:'dirt-ferrari.webp', shine:tshine, suds:(x, y) => sud(x, y),
+  change:(p, done) => { $('#tstat').textContent = done ? 'All clean' : p + '% clean'; $('#tbar').style.transform = `scaleX(${p / 100})`; if (done && !washed) $('#tleft').textContent = 'Now fill this in to book yours.'; }
+});
+/* optional year, make and model. s = SUV or truck, b = 7-seat or van, nothing = car. Picking a model picks the size too. */
+const MODELS = {
+  Acura:'ILX,Integra,TLX,RDX s,MDX b', Audi:'A3,A4,A5,A6,Q3 s,Q5 s,Q7 b,Q8 s', BMW:'2 Series,3 Series,4 Series,5 Series,7 Series,X1 s,X3 s,X5 s,X7 b', Buick:'Encore s,Envision s,Enclave b', Cadillac:'CT4,CT5,XT4 s,XT5 s,XT6 b,Escalade b',
+  Chevrolet:'Camaro,Corvette,Malibu,Trax s,Equinox s,Blazer s,Colorado s,Silverado s,Traverse b,Tahoe b,Suburban b', Chrysler:'300,Pacifica b', Dodge:'Challenger,Charger,Durango b,Grand Caravan b', Ferrari:'296,488,F8,Roma', Ford:'Mustang,Fusion,Escape s,Bronco s,Bronco Sport s,Edge s,Mustang Mach-E s,Maverick s,Ranger s,F-150 s,F-250 s,Explorer b,Expedition b,Transit b',
+  GMC:'Terrain s,Canyon s,Sierra s,Acadia b,Yukon b', Honda:'Accord,Civic,HR-V s,CR-V s,Passport s,Ridgeline s,Pilot b,Odyssey b', Hyundai:'Elantra,Sonata,Kona s,Tucson s,Santa Fe s,Ioniq 5 s,Palisade b', Infiniti:'Q50,QX50 s,QX60 b,QX80 b', Jeep:'Compass s,Cherokee s,Grand Cherokee s,Wrangler s,Gladiator s,Grand Wagoneer b',
+  Kia:'Forte,K5,Soul s,Seltos s,Sportage s,Sorento b,Telluride b,Carnival b', Lamborghini:'Gallardo,Huracán,Aventador,Urus s', 'Land Rover':'Range Rover s,Range Rover Sport s,Velar s,Evoque s,Defender s,Discovery b', Lexus:'ES,IS,LS,NX s,RX s,GX b,LX b,TX b', Lincoln:'Corsair s,Nautilus s,Aviator b,Navigator b',
+  Mazda:'Mazda3,MX-5 Miata,CX-30 s,CX-5 s,CX-50 s,CX-9 b,CX-90 b', 'Mercedes-Benz':'C-Class,E-Class,S-Class,GLA s,GLC s,GLE s,G-Class s,GLB s,GLS b,Sprinter b', Mini:'Cooper,Countryman s', Nissan:'Altima,Sentra,Maxima,Kicks s,Rogue s,Murano s,Frontier s,Titan s,Pathfinder b,Armada b', Porsche:'718,911,Panamera,Taycan,Macan s,Cayenne s',
+  Ram:'1500 s,2500 s', Rivian:'R1T s,R1S b', Subaru:'Impreza,Legacy,WRX,BRZ,Crosstrek s,Forester s,Outback s,Ascent b', Tesla:'Model 3,Model S,Model Y s,Cybertruck s,Model X b', Toyota:'Camry,Corolla,Prius,GR86,Supra,RAV4 s,4Runner s,Venza s,Tacoma s,Tundra s,Highlander b,Grand Highlander b,Sequoia b,Land Cruiser s,Sienna b', Volkswagen:'Golf,Jetta,Passat,Taos s,Tiguan s,ID.4 s,Atlas b', Volvo:'S60,S90,XC40 s,XC60 s,XC90 b'
+};
+const models = m => (MODELS[m] || '').split(',').filter(Boolean).map(x => { const z = / ([sb])$/.exec(x); return {n: z ? x.slice(0, -2) : x, k: !z ? 'car' : z[1] === 's' ? 'suv' : 'big'}; });
+const opt = (e, first, list) => e.replaceChildren(new Option(first, ''), ...list.map(x => new Option(x, x)));
+const nextYear = new Date().getFullYear() + 1;
+opt($('#c-year'), 'Year', Array.from({length:nextYear - 1989}, (_, i) => String(nextYear - i)));
+opt($('#c-make'), 'Make', [...Object.keys(MODELS), 'Other']);
+function pickCar(e){
+  const make = $('#c-make').value, other = make === 'Other';
+  if (e.target.id === 'c-make') { opt($('#c-model'), 'Model', make && !other ? [...models(make).map(m => m.n), 'Not listed'] : []); $('#c-other').hidden = !other; if (other) $('#c-other').focus(); }
+  $('#c-model').disabled = !make || other;
+  const model = $('#c-model').value, hit = models(make).find(m => m.n === model);
+  $('#f-car').value = [$('#c-year').value, other ? $('#c-other').value.trim() : make, hit ? model : ''].filter(Boolean).join(' ');
+  if (hit && e.target.id === 'c-model') setKind(hit.k);
+  draw();
+}
+['c-year', 'c-make', 'c-model'].forEach(i => $('#' + i).addEventListener('change', pickCar));
+$('#c-other').addEventListener('input', pickCar);
+$('#form').addEventListener('reset', () => { $('#f-car').value = ''; opt($('#c-model'), 'Model', []); $('#c-model').disabled = true; $('#c-other').hidden = true; });
+function syncBook(){
+  const v = id => $('#' + id).value.trim(), day = openDays.find(o => o.key === v('f-date'));
+  const need = [!!day, v('f-where').length > 2, v('f-name').length > 1, ...(emailMode ? [v('f-phone').length > 6] : [])];
+  const n = need.filter(Boolean).length, k = n / need.length;
+  tcar?.upTo(k);
+  const todo = ['a day', 'the address', 'your name', 'your number'].filter((t, i) => i < need.length && !need[i]);
+  $('#tleft').textContent = !n ? (tcar?.done ? 'Now fill this in to book yours.' : 'The car gets cleaner as you fill this in.') : todo.length ? 'Still need ' + (todo.length > 1 ? todo.slice(0, -1).join(', ') + ' and ' : '') + todo[todo.length - 1] + '.' : 'Ready to send.';
+  $('#form').classList.toggle('ready', k === 1);
+  document.querySelectorAll('.day').forEach(b => b.setAttribute('aria-pressed', b.dataset.day === v('f-date')));
+  const list = [['Car', v('f-car') || kindName()], ['Getting', isSpa() ? 'Spa Day' + (picked.has('photo') ? ' + photography' : '') : v('f-svc')], ['When', day ? day.label + ($('#f-time').value !== 'Any time' ? ', ' + $('#f-time').value : '') : ''], ['Where', v('f-where')]];
+  $('#tlist').replaceChildren(...list.filter(l => l[1]).map(l => { const d = document.createElement('div'), t = document.createElement('dt'), x = document.createElement('dd'); t.textContent = l[0]; x.textContent = l[1]; d.append(t, x); return d; }));
+  $('#tsum').innerHTML = '<small class="fr">from</small> ' + money(monthly() ? moTotal() : total());
+  $('#tper').textContent = monthly() ? 'Your price a month' : 'Your price';
+  if (n > washed && k === 1) tshine();
+  washed = n;
+}
+$('#form').addEventListener('input', () => syncBook());
+$('#form').addEventListener('reset', () => setTimeout(() => { fillTimes(); showTimes(); picked.clear(); unsure = true; $('#pick').open = false; setKind('car'); draw(); }));
+fillTimes();
+const smsLink = body => `sms:+15125889811${/iPhone|iPad|iPod|Mac/.test(navigator.userAgent) ? '&' : '?'}body=${encodeURIComponent(body)}`;
+/* booking emails go here */
+const BOOK_EMAIL = 'agsawesome101@gmail.com';
+const BOOK_CC = 'bluelambdetailing@gmail.com';
+const mailLink = body => `mailto:${BOOK_EMAIL}?cc=${BOOK_CC}&subject=${encodeURIComponent('Booking request')}&body=${encodeURIComponent(body)}`;
+if (!BOOK_EMAIL) $('#mailbtn').remove();
+if (emailMode) {
+  document.body.classList.add('emailmode');
+  $('#sendbtn').textContent = 'Send booking';
+  $('.lead').textContent = "Fill this out and hit send. It comes straight to me, and I'll text you back to confirm.";
+}
+function buildMsg(){
+  const v = id => $('#'+id).value.trim();
+  let when = '';
+  if (v('f-date')) {
+    const [y,m,d] = v('f-date').split('-').map(Number);
+    when = new Date(y, m-1, d).toLocaleDateString('en-US', {weekday:'long', month:'short', day:'numeric'});
+  }
+  if (v('f-time') !== 'Any time') when = when ? `${when}, ${v('f-time')}` : v('f-time');
+  else if (when) when += ', any time';
+  $('#f-whenall').value = when;
+  return [
+    `Hi! I'd like to book with Blue Lamb Detailing.`,
+    v('f-name') && `Name: ${v('f-name')}`,
+    v('f-car') && `Car: ${v('f-car')}`,
+    `Size: ${kindName()}`,
+    `Service: ${v('f-svc')}`,
+    `Starting price: ${priceLine()}`,
+    monthly() && 'Plan: Monthly (25% off the wash)',
+    when && `When: ${when}`,
+    v('f-where') && `Where: ${v('f-where')}`,
+    v('f-note') && `Notes: ${v('f-note')}`
+  ].filter(Boolean).join('\n');
+}
+function missing(){
+  const need = [['f-name','your name'],['f-date','a day'],['f-where','the address or area']];
+  if (emailMode) need.splice(1, 0, ['f-phone','your phone number']);
+  const miss = [];
+  for (const [id, label] of need) {
+    const el = $('#'+id); const bad = !el.value.trim();
+    el.closest('label, .fday').classList.toggle('bad', bad);
+    if (bad) miss.push(label);
+  }
+  if (!miss.length) return false;
+  const list = miss.length > 1 ? miss.slice(0, -1).join(', ') + ' and ' + miss[miss.length - 1] : miss[0];
+  $('#out-head').textContent = `Please add ${list}.`;
+  $('#msg').textContent = ''; $('.outbtns').hidden = true; $('#out small').hidden = true;
+  document.querySelectorAll('.webmail').forEach(a => a.hidden = true);
+  $('#out').classList.add('open');
+  $('#form .bad input, #form .bad .day')?.focus();
+  return true;
+}
+$('#form').addEventListener('input', e => e.target.closest('label')?.classList.remove('bad'));
+$('#form').addEventListener('change', e => e.target.closest('label')?.classList.remove('bad'));
+function openText(){
+  if (missing()) return;
+  const body = buildMsg();
+  showOut(body, "Your text app should open with this message. Hit send and I'll confirm the time.",
+    smsLink(body), 'Open text again', 'On a computer? Copy it and text it to (512) 588-9811.');
+  location.href = smsLink(body);
+}
+const isPhone = /Android|iPhone|iPad|iPod/.test(navigator.userAgent) || (/Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+function openMail(){
+  if (missing()) return;
+  const body = buildMsg(), q = encodeURIComponent, subj = 'Booking request';
+  if (isPhone) {
+    showOut(body, "Your email app should open with this message. Hit send and I'll get back to you.",
+      mailLink(body), 'Open email again', `No email app? Copy it and email it to ${BOOK_EMAIL}.`);
+    location.href = mailLink(body);
+    return;
+  }
+  showOut(body, 'Pick how you want to email it. Your booking is already filled in, just hit send.',
+    mailLink(body), 'Mail app', `Or copy it and email it to ${BOOK_EMAIL}.`);
+  $('#gmail').href = `https://mail.google.com/mail/?view=cm&fs=1&to=${q(BOOK_EMAIL)}&cc=${q(BOOK_CC)}&su=${q(subj)}&body=${q(body)}`;
+  $('#outlook').href = `https://outlook.live.com/mail/0/deeplink/compose?to=${q(BOOK_EMAIL)}&cc=${q(BOOK_CC)}&subject=${q(subj)}&body=${q(body)}`;
+  $('#resend').className = 'btn line';
+  document.querySelectorAll('.webmail').forEach(a => a.hidden = false);
+}
+function showOut(body, head, link, again, note){
+  document.querySelectorAll('.webmail').forEach(a => a.hidden = true);
+  $('#resend').className = 'btn';
+  $('#out-head').textContent = head;
+  $('#msg').textContent = body;
+  $('#resend').href = link; $('#resend').textContent = again;
+  $('#out small').textContent = note;
+  $('.outbtns').hidden = false; $('#out small').hidden = false;
+  $('#out').classList.add('open');
+  $('#copy').textContent = 'Copy message';
+}
+$('#form').addEventListener('submit', async e => {
+  e.preventDefault();
+  if (!emailMode) return openText();
+  buildMsg();
+  if (missing()) return;
+  const btn = $('#sendbtn'); btn.disabled = true; btn.textContent = 'Sending…';
+  try {
+    const r = await fetch('/', {method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:new URLSearchParams(new FormData($('#form'))).toString()});
+    if (!r.ok) throw new Error(r.status);
+    $('#out-head').textContent = "Got it! Your booking was sent. I'll text you back to confirm the time.";
+    $('#msg').textContent = ''; $('.outbtns').hidden = true; $('#out small').hidden = true;
+    $('#form').reset(); btn.textContent = 'Sent';
+  } catch {
+    $('#out-head').textContent = "That didn't go through. Tap “Text it instead” or text (512) 588-9811.";
+    $('#msg').textContent = ''; $('.outbtns').hidden = true; $('#out small').hidden = true;
+    btn.textContent = 'Send booking';
+  }
+  btn.disabled = false;
+  $('#out').classList.add('open');
+});
+$('#textbtn').addEventListener('click', openText);
+$('#mailbtn')?.addEventListener('click', openMail);
+$('#copy').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText($('#msg').textContent); $('#copy').textContent = 'Copied'; }
+  catch { $('#copy').textContent = 'Select the text above to copy'; }
+});
+
+booking = true; syncBook();
+
+const nav = $('#nav'); const onNav = () => nav.classList.toggle('on', scrollY > 10); addEventListener('scroll', onNav, {passive:true}); onNav();
+}
+</script>
+</body>
+</html>

@@ -54,7 +54,6 @@ nav .back{padding:12px 0;white-space:nowrap}
 .tub i{display:block;height:100%;width:100%;border-radius:9px;background:#fff;transform-origin:0 50%;transform:scaleX(0);transition:transform .25s}
 
 /* plan */
-.petm{margin:18px 0 0;padding:15px 20px;border-radius:16px;background:var(--plum);color:#fff}
 .deal{padding:clamp(52px,7vw,92px) 0 0}
 .deal .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px clamp(22px,3vw,44px);align-items:start}
 .deal p{margin:0 0 14px;font-size:18px;line-height:1.6}.deal a{color:var(--blue);font-weight:700}.deal .sig{margin:0;font-weight:700}
@@ -79,19 +78,19 @@ h2{font-size:clamp(42px,6vw,74px)}
 .opt[aria-pressed=true] svg,.opt.base svg{transform:none}
 .opt.base{cursor:default}.opt.base:active{transform:none}
 .size button:focus-visible,.opt:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-.sum{background:var(--pink);color:var(--plum);border-radius:28px;padding:clamp(24px,3vw,38px);display:flex;flex-direction:column}
+.sum{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line);border-radius:28px;padding:clamp(24px,3vw,38px);display:flex;flex-direction:column}
 .sum .was{font-weight:600}
 .sum .now{font:800 clamp(92px,12vw,150px)/.86 "Saira Condensed",sans-serif;margin:8px 0 6px;font-variant-numeric:tabular-nums}
 .stay{margin-top:auto;padding-top:26px}
 .stay label{display:flex;justify-content:space-between;gap:12px;align-items:baseline;font-weight:600}
 .stay output{font:800 26px/1 "Saira Condensed",sans-serif;white-space:nowrap}
 .year{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px;margin:14px 0 2px}
-.year i{aspect-ratio:1;border-radius:50%;background:rgba(61,10,40,.13);transition:background .2s,transform .35s cubic-bezier(.3,2,.5,1);transform:scale(.72)}
+.year i{aspect-ratio:1;border-radius:50%;background:#dfe1e8;transition:background .2s,transform .35s cubic-bezier(.3,2,.5,1);transform:scale(.72)}
 .year i.on{background:radial-gradient(circle at 32% 28%,#fff 0 16%,transparent 17%),var(--blue);transform:none}
-input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--plum);cursor:pointer}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--blue);cursor:pointer}
 .saved{font-size:18px;font-weight:600;margin:4px 0 20px}
 .saved b{font:800 34px/1 "Saira Condensed",sans-serif}
-.sum .btn{background:var(--plum);width:100%}
+.sum .btn{background:var(--ink);width:100%}
 .fine{margin-top:16px;color:var(--mute);font-size:15px;max-width:62em}
 
 /* how */
@@ -128,24 +127,26 @@ footer .wrap{display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:w
 .size [aria-pressed=true] svg,#form .seg [aria-pressed=true] svg{transform:translateX(-5px)}
 .size button:focus-visible,#form .seg button:focus-visible{outline:3px solid #0d0f14;outline-offset:2px}
 @media(max-width:480px){.size,#form .seg{gap:7px}.size button,#form .seg button{padding:11px 5px;border-radius:15px}.size button b,#form .seg button b{font-size:17px}.size button em,#form .seg button em{display:none}.size button i,#form .seg button i{font-size:13.5px}}
+.year i{transform:none!important;height:10px;aspect-ratio:auto!important;border-radius:5px!important}.year i.on{background:var(--blue)!important}.year i::before,.year i::after{display:none!important}
+.frm{font-weight:600;font-size:17px;margin-top:12px}
 </style>
 </head>
 <body>
 <header class="hero"><div class="wrap">
-  <nav><a class="logo" href="index.html">BLUE LAMB DETAILING</a><span class="nright"><a class="back" href="index.html">Back to home</a><a class="btn w" id="go0" href="index.html?plan=monthly#form">Start my plan</a></span></nav>
+  <nav><a class="logo" href="index.html">BLUE LAMB DETAILING</a><span class="nright"><a class="back" href="index.html">Back to home</a><a class="btn w" id="go0" href="book.html?plan=monthly">Start my plan</a></span></nav>
   <h1>A clean car,<br>every month</h1>
-  <div class="say"><p id="line">Somebody wrote on this one. Go ahead, wipe it off.</p></div>
+  <div class="say"><p id="line">Wipe the car to see the difference.</p></div>
   <div class="car" id="car"><img src="car-gallardo.webp" alt="Blue Lamborghini Gallardo" width="1200" height="476" draggable="false"><canvas id="dirt" width="1200" height="476" aria-hidden="true"></canvas><div class="glint" id="glint"></div></div>
   <div class="meter"><b id="pct">0% clean</b><div class="tub"><i id="bar"></i></div><button class="btn w" type="button" id="auto">Wash it for me</button></div>
 </div></header>
 
 <main>
 <section class="deal"><div class="wrap">
-  <h2>No contract.<br>I'm your guy.</h2>
+  <h2>No contract</h2>
   <div>
     <p>The monthly plan just makes it easier for both of us. I come by once a month, your car stays clean, and you don't have to remember to book. The wash is 25% off, and you can stop whenever you want.</p>
     <p>Don't want a plan? That's fine too. <a href="tel:+15125889811">Call me</a> when you need me.</p>
-    <p>Either way, I'm the one who shows up and does the work, not somebody else.</p>
+    <p>Either way, I'm your guy. I show up and do the work myself, not somebody else.</p>
     <p class="sig">Atharv, Blue Lamb Detailing</p>
   </div>
 </div></section>
@@ -159,19 +160,18 @@ footer .wrap{display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:w
     </div>
     <div class="sum">
       <div class="was">Starts at <s id="was"></s>, with 25% off the wash</div>
-      <div class="now" id="now" aria-live="polite"></div>
+      <div class="frm">from</div><div class="now" id="now" aria-live="polite"></div>
       <div>a month</div>
       <div class="stay">
         <label for="months"><span>If you keep it for</span><output id="mo" for="months"></output></label>
         <div class="year" id="year" aria-hidden="true"></div>
         <input type="range" id="months" min="1" max="12" value="6">
         <p class="saved">you save <b id="saved"></b></p>
-        <a class="btn" id="go" href="index.html?plan=monthly#form">Start my plan</a>
+        <a class="btn" id="go" href="book.html?plan=monthly">Start my plan</a>
       </div>
     </div>
   </div>
-  <p class="petm"><b>Pet hair costs extra.</b> It takes a lot longer to get out. You get the price before I start.</p>
-  <p class="fine">The 25% comes off the wash. Add-ons are regular price. These are starting prices. The size of your car and how much work it needs can change them, and heavy stains and really dirty cars cost extra too. You get the exact price before I start.</p>
+  <p class="fine">The 25% comes off the wash. Add-ons are regular price. These are starting prices. Your quote can go up depending on the size of your car, how dirty it is and how much time it takes. That includes pet hair and heavy stains. You always get the exact price before I start.</p>
 </div></section>
 
 <section class="how"><div class="wrap">
@@ -184,7 +184,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:w
   <dl class="qs">
     <div><dt>What do I need at my house?</dt><dd>A hose with water, an open driveway and an outlet near the car.</dd></div>
     <div><dt>How do I pay?</dt><dd>Cash (preferred), Venmo or Zelle, after each visit.</dd></div>
-    <div><dt>Can I add other things?</dt><dd>Yes. Engine bay, clay &amp; wax and the rest are on the booking form.</dd></div>
+    <div><dt>Can I add other things?</dt><dd>Yes. Add engine bay, clay &amp; wax and the rest when you book. <a href="services.html">See what's included</a>.</dd></div>
     <div><dt>Does it stack with other deals?</dt><dd>No, discounts can't be combined.</dd></div>
   </dl>
 </div></section>
@@ -192,26 +192,25 @@ footer .wrap{display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:w
 <section class="end"><div class="wrap">
   <h2>Let's keep it clean</h2>
   <p>Having regulars helps me a lot, and I really appreciate it.</p>
-  <div class="cta"><a class="btn w" id="go2" href="index.html?plan=monthly#form">Start my plan</a><a class="btn o" href="sms:+15125889811">Text me</a></div>
+  <div class="cta"><a class="btn w" id="go2" href="book.html?plan=monthly">Start my plan</a><a class="btn o" href="sms:+15125889811">Text me</a></div>
 </div></section>
 </main>
 <footer><div class="wrap"><span>Blue Lamb Detailing · Steiner area · (512) 588-9811</span><span><a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a></span></div></footer>
 
-<div class="dock off" id="dock"><div><b id="d-now"></b><span>a month, to start</span></div><a class="btn" id="go3" href="index.html?plan=monthly#form">Start my plan</a></div>
-<script src="wash.js?v=3"></script>
+<div class="dock off" id="dock"><div><span>from</span><b id="d-now"></b><span>a month</span></div><a class="btn" id="go3" href="book.html?plan=monthly">Start my plan</a></div>
+<script src="wash.js?v=4"></script>
+<script src="prices.js"></script>
 <script>
 {
 const $ = s => document.querySelector(s);
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* ---------- prices: keep these the same as the ones in index.html ---------- */
-const WASH = {car:75, suv:90}, OFF = .25;
-const adds = [
-  {id:'rims', t:'Rim deep-scrub', car:30, suv:30, d:'Brake dust scrubbed out of every spoke, and tires scrubbed.'},
-  {id:'gloss', t:'Gloss & guard', car:35, suv:35, d:'Tire shine and an H2O coating, so rain beads up.'},
-  {id:'interior', t:'Interior detail', car:100, suv:125, d:'Vacuum, steam, leather, windows, drill-brushed carpets, trunk and vents. Pet hair costs extra.'}
-];
+/* prices come from prices.js */
+const WASH = PRICES.wash, OFF = PRICES.monthlyOff;
+const SHORT = {rims:'Brake dust scrubbed out of every spoke, and tires scrubbed.', gloss:'Tire shine and an H2O coating, so rain beads up.', interior:'Vacuum, steam, leather, windows, drill-brushed carpets, trunk and vents.'};
+const adds = PRICES.addons.filter(a => SHORT[a.id]).map(a => ({id:a.id, t:a.t, car:a.p, suv:a.suv || a.p, big:a.big || a.suv || a.p, d:SHORT[a.id]}));
 let size = 'car', kind = 'car';
+const cost = a => a[kind] || a[size];
 $('.size').innerHTML = sizeCards({car:WASH.car, suv:WASH.suv});
 const picked = new Set(), off = n => Math.floor(n * (1 - OFF));
 const tick = '<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>';
@@ -228,16 +227,16 @@ function roll(id, to){
   setTimeout(() => { if (nums[id] === to) el.textContent = '$' + to; }, 480);
 }
 function draw(){
-  const reg = adds.reduce((n, a) => n + (picked.has(a.id) ? a[size] : 0), WASH[size]), now = reg - WASH[size] + off(WASH[size]), m = +$('#months').value;
+  const reg = adds.reduce((n, a) => n + (picked.has(a.id) ? cost(a) : 0), WASH[size]), now = reg - WASH[size] + off(WASH[size]), m = +$('#months').value;
   document.querySelectorAll('[data-size]').forEach(b => b.setAttribute('aria-pressed', b.dataset.size === kind));
   document.querySelectorAll('[data-add]').forEach(b => b.setAttribute('aria-pressed', picked.has(b.dataset.add)));
-  $('#p-wash').innerHTML = `<s>$${WASH[size]}</s>$${off(WASH[size])}`;
-  adds.forEach(a => $('#p-' + a.id).textContent = '+$' + a[size]);
+  $('#p-wash').innerHTML = `<s>$${WASH[size]}</s>from $${off(WASH[size])}`;
+  adds.forEach(a => $('#p-' + a.id).textContent = 'from $' + cost(a));
   $('#was').textContent = '$' + reg;
   roll('#now', now); roll('#saved', (reg - now) * m);
   $('#mo').textContent = m === 1 ? '1 month' : m + ' months';
   [...$('#year').children].forEach((d, i) => d.classList.toggle('on', i < m));
-  const q = `index.html?plan=monthly&size=${kind}${picked.size ? '&add=' + [...picked].join(',') : ''}#form`;
+  const q = `book.html?plan=monthly&size=${kind}${picked.size ? '&add=' + [...picked].join(',') : ''}`;
   $('#go0').href = $('#go').href = $('#go2').href = $('#go3').href = q; $('#d-now').textContent = '$' + now;
 }
 function bubbles(x, y, n, spread){
@@ -253,20 +252,20 @@ document.addEventListener('click', e => {
   const s = e.target.closest('[data-size]'), a = e.target.closest('[data-add]');
   if (s) { kind = s.dataset.size; size = SIZES[kind].price; draw(); }
   if (a) { const id = a.dataset.add; picked.has(id) ? picked.delete(id) : picked.add(id); draw();
-    if (picked.has(id)) { const b = a.getBoundingClientRect(); bubbles(b.left + 60, b.top + b.height / 2, 10, 90); } }
+     }
 });
 $('#months').addEventListener('input', draw);
 draw();
 
 /* ---------- the dirty car (wash.js does the wiping) ---------- */
 const car = dirtyCar($('#dirt'), {
-  car:'gallardo', src:'dirt-gallardo.webp', writing:{x:.165, y:.44, tilt:.1, size:.8},
+  car:'gallardo', src:'dirt-gallardo.webp',
   suds:(x, y) => bubbles(x, y, 1, 36),
-  shine:() => { const s = $('#glint'), b = $('#dirt').getBoundingClientRect(); s.classList.remove('go'); void s.offsetWidth; s.classList.add('go'); bubbles(b.left + b.width / 2, b.top + b.height * .6, 34, b.width * .8); },
+  shine:() => { const s = $('#glint'), b = $('#dirt').getBoundingClientRect(); s.classList.remove('go'); void s.offsetWidth; s.classList.add('go'); },
   change:(p, done) => {
     $('#pct').textContent = done ? 'All clean' : p + '% clean'; $('#bar').style.transform = `scaleX(${p / 100})`;
-    $('#line').textContent = done ? 'Feels good, right? I do this for real, every month.' : 'Somebody wrote on this one. Go ahead, wipe it off.';
-    $('#auto').textContent = done ? 'Get it dirty again' : 'Wash it for me';
+    $('#line').textContent = done ? 'This is how your car should look every month.' : 'Wipe the car to see the difference.';
+    $('#auto').textContent = done ? 'Start over' : 'Wash it for me';
   }
 });
 $('#auto').addEventListener('click', () => car.done ? car.dirty() : car.wash());
