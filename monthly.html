@@ -53,6 +53,9 @@ nav .back{padding:12px 0;white-space:nowrap}
 .tub i{display:block;height:100%;width:100%;border-radius:9px;background:#fff;transform-origin:0 50%;transform:scaleX(0);transition:transform .25s}
 
 /* plan */
+.deal{padding:clamp(52px,7vw,92px) 0 0}
+.deal .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px clamp(22px,3vw,44px);align-items:start}
+.deal p{margin:0 0 14px;font-size:18px;line-height:1.6}.deal a{color:var(--blue);font-weight:700}.deal .sig{margin:0;font-weight:700}
 .plan{padding:clamp(52px,7vw,92px) 0}
 h2{font-size:clamp(42px,6vw,74px)}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(22px,3vw,44px);margin-top:28px;align-items:stretch}
@@ -108,7 +111,7 @@ dl{margin:0}
 .dock .btn{background:var(--blue);padding:0 20px;white-space:nowrap}
 footer{padding:24px 0;font-size:15px;color:var(--mute)}
 footer .wrap{display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:wrap}
-@media(max-width:800px){.two,.steps{grid-template-columns:minmax(0,1fr)}.car{width:calc(100% + 24px);margin-left:-12px}.qs div{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:800px){.two,.steps,.deal .wrap{grid-template-columns:minmax(0,1fr)}.car{width:calc(100% + 24px);margin-left:-12px}.qs div{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:480px){.logo{font-size:20px}nav .back{font-size:15px}.opt{padding:14px;gap:2px 12px}.opt strong{font-size:22px}.meter .btn{width:100%}.cta .btn{flex:1 1 100%}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
@@ -123,6 +126,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:w
 </div></header>
 
 <main>
+<section class="deal"><div class="wrap">
+  <h2>No contract.<br>I'm your guy.</h2>
+  <div>
+    <p>The monthly plan just makes it easier for both of us. I come by once a month, your car stays clean, and you don't have to remember to book. The wash is 25% off, and you can stop whenever you want.</p>
+    <p>Don't want a plan? That's fine too. <a href="tel:+15125889811">Call me</a> when you need me.</p>
+    <p>Either way, I'm the one who shows up and does the work, not somebody else.</p>
+    <p class="sig">Atharv, Blue Lamb Detailing</p>
+  </div>
+</div></section>
+
 <section class="plan" id="plan"><div class="wrap">
   <h2>Build your month</h2>
   <div class="two">
