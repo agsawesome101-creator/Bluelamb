@@ -16,11 +16,11 @@
 <meta property="og:image" content="https://bluelambdetailing.com/huracan-side.png">
 <meta name="twitter:card" content="summary_large_image">
 <script src="availability.js"></script>
-<script src="wash.js?v=4"></script>
-<script src="prices.js"></script>
+<script src="wash.js?v=5"></script>
+<script src="prices.js?v=3"></script>
 <link rel="preload" href="saira-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="manrope.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="site.css?v=3">
 </head>
 <body>
 
@@ -41,7 +41,7 @@
 <main>
 <header class="sub"><div class="wrap">
   <h1>Book online</h1>
-  <p class="lead">It takes about a minute. Your text or email opens already written, so you just hit send. Rather talk? <a href="sms:+15125889811">Text</a> or <a href="tel:+15125889811">call</a> me.</p>
+  <p class="lead">Takes about a minute. I write the text or email for you, and you hit send.<br>Rather talk? <a href="sms:+15125889811">Text</a> or <a href="tel:+15125889811">call</a> me.</p>
 </div></header>
 <section class="contact page"><div class="wrap">
     <div class="lower" id="book">
@@ -71,7 +71,7 @@
           <p class="hint">A rough idea is fine. We can figure out the rest together.</p>
           <div class="ideas" id="ideas" role="group" aria-labelledby="fpick-l"></div>
           <label class="story"><span>Tell me about it <em class="opt">(optional)</em></span><textarea id="f-note" name="notes" placeholder="Dog hair in the back, coffee stain, just really dusty…"></textarea></label>
-          <details class="pick" id="pick"><summary>Already know what you want? Pick exact services</summary><div class="chips" id="chips" role="group" aria-label="Exact services"></div></details><p class="petn">Pet hair can add a little to the price because it takes longer to get out. You'll always know the price before I start.</p><p id="f-total" hidden></p><input type="hidden" id="f-svc" name="service">
+          <details class="pick" id="pick"><summary>Already know what you want? Pick exact services</summary><div class="chips" id="chips" role="group" aria-label="Exact services"></div></details><p class="petn">Pet hair can add a little to the price. You'll always know before I start.</p><p id="f-total" hidden></p><input type="hidden" id="f-svc" name="service">
         </div>
 
         <div class="q"><h4 id="fplan-l">How often?</h4>
@@ -123,7 +123,7 @@ let size = 'car', kind = 'car', unsure = true; /* unsure: they want help picking
 const setKind = k => { kind = window.SIZES?.[k] ? k : k === 'big' ? 'suv' : k; size = kind === 'car' ? 'car' : 'suv'; };
 const kindName = () => window.SIZES?.[kind].full || (size === 'suv' ? 'SUV' : 'Car');
 if (window.sizeCards) document.querySelectorAll('#form .seg').forEach(e => { e.innerHTML = sizeCards(WASH); });
-const base = () => WASH[size];
+const base = () => WASH[kind] || WASH[size];
 /* prices come from prices.js */
 const addons = PRICES.addons;
 const picked = new Set();
@@ -169,7 +169,7 @@ function draw(){
   $('#spachip').setAttribute('aria-pressed', spa);
   const idea = !picked.size ? (unsure ? 'help' : 'wash') : spa ? 'spa' : picked.size === 1 && picked.has('interior') ? 'inout' : '';
   $('#ideas').innerHTML || ($('#ideas').innerHTML = [['help', 'Help me pick'], ['wash', 'Just a wash'], ['inout', 'Inside and out'], ['spa', 'Spa Day']].map(([k, t]) => `<button type="button" data-idea="${k}"><b>${t}</b><em></em></button>`).join(''));
-  const say = {help:'Not sure yet, and that\'s fine', wash:`Outside only, from $${base()}`, inout:`Wash and interior, from $${base() + price(byId('interior'))}`, spa:`Full detail, from $${spaFrom()}`};
+  const say = {help:'Not sure yet, and that\'s fine', wash:`Outside only, from $${base()}`, inout:`Wash and interior, from $${base() + price(byId('interior'))}`, spa:`All 6 services, from $${spaFrom()}`};
   document.querySelectorAll('[data-idea]').forEach(b => { b.setAttribute('aria-pressed', b.dataset.idea === idea); b.querySelector('em').textContent = say[b.dataset.idea]; });
   if (!idea) $('#pick').open = true;
   $('#f-size').value = kindName();

@@ -454,7 +454,10 @@ nav .gal{color:var(--ink)!important;font-weight:600}
 .spa:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .spa-t{font:800 clamp(40px,4.6vw,58px)/.9 "Saira Condensed",sans-serif;text-transform:uppercase}
 .spa-t{padding-right:86px;white-space:nowrap}
-.spa-d{margin-top:8px;font-size:15.5px;line-height:1.45;max-width:400px}
+.spa-d{margin-top:8px;font-size:17px;line-height:1.35}
+.spa-all{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 14px;margin:6px 0 2px;font-size:15.5px;font-weight:600;line-height:1.25}
+.spa-all span{display:grid;grid-template-columns:18px minmax(0,1fr);gap:8px;align-items:center}.spa-all svg{width:18px;height:18px}
+.spa-n{font-size:14.5px}
 .spa-go{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:4px}
 .spa-go b,.spa-go i{white-space:nowrap}
 .spa-go b{font:800 28px/1 "Saira Condensed",sans-serif}
@@ -720,3 +723,10 @@ textarea{min-height:84px}
 .more{display:inline-flex;margin-top:26px}
 .svc .more.btn{background:#fff;border-color:#fff;color:var(--ink)}
 .after{padding:clamp(40px,6vw,70px) 0}.after .cta{margin:0}
+
+/* pricing as short rows */
+.vtxt .price h4{margin:22px 0 6px;font:700 16px/1.3 Manrope,sans-serif}.vtxt .price strong+h4{margin-top:0}
+.vtxt .price p{margin:0 0 10px}
+.rates{list-style:none;margin:0;padding:0;max-width:440px}
+.rates li{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.28)}
+.vtxt .price .rates span{margin:0}.rates b{font:800 25px/1.1 "Saira Condensed",sans-serif;white-space:nowrap}

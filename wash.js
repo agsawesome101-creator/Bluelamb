@@ -88,7 +88,7 @@ window.dirtyCar = (cv, {car, src, writing, change = () => {}, suds = () => {}, s
   };
 };
 
-/* Vehicle sizes, used on both pages. 7-seaters start at the SUV price. */
+/* Vehicle sizes, used on both pages. Prices come from prices.js. */
 window.SIZES = (() => {
   const wheel = x => `<circle cx="${x}" cy="61" r="12.5" fill="#15171d"/><circle cx="${x}" cy="61" r="6.5" fill="#d9dbe1"/><circle cx="${x}" cy="61" r="2" fill="#15171d"/>`;
   const pic = (body, glass, lines, a, b) => `<svg viewBox="0 0 200 78" aria-hidden="true"><ellipse cx="100" cy="73.5" rx="90" ry="2.5" fill="rgba(0,0,0,.14)"/><path class="vb" d="${body}"/><path class="vg" d="${glass}"/><path d="${lines}" fill="none" stroke="rgba(0,0,0,.2)" stroke-width="1.4" stroke-linecap="round"/>${wheel(a)}${wheel(b)}</svg>`;
@@ -101,4 +101,4 @@ window.SIZES = (() => {
       svg: pic('M8 53C7 42 10 37 20 35L46 31L63 11Q66 7 74 7H177Q185 7 187 14L192 36Q194 45 192 55L191 62H172A16 16 0 0 0 140 62H58A16 16 0 0 0 26 62H12Q8 61 8 53Z', 'M57 30L70 14Q72 12 76 12H96V30ZM101 12H134V30H101ZM139 12H173Q179 12 181 17L184 30H139Z', 'M98.500 35V60M136.500 35V46M105 38H112M129 38H122M12 44H21M184 40H192', 42, 156)}
   };
 })();
-window.sizeCards = WASH => Object.entries(SIZES).map(([k, z]) => `<button type="button" data-size="${k}" aria-pressed="false">${z.svg}<b>${z.t}</b><em>${z.d}</em><i>from $${WASH[z.price]}</i></button>`).join('');
+window.sizeCards = WASH => Object.entries(SIZES).map(([k, z]) => `<button type="button" data-size="${k}" aria-pressed="false">${z.svg}<b>${z.t}</b><em>${z.d}</em><i>from $${WASH[k] || WASH[z.price]}</i></button>`).join('');

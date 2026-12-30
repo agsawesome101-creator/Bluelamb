@@ -91,7 +91,8 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--blue);curso
 .saved{font-size:18px;font-weight:600;margin:4px 0 20px}
 .saved b{font:800 34px/1 "Saira Condensed",sans-serif}
 .sum .btn{background:var(--ink);width:100%}
-.fine{margin-top:16px;color:var(--mute);font-size:15px;max-width:62em}
+.fine{margin-top:16px;color:var(--mute);font-size:15px;max-width:62em;padding-left:20px}.fine li{margin:4px 0}
+.pts{list-style:none;margin:0 0 20px;padding:0}.pts li{padding:11px 0;border-bottom:1px solid rgba(10,15,30,.12);font-size:19px;font-weight:600}.pts li:first-child{padding-top:0}
 
 /* how */
 .how{background:#fff;padding:clamp(50px,6vw,84px) 0}
@@ -144,9 +145,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:w
 <section class="deal"><div class="wrap">
   <h2>No contract</h2>
   <div>
-    <p>The monthly plan just makes it easier for both of us. I come by once a month, your car stays clean, and you don't have to remember to book. The wash is 25% off, and you can stop whenever you want.</p>
-    <p>Don't want a plan? That's fine too. <a href="tel:+15125889811">Call me</a> when you need me.</p>
-    <p>Either way, I'm your guy. I show up and do the work myself, not somebody else.</p>
+    <ul class="pts"><li>I come by once a month</li><li>25% off the wash</li><li>No need to remember to book</li><li>Stop whenever you want</li></ul>
+    <p>Don't want a plan? <a href="tel:+15125889811">Call me</a> when you need me.</p>
+    <p>Either way, I'm your guy. I do the work myself, not somebody else.</p>
     <p class="sig">Atharv, Blue Lamb Detailing</p>
   </div>
 </div></section>
@@ -171,7 +172,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:w
       </div>
     </div>
   </div>
-  <p class="fine">The 25% comes off the wash. Add-ons are regular price. These are starting prices. Your quote can go up depending on the size of your car, how dirty it is and how much time it takes. That includes pet hair and heavy stains. You always get the exact price before I start.</p>
+  <ul class="fine"><li>The 25% comes off the wash. Add-ons are regular price.</li><li>These are starting prices. Size, dirt, pet hair and heavy stains can raise the quote.</li><li>You always get the exact price before I start.</li></ul>
 </div></section>
 
 <section class="how"><div class="wrap">
@@ -184,7 +185,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:w
   <dl class="qs">
     <div><dt>What do I need at my house?</dt><dd>A hose with water, an open driveway and an outlet near the car.</dd></div>
     <div><dt>How do I pay?</dt><dd>Cash (preferred), Venmo or Zelle, after each visit.</dd></div>
-    <div><dt>Can I add other things?</dt><dd>Yes. Add engine bay, clay &amp; wax and the rest when you book. <a href="services.html">See what's included</a>.</dd></div>
+    <div><dt>Can I add other things?</dt><dd>Yes. Add engine bay, clay &amp; wax and the rest when you book. <a href="index.html#included">See what's included</a>.</dd></div>
     <div><dt>Does it stack with other deals?</dt><dd>No, discounts can't be combined.</dd></div>
   </dl>
 </div></section>
@@ -198,8 +199,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:w
 <footer><div class="wrap"><span>Blue Lamb Detailing · Steiner area · (512) 588-9811</span><span><a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a></span></div></footer>
 
 <div class="dock off" id="dock"><div><span>from</span><b id="d-now"></b><span>a month</span></div><a class="btn" id="go3" href="book.html?plan=monthly">Start my plan</a></div>
-<script src="wash.js?v=4"></script>
-<script src="prices.js"></script>
+<script src="wash.js?v=5"></script>
+<script src="prices.js?v=3"></script>
 <script>
 {
 const $ = s => document.querySelector(s);
@@ -207,11 +208,12 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* prices come from prices.js */
 const WASH = PRICES.wash, OFF = PRICES.monthlyOff;
-const SHORT = {rims:'Brake dust scrubbed out of every spoke, and tires scrubbed.', gloss:'Tire shine and an H2O coating, so rain beads up.', interior:'Vacuum, steam, leather, windows, drill-brushed carpets, trunk and vents.'};
+const SHORT = {rims:'Brake dust scrubbed out of every spoke, and tires scrubbed.', gloss:'Tire shine and an H2O coating, so rain beads up.', interior:'Wet and dry vacuum, leather, windows, carpets, trunk and vents.'};
 const adds = PRICES.addons.filter(a => SHORT[a.id]).map(a => ({id:a.id, t:a.t, car:a.p, suv:a.suv || a.p, big:a.big || a.suv || a.p, d:SHORT[a.id]}));
 let size = 'car', kind = 'car';
+const wash = () => WASH[kind] || WASH[size];
 const cost = a => a[kind] || a[size];
-$('.size').innerHTML = sizeCards({car:WASH.car, suv:WASH.suv});
+$('.size').innerHTML = sizeCards(WASH);
 const picked = new Set(), off = n => Math.floor(n * (1 - OFF));
 const tick = '<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>';
 $('#opts').innerHTML = `<div class="opt base">${tick}<strong>Blue Lamb Wash</strong><em id="p-wash"></em><span>Pink suds, hand wash and dry, wheels rinsed. Always included.</span></div>` +
@@ -227,10 +229,10 @@ function roll(id, to){
   setTimeout(() => { if (nums[id] === to) el.textContent = '$' + to; }, 480);
 }
 function draw(){
-  const reg = adds.reduce((n, a) => n + (picked.has(a.id) ? cost(a) : 0), WASH[size]), now = reg - WASH[size] + off(WASH[size]), m = +$('#months').value;
+  const reg = adds.reduce((n, a) => n + (picked.has(a.id) ? cost(a) : 0), wash()), now = reg - wash() + off(wash()), m = +$('#months').value;
   document.querySelectorAll('[data-size]').forEach(b => b.setAttribute('aria-pressed', b.dataset.size === kind));
   document.querySelectorAll('[data-add]').forEach(b => b.setAttribute('aria-pressed', picked.has(b.dataset.add)));
-  $('#p-wash').innerHTML = `<s>$${WASH[size]}</s>from $${off(WASH[size])}`;
+  $('#p-wash').innerHTML = `<s>$${wash()}</s>from $${off(wash())}`;
   adds.forEach(a => $('#p-' + a.id).textContent = 'from $' + cost(a));
   $('#was').textContent = '$' + reg;
   roll('#now', now); roll('#saved', (reg - now) * m);
