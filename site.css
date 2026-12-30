@@ -730,3 +730,5 @@ textarea{min-height:84px}
 .rates{list-style:none;margin:0;padding:0;max-width:440px}
 .rates li{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.28)}
 .vtxt .price .rates span{margin:0}.rates b{font:800 25px/1.1 "Saira Condensed",sans-serif;white-space:nowrap}
+.solo{margin:4px 2px 0;font-size:15px;color:#dbe2ff}.solo a{color:#fff;font-weight:700;text-decoration:underline}
+.ideas button:last-child{grid-column:1/-1}

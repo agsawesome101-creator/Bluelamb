@@ -172,7 +172,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:w
       </div>
     </div>
   </div>
-  <ul class="fine"><li>The 25% comes off the wash. Add-ons are regular price.</li><li>These are starting prices. Size, dirt, pet hair and heavy stains can raise the quote.</li><li>You always get the exact price before I start.</li></ul>
+  <ul class="fine"><li>The 25% comes off the wash. Add-ons are regular price.</li><li>These are starting prices. Vehicle size, heavy dirt, pet hair and stains can raise the quote.</li><li>You always get the exact price before I start.</li></ul>
 </div></section>
 
 <section class="how"><div class="wrap">
@@ -200,7 +200,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:w
 
 <div class="dock off" id="dock"><div><span>from</span><b id="d-now"></b><span>a month</span></div><a class="btn" id="go3" href="book.html?plan=monthly">Start my plan</a></div>
 <script src="wash.js?v=5"></script>
-<script src="prices.js?v=3"></script>
+<script src="prices.js?v=4"></script>
 <script>
 {
 const $ = s => document.querySelector(s);
@@ -208,7 +208,7 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* prices come from prices.js */
 const WASH = PRICES.wash, OFF = PRICES.monthlyOff;
-const SHORT = {rims:'Brake dust scrubbed out of every spoke, and tires scrubbed.', gloss:'Tire shine and an H2O coating, so rain beads up.', interior:'Wet and dry vacuum, leather, windows, carpets, trunk and vents.'};
+const SHORT = {rims:'Brake dust removed and wheels rotary-brushed. Tires scrubbed.', gloss:'Tire shine and a water-repellent H2O coating.', interior:'Wet and dry vacuum, leather care, windows, carpets, trunk and vents.'};
 const adds = PRICES.addons.filter(a => SHORT[a.id]).map(a => ({id:a.id, t:a.t, car:a.p, suv:a.suv || a.p, big:a.big || a.suv || a.p, d:SHORT[a.id]}));
 let size = 'car', kind = 'car';
 const wash = () => WASH[kind] || WASH[size];
@@ -216,7 +216,7 @@ const cost = a => a[kind] || a[size];
 $('.size').innerHTML = sizeCards(WASH);
 const picked = new Set(), off = n => Math.floor(n * (1 - OFF));
 const tick = '<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>';
-$('#opts').innerHTML = `<div class="opt base">${tick}<strong>Blue Lamb Wash</strong><em id="p-wash"></em><span>Pink suds, hand wash and dry, wheels rinsed. Always included.</span></div>` +
+$('#opts').innerHTML = `<div class="opt base">${tick}<strong>Blue Lamb Wash</strong><em id="p-wash"></em><span>Pink suds, hand wash, hand dry and wheel rinse. Always included.</span></div>` +
   adds.map(a => `<button type="button" class="opt" data-add="${a.id}">${tick}<strong>${a.t}</strong><em id="p-${a.id}"></em><span>${a.d}</span></button>`).join('');
 $('#year').innerHTML = '<i></i>'.repeat(12);
 

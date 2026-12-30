@@ -17,10 +17,10 @@
 <meta name="twitter:card" content="summary_large_image">
 <script src="availability.js"></script>
 <script src="wash.js?v=5"></script>
-<script src="prices.js?v=3"></script>
+<script src="prices.js?v=4"></script>
 <link rel="preload" href="saira-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="manrope.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=3">
+<link rel="stylesheet" href="site.css?v=4">
 </head>
 <body>
 
@@ -71,7 +71,7 @@
           <p class="hint">A rough idea is fine. We can figure out the rest together.</p>
           <div class="ideas" id="ideas" role="group" aria-labelledby="fpick-l"></div>
           <label class="story"><span>Tell me about it <em class="opt">(optional)</em></span><textarea id="f-note" name="notes" placeholder="Dog hair in the back, coffee stain, just really dusty…"></textarea></label>
-          <details class="pick" id="pick"><summary>Already know what you want? Pick exact services</summary><div class="chips" id="chips" role="group" aria-label="Exact services"></div></details><p class="petn">Pet hair can add a little to the price. You'll always know before I start.</p><p id="f-total" hidden></p><input type="hidden" id="f-svc" name="service">
+          <details class="pick" id="pick"><summary>Already know what you want? Pick exact services</summary><div class="chips" id="chips" role="group" aria-label="Exact services"></div></details><p class="petn">Pet hair may add to the price. You always get the price before I start.</p><p id="f-total" hidden></p><input type="hidden" id="f-svc" name="service">
         </div>
 
         <div class="q"><h4 id="fplan-l">How often?</h4>
@@ -119,7 +119,7 @@ const $ = s => document.querySelector(s);
 
 /* starting price of the wash: car and SUV */
 const WASH = PRICES.wash, MONTHLY_OFF = PRICES.monthlyOff;
-let size = 'car', kind = 'car', unsure = true; /* unsure: they want help picking */
+let size = 'car', kind = 'car', unsure = true, solo = false; /* unsure: they want help picking, solo: interior without a wash */
 const setKind = k => { kind = window.SIZES?.[k] ? k : k === 'big' ? 'suv' : k; size = kind === 'car' ? 'car' : 'suv'; };
 const kindName = () => window.SIZES?.[kind].full || (size === 'suv' ? 'SUV' : 'Car');
 if (window.sizeCards) document.querySelectorAll('#form .seg').forEach(e => { e.innerHTML = sizeCards(WASH); });
@@ -142,14 +142,14 @@ function sud(x, y){
   d.style.cssText = `width:${z}px;height:${z}px;left:${x + Math.random() * 24 - 12}px;top:${y - z / 2}px`; document.body.append(d);
   d.animate([{transform:'scale(.4)', opacity:1}, {transform:`translate(${Math.random() * 40 - 20}px,${-30 - Math.random() * 60}px)`, opacity:0}], {duration:700}).finished.finally(() => d.remove());
 }
-function spaDay(){ const off = isSpa(); unsure = false; SPA.forEach(a => off ? picked.delete(a.id) : picked.add(a.id)); draw(); }
+function spaDay(){ const off = isSpa(); unsure = solo = false; SPA.forEach(a => off ? picked.delete(a.id) : picked.add(a.id)); draw(); }
 const spaFrom = () => SPA.reduce((n, a) => n + price(a), base());
 const total = () => addons.reduce((n, a) => n + (picked.has(a.id) ? price(a) || 0 : 0), base());
 /* monthly plan: the discount is only on the wash, add-ons stay regular price */
 const moTotal = () => total() - base() + Math.floor(base() * (1 - MONTHLY_OFF));
 const money = n => '$' + Math.floor(n);
 const monthly = () => $('#f-plan').value === 'monthly';
-const priceLine = () => `From ${money(monthly() ? moTotal() : total())}${monthly() ? ' a month' : ''}${picked.has('photo') ? ', plus photography' : ''}`;
+const priceLine = () => solo ? 'Please send me a quote' : `From ${money(monthly() ? moTotal() : total())}${monthly() ? ' a month' : ''}${picked.has('photo') ? ', plus photography' : ''}`;
 function toggle(id){
   if (picked.has(id)) {
     picked.delete(id);
@@ -167,20 +167,21 @@ function draw(){
   document.querySelectorAll('[data-size]').forEach(b => b.setAttribute('aria-pressed', b.dataset.size === kind));
   document.querySelectorAll('.chip[data-add] em').forEach(e => { e.innerHTML = cost(byId(e.parentNode.dataset.add)); });
   $('#spachip').setAttribute('aria-pressed', spa);
-  const idea = !picked.size ? (unsure ? 'help' : 'wash') : spa ? 'spa' : picked.size === 1 && picked.has('interior') ? 'inout' : '';
-  $('#ideas').innerHTML || ($('#ideas').innerHTML = [['help', 'Help me pick'], ['wash', 'Just a wash'], ['inout', 'Inside and out'], ['spa', 'Spa Day']].map(([k, t]) => `<button type="button" data-idea="${k}"><b>${t}</b><em></em></button>`).join(''));
-  const say = {help:'Not sure yet, and that\'s fine', wash:`Outside only, from $${base()}`, inout:`Wash and interior, from $${base() + price(byId('interior'))}`, spa:`All 6 services, from $${spaFrom()}`};
+  const idea = solo ? 'inonly' : !picked.size ? (unsure ? 'help' : 'wash') : spa ? 'spa' : picked.size === 1 && picked.has('interior') ? 'inout' : '';
+  $('#ideas').innerHTML || ($('#ideas').innerHTML = [['help', 'Help me pick'], ['wash', 'Just a wash'], ['inout', 'Inside and out'], ['inonly', 'Interior only'], ['spa', 'Spa Day']].map(([k, t]) => `<button type="button" data-idea="${k}"><b>${t}</b><em></em></button>`).join(''));
+  const say = {help:'I can recommend a service', wash:`Exterior only, from $${base()}`, inout:`Wash and interior, from $${base() + price(byId('interior'))}`, inonly:'Quoted separately', spa:`All 6 services, from $${spaFrom()}`};
   document.querySelectorAll('[data-idea]').forEach(b => { b.setAttribute('aria-pressed', b.dataset.idea === idea); b.querySelector('em').textContent = say[b.dataset.idea]; });
   if (!idea) $('#pick').open = true;
   $('#f-size').value = kindName();
-  $('#spachip em').textContent = `Everything here except photos, from $${spaFrom()}`;
+  $('#spachip em').textContent = `All services except photography, from $${spaFrom()}`;
   const mo = moTotal();
   $('#pl-once').innerHTML = '<small class="fr">from</small> ' + money(total()); $('#pl-mo').innerHTML = '<small class="fr">from</small> ' + money(mo);
-  $('#pl-save').textContent = `25% off the wash, you save ${money(total() - mo)} each visit`;
+  $('#pl-save').textContent = solo ? 'The 25% off is only for the wash' : `25% off the wash, you save ${money(total() - mo)} each visit`;
+  if (solo) $('#pl-once').textContent = $('#pl-mo').textContent = 'By quote';
   document.querySelectorAll('[data-plan]').forEach(b => b.setAttribute('aria-pressed', b.dataset.plan === $('#f-plan').value));
-  $('#f-svc').value = idea === 'help' ? 'Not sure yet, help me pick' : (spa ? 'Spa Day: ' : '') + ['Blue Lamb Wash', ...mine.map(a => a.t)].join(' + ');
+  $('#f-svc').value = solo ? 'Interior only (no wash)' : idea === 'help' ? 'Not sure yet, help me pick' : (spa ? 'Spa Day: ' : '') + ['Blue Lamb Wash', ...mine.map(a => a.t)].join(' + ');
   if (booking) syncBook();
-  $('#f-total').textContent = priceLine() + '. I\'ll confirm the exact price.';
+  $('#f-total').textContent = solo ? 'I\'ll reply with a price.' : priceLine() + '. I\'ll confirm the exact price.';
 }
 document.addEventListener('click', e => {
   const z = e.target.closest('[data-size]');
@@ -188,9 +189,9 @@ document.addEventListener('click', e => {
   const pl = e.target.closest('[data-plan]');
   if (pl) { $('#f-plan').value = pl.dataset.plan; draw(); return; }
   const id = e.target.closest('[data-idea]');
-  if (id) { const w = id.dataset.idea; picked.clear(); unsure = w === 'help'; if (w === 'inout') picked.add('interior'); if (w === 'spa') SPA.forEach(a => picked.add(a.id)); draw(); return; }
+  if (id) { const w = id.dataset.idea; picked.clear(); unsure = w === 'help'; solo = w === 'inonly'; if (w === 'inout') picked.add('interior'); if (w === 'spa') SPA.forEach(a => picked.add(a.id)); draw(); return; }
   const b = e.target.closest('[data-add]'); if (!b) return;
-  unsure = false;
+  unsure = solo = false;
   toggle(b.dataset.add);
 });
 $('#spachip').addEventListener('click', e => { spaDay(); });
@@ -198,6 +199,7 @@ $('#f-plan').addEventListener('change', draw);
 /* coming from the home page or the monthly page: fill in what they picked there */
 const want = new URLSearchParams(location.search);
 if (want.has('size') || want.has('plan')) unsure = false;
+if (want.get('only') === 'interior') { solo = true; unsure = false; }
 if (want.get('plan') === 'monthly') $('#f-plan').value = 'monthly';
 if (['suv', 'big'].includes(want.get('size'))) setKind(want.get('size'));
 (want.get('add') || '').split(',').forEach(id => { if (byId(id)) { picked.add(id); byId(id).needs?.forEach(n => picked.add(n)); } });
@@ -318,13 +320,13 @@ function syncBook(){
   document.querySelectorAll('.day').forEach(b => b.setAttribute('aria-pressed', b.dataset.day === v('f-date')));
   const list = [['Car', v('f-car') || kindName()], ['Getting', isSpa() ? 'Spa Day' + (picked.has('photo') ? ' + photography' : '') : v('f-svc')], ['When', day ? day.label + ($('#f-time').value !== 'Any time' ? ', ' + $('#f-time').value : '') : ''], ['Where', v('f-where')]];
   $('#tlist').replaceChildren(...list.filter(l => l[1]).map(l => { const d = document.createElement('div'), t = document.createElement('dt'), x = document.createElement('dd'); t.textContent = l[0]; x.textContent = l[1]; d.append(t, x); return d; }));
-  $('#tsum').innerHTML = '<small class="fr">from</small> ' + money(monthly() ? moTotal() : total());
+  $('#tsum').innerHTML = solo ? 'By quote' : '<small class="fr">from</small> ' + money(monthly() ? moTotal() : total());
   $('#tper').textContent = monthly() ? 'Your price a month' : 'Your price';
   if (n > washed && k === 1) tshine();
   washed = n;
 }
 $('#form').addEventListener('input', () => syncBook());
-$('#form').addEventListener('reset', () => setTimeout(() => { fillTimes(); showTimes(); picked.clear(); unsure = true; $('#pick').open = false; setKind('car'); draw(); }));
+$('#form').addEventListener('reset', () => setTimeout(() => { fillTimes(); showTimes(); picked.clear(); unsure = true; solo = false; $('#pick').open = false; setKind('car'); draw(); }));
 fillTimes();
 const smsLink = body => `sms:+15125889811${/iPhone|iPad|iPod|Mac/.test(navigator.userAgent) ? '&' : '?'}body=${encodeURIComponent(body)}`;
 /* booking emails go here */
