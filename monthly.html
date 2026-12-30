@@ -35,15 +35,16 @@ p{margin:0}a{color:inherit}
 nav{display:flex;justify-content:space-between;align-items:center;gap:14px}
 nav a{text-decoration:none;font-weight:600}
 .logo{font:800 24px/1 "Saira Condensed",sans-serif;white-space:nowrap}
+.nright{display:flex;align-items:center;gap:22px}@media(max-width:800px){#go0{display:none}}
 nav .back{padding:12px 0;white-space:nowrap}
 .hero h1{font-size:clamp(54px,9.4vw,124px);margin-top:clamp(26px,4vw,48px)}
 .say{display:flex;justify-content:space-between;align-items:end;gap:14px 40px;flex-wrap:wrap;margin-top:16px}
 .say p{font-size:clamp(17px,1.7vw,20px);max-width:30em}
-.car{position:relative;width:min(100%,1040px);margin:clamp(14px,2.5vw,30px) auto 0;aspect-ratio:1728/558;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.car{position:relative;width:min(100%,860px);margin:clamp(14px,2.5vw,30px) auto 0;aspect-ratio:1200/476;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
 .car img,.car canvas{position:absolute;inset:0;width:100%;height:100%;display:block;-webkit-user-drag:none}
 .car img{filter:drop-shadow(0 18px 18px rgba(0,0,30,.35))}
 .car canvas{touch-action:pan-y}
-.glint{position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.85) 50%,transparent 58%) no-repeat -120% 0/60% 100%;-webkit-mask:url(huracan-side.png) center/100% 100%;mask:url(huracan-side.png) center/100% 100%}
+.glint{position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.85) 50%,transparent 58%) no-repeat -120% 0/60% 100%;-webkit-mask:url(car-gallardo.webp) center/100% 100%;mask:url(car-gallardo.webp) center/100% 100%}
 .glint.go{animation:glint 1.1s ease-out}
 @keyframes glint{0%{opacity:1;background-position:-120% 0}100%{opacity:1;background-position:260% 0}}
 .bub{position:fixed;z-index:30;pointer-events:none;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff 0 18%,rgba(255,255,255,.55) 45%,rgba(255,255,255,.25))}
@@ -53,6 +54,7 @@ nav .back{padding:12px 0;white-space:nowrap}
 .tub i{display:block;height:100%;width:100%;border-radius:9px;background:#fff;transform-origin:0 50%;transform:scaleX(0);transition:transform .25s}
 
 /* plan */
+.petm{margin:18px 0 0;padding:15px 20px;border-radius:16px;background:var(--plum);color:#fff}
 .deal{padding:clamp(52px,7vw,92px) 0 0}
 .deal .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px clamp(22px,3vw,44px);align-items:start}
 .deal p{margin:0 0 14px;font-size:18px;line-height:1.6}.deal a{color:var(--blue);font-weight:700}.deal .sig{margin:0;font-weight:700}
@@ -114,14 +116,26 @@ footer .wrap{display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:w
 @media(max-width:800px){.two,.steps,.deal .wrap{grid-template-columns:minmax(0,1fr)}.car{width:calc(100% + 24px);margin-left:-12px}.qs div{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:480px){.logo{font-size:20px}nav .back{font-size:15px}.opt{padding:14px;gap:2px 12px}.opt strong{font-size:22px}.meter .btn{width:100%}.cta .btn{flex:1 1 100%}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+.size,#form .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:0;background:none;border-radius:0}
+.size button,#form .seg button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;justify-items:center;align-content:start;gap:4px;padding:14px 8px 13px;border-radius:18px;text-align:center;background:#fff;color:#0d0f14;box-shadow:inset 0 0 0 2px var(--line);transition:box-shadow .2s,transform .2s;font:inherit;text-transform:none}
+.size button svg,#form .seg button svg{width:min(100%,128px);height:auto;transition:transform .45s cubic-bezier(.3,1.5,.5,1)}
+.size .vb,#form .seg .vb{fill:#b9bdc9;transition:fill .25s}.size .vg,#form .seg .vg{fill:#2b2f3a}
+.size button b,#form .seg button b{font:800 21px/1.05 "Saira Condensed",sans-serif;text-transform:uppercase;margin-top:4px}
+.size button em,#form .seg button em{font-style:normal;font-weight:500;font-size:13.5px;line-height:1.35;color:#5d6370}
+.size button i,#form .seg button i{font-style:normal;font-weight:700;font-size:14px;color:#0d0f14}
+.size button[aria-pressed=true],#form .seg button[aria-pressed=true]{background:#fff;color:var(--blue);box-shadow:inset 0 0 0 3px var(--pick,var(--blue))}
+.size [aria-pressed=true] .vb,#form .seg [aria-pressed=true] .vb{fill:var(--blue)}
+.size [aria-pressed=true] svg,#form .seg [aria-pressed=true] svg{transform:translateX(-5px)}
+.size button:focus-visible,#form .seg button:focus-visible{outline:3px solid #0d0f14;outline-offset:2px}
+@media(max-width:480px){.size,#form .seg{gap:7px}.size button,#form .seg button{padding:11px 5px;border-radius:15px}.size button b,#form .seg button b{font-size:17px}.size button em,#form .seg button em{display:none}.size button i,#form .seg button i{font-size:13.5px}}
 </style>
 </head>
 <body>
 <header class="hero"><div class="wrap">
-  <nav><a class="logo" href="index.html">BLUE LAMB DETAILING</a><a class="back" href="index.html">Back to home</a></nav>
+  <nav><a class="logo" href="index.html">BLUE LAMB DETAILING</a><span class="nright"><a class="back" href="index.html">Back to home</a><a class="btn w" id="go0" href="index.html?plan=monthly#form">Start my plan</a></span></nav>
   <h1>A clean car,<br>every month</h1>
   <div class="say"><p id="line">Somebody wrote on this one. Go ahead, wipe it off.</p></div>
-  <div class="car" id="car"><img src="huracan-side.png" alt="Blue Lamborghini Huracán, side view" width="1728" height="558" draggable="false"><canvas id="dirt" width="1296" height="418" aria-hidden="true"></canvas><div class="glint" id="glint"></div></div>
+  <div class="car" id="car"><img src="car-gallardo.webp" alt="Blue Lamborghini Gallardo" width="1200" height="476" draggable="false"><canvas id="dirt" width="1200" height="476" aria-hidden="true"></canvas><div class="glint" id="glint"></div></div>
   <div class="meter"><b id="pct">0% clean</b><div class="tub"><i id="bar"></i></div><button class="btn w" type="button" id="auto">Wash it for me</button></div>
 </div></header>
 
@@ -156,7 +170,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:w
       </div>
     </div>
   </div>
-  <p class="fine">The 25% comes off the wash. Add-ons are regular price. These are starting prices. The size of your car and how much work it needs can change them, and pet hair, heavy stains and really dirty cars cost extra. You get the exact price before I start.</p>
+  <p class="petm"><b>Pet hair costs extra.</b> It takes a lot longer to get out. You get the price before I start.</p>
+  <p class="fine">The 25% comes off the wash. Add-ons are regular price. These are starting prices. The size of your car and how much work it needs can change them, and heavy stains and really dirty cars cost extra too. You get the exact price before I start.</p>
 </div></section>
 
 <section class="how"><div class="wrap">
@@ -182,8 +197,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:w
 </main>
 <footer><div class="wrap"><span>Blue Lamb Detailing · Steiner area · (512) 588-9811</span><span><a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a></span></div></footer>
 
-<div class="dock" id="dock"><div><b id="d-now"></b><span>a month, to start</span></div><a class="btn" id="go3" href="index.html?plan=monthly#form">Start my plan</a></div>
-<script src="wash.js"></script>
+<div class="dock off" id="dock"><div><b id="d-now"></b><span>a month, to start</span></div><a class="btn" id="go3" href="index.html?plan=monthly#form">Start my plan</a></div>
+<script src="wash.js?v=3"></script>
 <script>
 {
 const $ = s => document.querySelector(s);
@@ -192,11 +207,12 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* ---------- prices: keep these the same as the ones in index.html ---------- */
 const WASH = {car:75, suv:90}, OFF = .25;
 const adds = [
-  {id:'rims', t:'Rim deep-scrub', car:30, suv:30, d:'Brake dust scrubbed out of every spoke.'},
-  {id:'gloss', t:'Gloss & guard', car:35, suv:35, d:'Dark tires, and rain beads up on the paint.'},
-  {id:'interior', t:'Interior detail', car:100, suv:125, d:'Seats, mats, dash and the small spots.'}
+  {id:'rims', t:'Rim deep-scrub', car:30, suv:30, d:'Brake dust scrubbed out of every spoke, and tires scrubbed.'},
+  {id:'gloss', t:'Gloss & guard', car:35, suv:35, d:'Tire shine and an H2O coating, so rain beads up.'},
+  {id:'interior', t:'Interior detail', car:100, suv:125, d:'Vacuum, steam, leather, windows, drill-brushed carpets, trunk and vents. Pet hair costs extra.'}
 ];
-let size = 'car';
+let size = 'car', kind = 'car';
+$('.size').innerHTML = sizeCards({car:WASH.car, suv:WASH.suv});
 const picked = new Set(), off = n => Math.floor(n * (1 - OFF));
 const tick = '<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>';
 $('#opts').innerHTML = `<div class="opt base">${tick}<strong>Blue Lamb Wash</strong><em id="p-wash"></em><span>Pink suds, hand wash and dry, wheels rinsed. Always included.</span></div>` +
@@ -213,7 +229,7 @@ function roll(id, to){
 }
 function draw(){
   const reg = adds.reduce((n, a) => n + (picked.has(a.id) ? a[size] : 0), WASH[size]), now = reg - WASH[size] + off(WASH[size]), m = +$('#months').value;
-  document.querySelectorAll('[data-size]').forEach(b => b.setAttribute('aria-pressed', b.dataset.size === size));
+  document.querySelectorAll('[data-size]').forEach(b => b.setAttribute('aria-pressed', b.dataset.size === kind));
   document.querySelectorAll('[data-add]').forEach(b => b.setAttribute('aria-pressed', picked.has(b.dataset.add)));
   $('#p-wash').innerHTML = `<s>$${WASH[size]}</s>$${off(WASH[size])}`;
   adds.forEach(a => $('#p-' + a.id).textContent = '+$' + a[size]);
@@ -221,8 +237,8 @@ function draw(){
   roll('#now', now); roll('#saved', (reg - now) * m);
   $('#mo').textContent = m === 1 ? '1 month' : m + ' months';
   [...$('#year').children].forEach((d, i) => d.classList.toggle('on', i < m));
-  const q = `index.html?plan=monthly&size=${size}${picked.size ? '&add=' + [...picked].join(',') : ''}#form`;
-  $('#go').href = $('#go2').href = $('#go3').href = q; $('#d-now').textContent = '$' + now;
+  const q = `index.html?plan=monthly&size=${kind}${picked.size ? '&add=' + [...picked].join(',') : ''}#form`;
+  $('#go0').href = $('#go').href = $('#go2').href = $('#go3').href = q; $('#d-now').textContent = '$' + now;
 }
 function bubbles(x, y, n, spread){
   if (calm) return;
@@ -235,7 +251,7 @@ function bubbles(x, y, n, spread){
 }
 document.addEventListener('click', e => {
   const s = e.target.closest('[data-size]'), a = e.target.closest('[data-add]');
-  if (s) { size = s.dataset.size; draw(); }
+  if (s) { kind = s.dataset.size; size = SIZES[kind].price; draw(); }
   if (a) { const id = a.dataset.add; picked.has(id) ? picked.delete(id) : picked.add(id); draw();
     if (picked.has(id)) { const b = a.getBoundingClientRect(); bubbles(b.left + 60, b.top + b.height / 2, 10, 90); } }
 });
@@ -244,7 +260,7 @@ draw();
 
 /* ---------- the dirty car (wash.js does the wiping) ---------- */
 const car = dirtyCar($('#dirt'), {
-  src:'car-dirt.webp', writing:true,
+  car:'gallardo', src:'dirt-gallardo.webp', writing:{x:.165, y:.44, tilt:.1, size:.8},
   suds:(x, y) => bubbles(x, y, 1, 36),
   shine:() => { const s = $('#glint'), b = $('#dirt').getBoundingClientRect(); s.classList.remove('go'); void s.offsetWidth; s.classList.add('go'); bubbles(b.left + b.width / 2, b.top + b.height * .6, 34, b.width * .8); },
   change:(p, done) => {
@@ -257,7 +273,7 @@ $('#auto').addEventListener('click', () => car.done ? car.dirty() : car.wash());
 
 /* bar at the bottom, tucked away when a Start button is already on screen */
 const seen = new Set(), barObs = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)); $('#dock').classList.toggle('off', seen.size > 0); });
-[$('#go'), $('#go2')].forEach(b => barObs.observe(b));
+[$('#go'), $('#go2'), ...(innerWidth > 800 ? [$('.meter')] : [])].forEach(b => barObs.observe(b));
 }
 </script>
 </body>

@@ -19,7 +19,7 @@
 {"@context":"https://schema.org","@type":"AutoWash","name":"Blue Lamb Detailing","url":"https://bluelambdetailing.com/","telephone":"+1-512-588-9811","image":"https://bluelambdetailing.com/huracan-side.png","description":"Hand car washes, interior cleaning, clay and wax, and car photography in the Steiner area.","areaServed":"Steiner area","priceRange":"$$","paymentAccepted":"Cash, Venmo, Zelle","sameAs":["https://www.instagram.com/aguptacam/"]}
 </script>
 <script src="availability.js"></script>
-<script src="wash.js"></script>
+<script src="wash.js?v=3"></script>
 <meta name="claude:search" content="A one-page website for Blue Lamb Detailing, a local car detailing and car photography service. Visitors scroll past a large blue supercar drawing that rolls with the page, a list of services, how booking works, and a call or text section. It looks like a clean, white automotive landing page with bold condensed type and a deep blue band.">
 <link rel="preload" href="saira-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="manrope.woff2" as="font" type="font/woff2" crossorigin>
@@ -433,6 +433,20 @@ nav .gal{color:var(--ink)!important;font-weight:600}
 .size button[aria-pressed=true]{background:#fff;color:var(--blue)}
 .size button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .price.xtra.rv{margin-top:18px}
+.little{margin-top:40px;padding:clamp(22px,3.2vw,40px);border-radius:28px;background:#fff;color:var(--ink)}
+.little .lh{font-size:clamp(34px,4vw,50px);text-transform:uppercase;margin:0 0 24px}
+.lcols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px clamp(22px,3vw,44px)}
+.little h4{font:800 27px/1.05 "Saira Condensed",sans-serif;text-transform:uppercase;color:var(--blue);margin:0}.little h4.l2{margin-top:24px}
+.lcols p{margin:3px 0 12px;font-size:15px;font-weight:600;color:var(--mute)}
+.little ul{list-style:none;margin:0;padding:0}
+.little li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:10px;padding:8px 0;font-size:16px;line-height:1.4;border-top:1px solid var(--line)}
+.little li svg{width:18px;height:18px;margin-top:2px;color:var(--blue)}
+.pet{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 26px;align-items:center;margin-top:28px;padding:20px 24px;border-radius:20px;background:#f6c1de;color:#3d0a28}
+.pet strong{font:800 32px/1 "Saira Condensed",sans-serif;text-transform:uppercase}.pet span{font-size:16px;line-height:1.5}
+@media(max-width:860px){.lcols,.pet{grid-template-columns:minmax(0,1fr)}}
+#form .petq{display:grid;grid-template-columns:26px minmax(0,1fr);gap:0 12px;align-items:center;margin-top:12px;padding:13px 14px;border-radius:16px;background:#f6c1de;color:#3d0a28;cursor:pointer}
+#form .petq input{width:22px;height:22px;margin:0;padding:0;min-height:0;accent-color:#3d0a28}
+#form .petq span{font-size:15px;line-height:1.4;color:#3d0a28}#form .petq b{font-weight:700}
 .addh{margin:10px 0 0;font:800 22px/1 "Saira Condensed",sans-serif;text-transform:uppercase;color:#fff}
 .adds{display:grid;gap:8px}
 .add{all:unset;box-sizing:border-box;display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:13px 18px;border-radius:18px;cursor:pointer;color:#fff;background:rgba(255,255,255,.1);transition:background .2s,color .2s}
@@ -483,7 +497,7 @@ nav .gal{color:var(--ink)!important;font-weight:600}
 .foam i.pop{animation:foampop .32s ease-in forwards}
 @keyframes foamin{to{transform:translate(-50%,-50%) scale(1)}}
 @keyframes foampop{from{transform:translate(-50%,-50%) scale(1);opacity:1}40%{transform:translate(-50%,-50%) scale(1.25)}to{transform:translate(-50%,-10%) scale(0);opacity:0}}
-.shine{position:absolute;inset:0;opacity:0;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.9) 50%,transparent 58%);transform:translateX(-70%);mix-blend-mode:soft-light}
+.shine{pointer-events:none;position:absolute;inset:0;opacity:0;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.9) 50%,transparent 58%);transform:translateX(-70%);mix-blend-mode:soft-light}
 .shine.go{animation:shine .9s ease-out}
 @keyframes shine{0%{opacity:1;transform:translateX(-70%)}100%{opacity:1;transform:translateX(70%)}}
 .add[aria-pressed=true] i,.chip[aria-pressed=true]{animation:tick .35s cubic-bezier(.3,1.8,.5,1)}
@@ -584,19 +598,19 @@ textarea{min-height:84px}
 .mlink{display:inline-flex;align-items:center;gap:10px;margin-top:14px;padding:13px 18px;border-radius:14px;background:var(--blue);color:#fff;text-decoration:none;font-size:15.5px;transition:transform .2s}
 .mlink:hover{transform:translateY(-2px)}.mlink b{font-weight:700}.mlink span{color:rgba(255,255,255,.88)}.mlink i{font-style:normal}
 .mdirty{display:block;margin-top:22px;text-decoration:none;max-width:520px}
-.mpic{position:relative;display:block;aspect-ratio:1728/558}
+.mpic{position:relative;display:block;aspect-ratio:900/649;max-width:330px}
 .mpic{user-select:none;-webkit-user-select:none}
 .mpic img,.mpic canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .mpic canvas{cursor:grab;touch-action:pan-y}
 .mdirty b{display:inline-block;margin-top:10px;color:var(--blue);font-weight:700}
 .lhead{grid-column:1/-1;margin-bottom:8px}.lhead p{max-width:560px}
 .ticket{position:sticky;top:104px;background:var(--blue);border-radius:26px;padding:26px;overflow:hidden}
-.tcar{position:relative;aspect-ratio:1728/558;margin:4px -8px 20px}
+.tcar{position:relative;aspect-ratio:960/450;max-width:360px;margin:0 auto 18px}
 .tcar img,.tdirt{position:absolute;inset:0;width:100%;height:100%;display:block}
 .tcar{user-select:none;-webkit-user-select:none}
 .tdirt{cursor:grab;touch-action:pan-y}
 .contact .lower #tleft{color:#fff;font-size:15.5px;font-weight:600;margin:-6px 0 18px}
-.tcar .shine{-webkit-mask:url(huracan-side.png) center/100% 100%;mask:url(huracan-side.png) center/100% 100%}
+.tcar .shine{-webkit-mask:url(car-ferrari.webp) center/100% 100%;mask:url(car-ferrari.webp) center/100% 100%}
 .tbody b{font:800 28px/1.05 "Saira Condensed",sans-serif;text-transform:uppercase;display:block}
 .tbar{height:10px;border-radius:9px;background:rgba(255,255,255,.22);overflow:hidden;margin:12px 0 18px}
 .tbar i{display:block;height:100%;border-radius:9px;background:#fff;transform-origin:0 50%;transform:scaleX(0);transition:transform .6s cubic-bezier(.3,1.4,.5,1)}
@@ -661,6 +675,43 @@ textarea{min-height:84px}
 @media(max-width:480px){#form{padding:20px 14px}#chips{gap:8px}#chips .chip{padding:12px 9px;gap:2px 7px;grid-template-columns:20px minmax(0,1fr);align-content:center}#chips .chip i{width:20px;height:20px}#chips .chip svg{width:12px;height:12px}#chips .chip b{font-size:18px}#chips .chip em{font-size:14px;line-height:1.3}.pl{padding:15px}.pl strong{font-size:40px}.q h4{font-size:27px}}
 @media(max-width:360px){#chips,.plans{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.tdirt,.tbar i,.day,.pl,.time{transition:none!important;animation:none!important}}
+.size,#form .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:0;background:none;border-radius:0}
+.size button,#form .seg button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;justify-items:center;align-content:start;gap:4px;padding:14px 8px 13px;border-radius:18px;text-align:center;background:#fff;color:#0d0f14;box-shadow:inset 0 0 0 2px var(--line);transition:box-shadow .2s,transform .2s;font:inherit;text-transform:none}
+.size button svg,#form .seg button svg{width:min(100%,128px);height:auto;transition:transform .45s cubic-bezier(.3,1.5,.5,1)}
+.size .vb,#form .seg .vb{fill:#b9bdc9;transition:fill .25s}.size .vg,#form .seg .vg{fill:#2b2f3a}
+.size button b,#form .seg button b{font:800 21px/1.05 "Saira Condensed",sans-serif;text-transform:uppercase;margin-top:4px}
+.size button em,#form .seg button em{font-style:normal;font-weight:500;font-size:13.5px;line-height:1.35;color:#5d6370}
+.size button i,#form .seg button i{font-style:normal;font-weight:700;font-size:14px;color:#0d0f14}
+.size button[aria-pressed=true],#form .seg button[aria-pressed=true]{background:#fff;color:var(--blue);box-shadow:inset 0 0 0 3px var(--pick,var(--blue))}
+.size [aria-pressed=true] .vb,#form .seg [aria-pressed=true] .vb{fill:var(--blue)}
+.size [aria-pressed=true] svg,#form .seg [aria-pressed=true] svg{transform:translateX(-5px)}
+.size button:focus-visible,#form .seg button:focus-visible{outline:3px solid #0d0f14;outline-offset:2px}
+@media(max-width:480px){.size,#form .seg{gap:7px}.size button,#form .seg button{padding:11px 5px;border-radius:15px}.size button b,#form .seg button b{font-size:17px}.size button em,#form .seg button em{display:none}.size button i,#form .seg button i{font-size:13.5px}}
+.build .size button:not([aria-pressed=true]){background:rgba(255,255,255,.86);box-shadow:none}.build .size{--pick:#f6c1de}
+#form{counter-reset:step}
+#form .q h4{display:flex;align-items:center;gap:11px}
+#form .q h4::before{counter-increment:step;content:counter(step);flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--blue);color:#fff;font-size:21px;line-height:1}
+.exact{margin-top:14px}
+#form .exact p{margin:0 0 8px;font-weight:600;font-size:15px;color:var(--ink)}
+@media(max-width:359px){.exact .ymm{grid-template-columns:1fr 1fr!important}#c-model{grid-column:1/-1}}
+#form .exact p em{font-style:normal;font-weight:500;color:var(--mute)}
+.exact .ymm{display:grid;grid-template-columns:.8fr 1fr 1.2fr;gap:8px}
+#form .exact select{-webkit-appearance:none;appearance:none;width:100%;min-width:0;min-height:50px;margin:0;padding:0 30px 0 13px;border:2px solid transparent;border-radius:14px;font:600 15px/1.2 Manrope,sans-serif;color:var(--ink);background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%235d6370' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M1.5 1.5 6 6l4.5-4.5'/%3E%3C/svg%3E") no-repeat right 12px center;text-overflow:ellipsis}
+#form .exact select:focus{border-color:var(--blue);outline:0}#form .exact select:disabled{opacity:.5}
+#form .exact input{margin-top:8px}
+.ideas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ideas button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;align-content:center;gap:3px;min-height:74px;padding:13px 16px;border-radius:16px;background:var(--bg);color:var(--ink);transition:background .2s,color .2s}
+.ideas b{font:800 22px/1.05 "Saira Condensed",sans-serif;text-transform:uppercase}
+.ideas em{font-style:normal;font-weight:500;font-size:14px;line-height:1.35;color:var(--mute)}
+.ideas [aria-pressed=true]{background:var(--blue);color:#fff}.ideas [aria-pressed=true] em{color:rgba(255,255,255,.88)}
+.ideas button:focus-visible,.pick summary:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.pick{margin-top:12px;border-radius:16px;box-shadow:inset 0 0 0 2px var(--line);padding:0 14px}
+.pick summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 2px;font-weight:600;font-size:15.5px}
+.pick summary::-webkit-details-marker{display:none}
+.pick summary::after{content:"+";font:700 24px/1 Manrope,sans-serif;color:var(--blue)}.pick[open] summary::after{content:"\2212"}
+.pick #chips{padding-bottom:14px}
+#form .story{display:block;margin-top:16px}
+@media(max-width:480px){.exact .ymm{gap:6px}#form .exact select{font-size:16px;padding:0 22px 0 10px;background-position:right 8px center}.ideas{gap:8px}.ideas button{padding:12px 13px}.ideas b{font-size:19px}.ideas em{font-size:13.5px}.pick{padding:0 10px}}
 </style>
 </head>
 <body>
@@ -746,10 +797,19 @@ textarea{min-height:84px}
         <h4 class="addh">Or pick your own add-ons</h4>
         <div class="adds" id="adds" role="group" aria-label="Add-ons"></div>
       </div>
-      <div class="panel" id="panel"><div class="bath" id="bath" aria-hidden="true"><img src="huracan-side.png" alt=""><div class="shine"></div><div class="foam" id="foam"></div></div><div id="bill"></div></div>
+      <div class="panel" id="panel"><div class="bath" id="bath" aria-hidden="true"><img src="car-gallardo.webp" alt=""><div class="shine"></div><div class="foam" id="foam"></div></div><div id="bill"></div></div>
+    </div>
+    <div class="little rv">
+      <h3 class="lh">Every little thing</h3>
+      <div class="lcols">
+        <div><h4>Interior detail</h4><p>From $100, SUVs from $125</p><ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Vacuumed twice, seats and floors</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Steam cleaned</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Leather cleaned and conditioned</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Windows, mirrors and visors</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Dash and plastics wiped and dressed, matte so it isn't greasy</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Trunk</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Carpets and mats scrubbed with a drill brush</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Vents and cracks blown out with air</span></li></ul></div>
+        <div><h4>Every wash</h4><p>From $75, SUVs from $90</p><ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Pre-soak to loosen the dirt</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Pink suds foam</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Full hand wash</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Hand dried</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Wheels sprayed and rinsed</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Wheel wells</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Door jambs and trim</span></li></ul><h4 class="l2">Clay &amp; wax</h4><p>Add $160, SUVs $190</p><ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Paint clay barred by hand</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Wax rubbed on by hand, not sprayed</span></li></ul></div>
+        <div><h4>Rim deep-scrub</h4><p>Add $30</p><ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Every spoke scrubbed with a drill brush</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Brake dust out of the corners</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Tires scrubbed</span></li></ul><h4 class="l2">Gloss &amp; guard</h4><p>Add $35</p><ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>H2O coating, so rain beads up</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Tire shine</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Outside trim dressed</span></li></ul></div>
+      </div>
+      <div class="pet"><strong>Pet hair costs extra.</strong><span>It gets stuck in the carpet and seats, and it takes a lot longer to get out. Tell me when you book and I'll give you the price before I start. No pet hair, no charge.</span></div>
     </div>
     <div class="price rv"><strong>Starting prices.</strong><span>Inside and out starts at $175 for a car and $215 for an SUV. The price depends on the size of your car and how much work it needs. Message me and I'll give you an exact price before I start.</span></div>
-    <div class="price xtra rv"><strong>Only pay for what you need.</strong><span>Pet hair removal, heavy stains and really dirty cars are an extra charge because they take a lot more time. If your car doesn't have any of that, you don't pay for it. If it does, I'll tell you how much before I start.</span></div>
+    <div class="price xtra rv"><strong>Only pay for what you need.</strong><span>Heavy stains and really dirty cars are an extra charge too, because they take a lot more time. If your car doesn't have any of that, you don't pay for it. If it does, I'll tell you how much before I start.</span></div>
   </div>
 </section>
 
@@ -829,7 +889,7 @@ textarea{min-height:84px}
         <p>Fill this out, tap the button, and your phone opens a text to me with everything already written. Just hit send.</p>
       </div>
       <aside class="ticket" id="ticket" aria-label="Your booking so far">
-        <div class="tcar"><img src="huracan-side.png" alt="" width="1728" height="558"><canvas class="tdirt" id="tdirt" width="1296" height="418" aria-hidden="true"></canvas><div class="shine" id="tshine"></div></div>
+        <div class="tcar"><img src="car-ferrari.webp" alt="" width="960" height="450" draggable="false"><canvas class="tdirt" id="tdirt" width="960" height="450" aria-hidden="true"></canvas><div class="shine" id="tshine"></div></div>
         <div class="tbody">
           <b id="tstat">0% clean</b>
           <div class="tbar"><i id="tbar"></i></div>
@@ -845,12 +905,16 @@ textarea{min-height:84px}
 
         <div class="q"><h4 id="fsize-l">What are you driving?</h4>
           <div class="seg" role="group" aria-labelledby="fsize-l"><button type="button" data-size="car" aria-pressed="true">Car</button><button type="button" data-size="suv" aria-pressed="false">SUV</button></div><input type="hidden" id="f-size" name="size" value="Car">
-          <label>Year, make and model<input id="f-car" required name="car"></label>
+          <div class="exact"><p>Know the exact car? <em>Skip this if you want, the size is enough.</em></p>
+            <div class="ymm"><select id="c-year" aria-label="Year"><option value="">Year</option></select><select id="c-make" aria-label="Make"><option value="">Make</option></select><select id="c-model" aria-label="Model" disabled><option value="">Model</option></select></div>
+            <input id="c-other" aria-label="Type your car" placeholder="Type your car" hidden></div><input type="hidden" id="f-car" name="car">
         </div>
 
-        <div class="q"><h4 id="fpick-l">What does it need?</h4>
-          <p class="hint">The Blue Lamb Wash is always included. Tap anything you want to add.</p>
-          <div class="chips" id="chips" role="group" aria-labelledby="fpick-l"></div><p id="f-total" hidden></p><input type="hidden" id="f-svc" name="service">
+        <div class="q"><h4 id="fpick-l">What do you have in mind?</h4>
+          <p class="hint">A rough idea is fine. We can figure out the rest together.</p>
+          <div class="ideas" id="ideas" role="group" aria-labelledby="fpick-l"></div>
+          <label class="story"><span>Tell me about it <em class="opt">(optional)</em></span><textarea id="f-note" name="notes" placeholder="Dog hair in the back, coffee stain, just really dusty…"></textarea></label>
+          <details class="pick" id="pick"><summary>Already know what you want? Pick exact services</summary><div class="chips" id="chips" role="group" aria-label="Exact services"></div></details><label class="petq"><input type="checkbox" id="f-pet"><span><b>My car has pet hair.</b> This costs extra. I'll tell you how much before I start.</span></label><p id="f-total" hidden></p><input type="hidden" id="f-svc" name="service">
         </div>
 
         <div class="q"><h4 id="fplan-l">How often?</h4>
@@ -871,7 +935,6 @@ textarea{min-height:84px}
           <label>Address or area<input id="f-where" required name="where" autocomplete="street-address"></label>
           <label>Your name<input id="f-name" required name="name" autocomplete="name"></label>
           <label class="email-only">Your phone number<input id="f-phone" required name="phone" type="tel" autocomplete="tel"></label>
-          <label><span>Anything bothering you? <em class="opt">(optional)</em></span><textarea id="f-note" name="notes" placeholder="Pet hair, stains, smells, dusty dash…"></textarea></label>
         </div>
         <div class="sendrow"><button class="btn" type="submit" id="sendbtn">Text my booking</button><button class="btn line text-only" type="button" id="mailbtn">Email my booking</button><button class="btn line email-only" type="button" id="textbtn">Text it instead</button></div>
         <div class="out" id="out" aria-live="polite">
@@ -891,7 +954,7 @@ textarea{min-height:84px}
       <div>
         <h2>Get on a<br>monthly plan</h2>
         <p>I come back every month and your car stays clean. No hassle, and if you want to stop, just text me. Having regulars helps me a lot, and I really appreciate it.</p>
-        <div class="mdirty"><div class="mpic"><img src="huracan-side.png" alt="" loading="lazy" draggable="false"><canvas id="mdirt" aria-hidden="true"></canvas></div><b id="mline">This one's filthy. Wipe it clean.</b></div>
+        <div class="mdirty"><div class="mpic"><img src="car-huracan.webp" alt="" loading="lazy" draggable="false"><canvas id="mdirt" aria-hidden="true"></canvas></div><b id="mline">This one's filthy. Wipe it clean.</b></div>
       </div>
       <div class="mside">
         <b>25% off</b>
@@ -945,15 +1008,18 @@ const $ = s => document.querySelector(s);
 
 /* starting price of the wash: car and SUV */
 const WASH = {car:75, suv:90}, MONTHLY_OFF = .25;
-let size = 'car';
+let size = 'car', kind = 'car', unsure = true; /* unsure: they want help picking */
+const setKind = k => { kind = window.SIZES?.[k] ? k : k === 'big' ? 'suv' : k; size = kind === 'car' ? 'car' : 'suv'; };
+const kindName = () => window.SIZES?.[kind].full || (size === 'suv' ? 'SUV' : 'Car');
+if (window.sizeCards) document.querySelectorAll('.build .size, #form .seg').forEach(e => { e.innerHTML = sizeCards(WASH); });
 const base = () => WASH[size];
 /* add-ons: change a price here and the whole page follows. "suv" = price for an SUV if it's different, "needs" = has to go with these */
 const addons = [
-  {id:'rims', t:'Rim deep-scrub', p:30, m:'about 15 min', d:'Brake dust is what makes a clean car still look dirty. I scrub it out of every spoke with a rotary drill brush.'},
-  {id:'gloss', t:'Gloss & guard', p:35, d:'Dark, fresh tires and a water-blocking layer, so rain beads up on the paint.'},
-  {id:'interior', t:'Interior detail', p:100, suv:125, up:true, m:'about 100–180 min', d:"It's the part of the car you actually sit in. Seats, mats, dash and the small spots people skip are all included. Pet hair is extra."},
+  {id:'rims', t:'Rim deep-scrub', p:30, m:'about 15 min', d:'Brake dust is what makes a clean car still look dirty. I scrub it out of every spoke with a rotary drill brush, and scrub the tires too.'},
+  {id:'gloss', t:'Gloss & guard', p:35, d:'Tire shine and an H2O coating, so rain beads up on the paint.'},
+  {id:'interior', t:'Interior detail', p:100, suv:125, up:true, m:'about 100–180 min', d:"It's the part of the car you actually sit in. Vacuum, steam, leather, windows, drill-brushed carpets, trunk and vents are all included. Pet hair costs extra."},
   {id:'engine', t:'Engine bay detail', p:75, up:true, d:"The part almost nobody cleans. Dust and grime cleaned off by hand, so it looks right when the hood's up."},
-  {id:'clay', t:'Clay & wax', p:160, suv:190, m:'about 1 hour', needs:['rims','gloss'], d:'A clay bar pulls out what washing leaves behind, then wax for a smooth, deep shine.'},
+  {id:'clay', t:'Clay & wax', p:160, suv:190, m:'about 1 hour', needs:['rims','gloss'], d:'A clay bar pulls out what washing leaves behind, then I rub wax on by hand for a smooth, deep shine.'},
   {id:'photo', t:'Car photography', p:null, d:'Photos of your car right after it gets cleaned, for a sale listing or just because it looks good.'}
 ];
 const why = [
@@ -1022,6 +1088,7 @@ let bath = [];
 const later = (f, ms) => bath.push(setTimeout(f, ms));
 function drain(){ bath.forEach(clearTimeout); bath = []; $('#foam').innerHTML = ''; $('#bath').classList.remove('dirty'); }
 function spaDay(){
+  unsure = false;
   const off = isSpa();
   drain();
   if (off) { SPA.forEach(a => picked.delete(a.id)); draw(); return; }
@@ -1059,30 +1126,39 @@ function draw(){
   document.querySelectorAll('[data-add]').forEach(b => b.setAttribute('aria-pressed', picked.has(b.dataset.add)));
   const mine = addons.filter(a => picked.has(a.id));
   const spa = isSpa();
-  document.querySelectorAll('[data-size]').forEach(b => b.setAttribute('aria-pressed', b.dataset.size === size));
+  document.querySelectorAll('[data-size]').forEach(b => b.setAttribute('aria-pressed', b.dataset.size === kind));
   document.querySelectorAll('.add em, .chip[data-add] em').forEach(e => { e.innerHTML = cost(byId(e.parentNode.dataset.add)); });
   $('#base-p').textContent = 'From $' + base();
   $('#spa-p').textContent = 'From $' + SPA.reduce((n, a) => n + price(a), base());
   $('#spa').setAttribute('aria-pressed', spa); $('#spachip').setAttribute('aria-pressed', spa);
   $('#spa-l').textContent = spa ? 'Start over' : 'Run the bath';
-  bill.innerHTML = `<h3>${spa ? 'Spa Day' : 'Your car gets'}</h3><ul class="sum"><li><span>The Blue Lamb Wash${size === 'suv' ? ' (SUV)' : ''}</span><span>$${base()}</span></li>${mine.map(a => `<li><span>${a.t}</span><span>${cost(a)}</span></li>`).join('')}</ul>${picked.has('interior') ? '<p class="note">Pet hair and heavy stains cost extra, but only if your car has them.</p>' : ''}${picked.has('clay') && !spa ? '<p class="note">Clay &amp; wax has to go with the rim deep-scrub and gloss &amp; guard, so they are included here.</p>' : ''}<div class="tot"><span>Starts at</span><b id="tot">${money(total())}</b></div><p class="mo">${money(moTotal())} a month on the <a href="monthly.html">monthly plan</a>.${picked.has('photo') ? ' Photography is priced separately.' : ''}</p><div class="foot"><a class="btn" href="#form">Book this</a><span>Message me for an exact price.</span></div>`;
+  bill.innerHTML = `<h3>${spa ? 'Spa Day' : 'Your car gets'}</h3><ul class="sum"><li><span>The Blue Lamb Wash${kind === 'car' ? '' : kind === 'big' ? ' (7-seat or van)' : ' (SUV or truck)'}</span><span>$${base()}</span></li>${mine.map(a => `<li><span>${a.t}</span><span>${cost(a)}</span></li>`).join('')}</ul>${picked.has('interior') ? '<p class="note">Pet hair and heavy stains cost extra, but only if your car has them.</p>' : ''}${picked.has('clay') && !spa ? '<p class="note">Clay &amp; wax has to go with the rim deep-scrub and gloss &amp; guard, so they are included here.</p>' : ''}<div class="tot"><span>Starts at</span><b id="tot">${money(total())}</b></div><p class="mo">${money(moTotal())} a month on the <a href="monthly.html">monthly plan</a>.${picked.has('photo') ? ' Photography is priced separately.' : ''}</p><div class="foot"><a class="btn" href="#form">Book this</a><span>Message me for an exact price.</span></div>`;
   countTo(total());
-  $('#f-size').value = size === 'suv' ? 'SUV' : 'Car';
+  const idea = !picked.size ? (unsure ? 'help' : 'wash') : spa ? 'spa' : picked.size === 1 && picked.has('interior') ? 'inout' : '';
+  $('#ideas').innerHTML || ($('#ideas').innerHTML = [['help', 'Help me pick'], ['wash', 'Just a wash'], ['inout', 'Inside and out'], ['spa', 'The whole Spa Day']].map(([k, t]) => `<button type="button" data-idea="${k}"><b>${t}</b><em></em></button>`).join(''));
+  const say = {help:'Not sure yet, and that\'s fine', wash:`Outside only, from $${base()}`, inout:`Wash and interior, from $${base() + price(byId('interior'))}`, spa:`Everything, ${$('#spa-p').textContent.toLowerCase()}`};
+  document.querySelectorAll('[data-idea]').forEach(b => { b.setAttribute('aria-pressed', b.dataset.idea === idea); b.querySelector('em').textContent = say[b.dataset.idea]; });
+  if (!idea) $('#pick').open = true;
+  $('#f-size').value = kindName();
   $('#spachip em').textContent = `Everything here except photos, ${$('#spa-p').textContent.toLowerCase()}`;
   const mo = moTotal();
   $('#pl-once').textContent = money(total()); $('#pl-mo').textContent = money(mo);
   $('#pl-save').textContent = `25% off the wash, you save ${money(total() - mo)} each visit`;
   document.querySelectorAll('[data-plan]').forEach(b => b.setAttribute('aria-pressed', b.dataset.plan === $('#f-plan').value));
+  $('#f-svc').value = idea === 'help' ? 'Not sure yet, help me pick' : (spa ? 'Spa Day: ' : '') + ['Blue Lamb Wash', ...mine.map(a => a.t)].join(' + ');
   if (booking) syncBook();
-  $('#f-svc').value = (spa ? 'Spa Day: ' : '') + ['Blue Lamb Wash', ...mine.map(a => a.t)].join(' + ');
   $('#f-total').textContent = priceLine() + '. I\'ll confirm the exact price.';
 }
 document.addEventListener('click', e => {
   const z = e.target.closest('[data-size]');
-  if (z) { size = z.dataset.size; draw(); return; }
+  if (z) { setKind(z.dataset.size); draw(); return; }
   const pl = e.target.closest('[data-plan]');
   if (pl) { $('#f-plan').value = pl.dataset.plan; draw(); bubbles(pl); return; }
+  const id = e.target.closest('[data-idea]');
+  if (id) { const w = id.dataset.idea; drain(); picked.clear(); unsure = w === 'help'; if (w === 'inout') picked.add('interior'); if (w === 'spa') SPA.forEach(a => picked.add(a.id)); draw(); bubbles(id); return; }
+  if (e.target.closest('#bill .btn')) { unsure = false; draw(); return; }
   const b = e.target.closest('[data-add]'); if (!b) return;
+  unsure = false;
   drain(); toggle(b.dataset.add);
   if (picked.has(b.dataset.add)) { bubbles(b); glint(); }
 });
@@ -1096,7 +1172,8 @@ $('#f-plan').addEventListener('change', draw);
 const want = new URLSearchParams(location.search);
 if (want.get('plan') === 'monthly') {
   $('#f-plan').value = 'monthly';
-  if (want.get('size') === 'suv') size = 'suv';
+  if (want.get('plan')) unsure = false;
+  if (['suv', 'big'].includes(want.get('size'))) setKind(want.get('size'));
   (want.get('add') || '').split(',').forEach(id => { if (byId(id)) { picked.add(id); byId(id).needs?.forEach(n => picked.add(n)); } });
 }
 draw();
@@ -1171,25 +1248,51 @@ $('#times').addEventListener('click', e => {
 let washed = 0;
 /* the dirty car in the monthly section */
 window.dirtyCar?.($('#mdirt'), {
-  src:'car-dirt.webp', suds:(x, y) => sud(x, y), shine:() => { bubbles($('.mpic')); bubbles($('.mpic')); },
+  car:'huracan', src:'dirt-huracan.webp', suds:(x, y) => sud(x, y), shine:() => { bubbles($('.mpic')); bubbles($('.mpic')); },
   change:(p, done) => { $('#mline').textContent = done ? 'All clean. Now picture yours, every month.' : p ? p + '% clean' : "This one's filthy. Wipe it clean."; }
 });
 const tshine = () => { if (calm) return; const t = $('#tshine'); t.classList.remove('go'); void t.offsetWidth; t.classList.add('go'); bubbles($('.tcar')); bubbles($('.tcar')); };
 /* the car on the booking card: wipe it by hand, or it washes as you fill things in */
 const tcar = window.dirtyCar?.($('#tdirt'), {
-  src:'car-dirt.webp', shine:tshine, suds:(x, y) => sud(x, y),
+  car:'ferrari', src:'dirt-ferrari.webp', shine:tshine, suds:(x, y) => sud(x, y),
   change:(p, done) => { $('#tstat').textContent = done ? 'All clean' : p + '% clean'; $('#tbar').style.transform = `scaleX(${p / 100})`; if (done && !washed) $('#tleft').textContent = 'Nice. Now fill this in and I\'ll do yours.'; }
 });
+/* optional year, make and model. s = SUV or truck, b = 7-seat or van, nothing = car. Picking a model picks the size too. */
+const MODELS = {
+  Acura:'ILX,Integra,TLX,RDX s,MDX b', Audi:'A3,A4,A5,A6,Q3 s,Q5 s,Q7 b,Q8 s', BMW:'2 Series,3 Series,4 Series,5 Series,7 Series,X1 s,X3 s,X5 s,X7 b', Buick:'Encore s,Envision s,Enclave b', Cadillac:'CT4,CT5,XT4 s,XT5 s,XT6 b,Escalade b',
+  Chevrolet:'Camaro,Corvette,Malibu,Trax s,Equinox s,Blazer s,Colorado s,Silverado s,Traverse b,Tahoe b,Suburban b', Chrysler:'300,Pacifica b', Dodge:'Challenger,Charger,Durango b,Grand Caravan b', Ferrari:'296,488,F8,Roma', Ford:'Mustang,Fusion,Escape s,Bronco s,Bronco Sport s,Edge s,Mustang Mach-E s,Maverick s,Ranger s,F-150 s,F-250 s,Explorer b,Expedition b,Transit b',
+  GMC:'Terrain s,Canyon s,Sierra s,Acadia b,Yukon b', Honda:'Accord,Civic,HR-V s,CR-V s,Passport s,Ridgeline s,Pilot b,Odyssey b', Hyundai:'Elantra,Sonata,Kona s,Tucson s,Santa Fe s,Ioniq 5 s,Palisade b', Infiniti:'Q50,QX50 s,QX60 b,QX80 b', Jeep:'Compass s,Cherokee s,Grand Cherokee s,Wrangler s,Gladiator s,Grand Wagoneer b',
+  Kia:'Forte,K5,Soul s,Seltos s,Sportage s,Sorento b,Telluride b,Carnival b', Lamborghini:'Gallardo,Huracán,Aventador,Urus s', 'Land Rover':'Range Rover s,Range Rover Sport s,Velar s,Evoque s,Defender s,Discovery b', Lexus:'ES,IS,LS,NX s,RX s,GX b,LX b,TX b', Lincoln:'Corsair s,Nautilus s,Aviator b,Navigator b',
+  Mazda:'Mazda3,MX-5 Miata,CX-30 s,CX-5 s,CX-50 s,CX-9 b,CX-90 b', 'Mercedes-Benz':'C-Class,E-Class,S-Class,GLA s,GLC s,GLE s,G-Class s,GLB s,GLS b,Sprinter b', Mini:'Cooper,Countryman s', Nissan:'Altima,Sentra,Maxima,Kicks s,Rogue s,Murano s,Frontier s,Titan s,Pathfinder b,Armada b', Porsche:'718,911,Panamera,Taycan,Macan s,Cayenne s',
+  Ram:'1500 s,2500 s', Rivian:'R1T s,R1S b', Subaru:'Impreza,Legacy,WRX,BRZ,Crosstrek s,Forester s,Outback s,Ascent b', Tesla:'Model 3,Model S,Model Y s,Cybertruck s,Model X b', Toyota:'Camry,Corolla,Prius,GR86,Supra,RAV4 s,4Runner s,Venza s,Tacoma s,Tundra s,Highlander b,Grand Highlander b,Sequoia b,Land Cruiser s,Sienna b', Volkswagen:'Golf,Jetta,Passat,Taos s,Tiguan s,ID.4 s,Atlas b', Volvo:'S60,S90,XC40 s,XC60 s,XC90 b'
+};
+const models = m => (MODELS[m] || '').split(',').filter(Boolean).map(x => { const z = / ([sb])$/.exec(x); return {n: z ? x.slice(0, -2) : x, k: !z ? 'car' : z[1] === 's' ? 'suv' : 'big'}; });
+const opt = (e, first, list) => e.replaceChildren(new Option(first, ''), ...list.map(x => new Option(x, x)));
+const nextYear = new Date().getFullYear() + 1;
+opt($('#c-year'), 'Year', Array.from({length:nextYear - 1989}, (_, i) => String(nextYear - i)));
+opt($('#c-make'), 'Make', [...Object.keys(MODELS), 'Other']);
+function pickCar(e){
+  const make = $('#c-make').value, other = make === 'Other';
+  if (e.target.id === 'c-make') { opt($('#c-model'), 'Model', make && !other ? [...models(make).map(m => m.n), 'Not listed'] : []); $('#c-other').hidden = !other; if (other) $('#c-other').focus(); }
+  $('#c-model').disabled = !make || other;
+  const model = $('#c-model').value, hit = models(make).find(m => m.n === model);
+  $('#f-car').value = [$('#c-year').value, other ? $('#c-other').value.trim() : make, hit ? model : ''].filter(Boolean).join(' ');
+  if (hit && e.target.id === 'c-model') setKind(hit.k);
+  draw();
+}
+['c-year', 'c-make', 'c-model'].forEach(i => $('#' + i).addEventListener('change', pickCar));
+$('#c-other').addEventListener('input', pickCar);
+$('#form').addEventListener('reset', () => { $('#f-car').value = ''; opt($('#c-model'), 'Model', []); $('#c-model').disabled = true; $('#c-other').hidden = true; });
 function syncBook(){
   const v = id => $('#' + id).value.trim(), day = openDays.find(o => o.key === v('f-date'));
-  const need = [v('f-car').length > 1, !!day, v('f-where').length > 2, v('f-name').length > 1, ...(emailMode ? [v('f-phone').length > 6] : [])];
+  const need = [!!day, v('f-where').length > 2, v('f-name').length > 1, ...(emailMode ? [v('f-phone').length > 6] : [])];
   const n = need.filter(Boolean).length, k = n / need.length;
   tcar?.upTo(k);
-  const todo = ['your car', 'a day', 'the address', 'your name', 'your number'].filter((t, i) => i < need.length && !need[i]);
+  const todo = ['a day', 'the address', 'your name', 'your number'].filter((t, i) => i < need.length && !need[i]);
   $('#tleft').textContent = !n ? (tcar?.done ? 'Nice. Now fill this in and I\'ll do yours.' : 'Wipe the car, or fill this in and it washes itself.') : todo.length ? 'Still need ' + (todo.length > 1 ? todo.slice(0, -1).join(', ') + ' and ' : '') + todo[todo.length - 1] + '.' : 'Ready to send.';
   $('#form').classList.toggle('ready', k === 1);
   document.querySelectorAll('.day').forEach(b => b.setAttribute('aria-pressed', b.dataset.day === v('f-date')));
-  const list = [['Car', v('f-car') || (size === 'suv' ? 'SUV' : 'Car')], ['Getting', isSpa() ? 'Spa Day' + (picked.has('photo') ? ' + photography' : '') : v('f-svc')], ['When', day ? day.label + ($('#f-time').value !== 'Any time' ? ', ' + $('#f-time').value : '') : ''], ['Where', v('f-where')]];
+  const list = [['Car', v('f-car') || kindName()], ['Getting', isSpa() ? 'Spa Day' + (picked.has('photo') ? ' + photography' : '') : v('f-svc')], ['Pet hair', $('#f-pet').checked ? 'Yes, costs extra' : ''], ['When', day ? day.label + ($('#f-time').value !== 'Any time' ? ', ' + $('#f-time').value : '') : ''], ['Where', v('f-where')]];
   $('#tlist').replaceChildren(...list.filter(l => l[1]).map(l => { const d = document.createElement('div'), t = document.createElement('dt'), x = document.createElement('dd'); t.textContent = l[0]; x.textContent = l[1]; d.append(t, x); return d; }));
   $('#tsum').textContent = money(monthly() ? moTotal() : total());
   $('#tper').textContent = monthly() ? 'Starts at, a month' : 'Starts at';
@@ -1197,7 +1300,7 @@ function syncBook(){
   washed = n;
 }
 $('#form').addEventListener('input', () => syncBook());
-$('#form').addEventListener('reset', () => setTimeout(() => { fillTimes(); showTimes(); drain(); picked.clear(); size = 'car'; draw(); }));
+$('#form').addEventListener('reset', () => setTimeout(() => { fillTimes(); showTimes(); drain(); picked.clear(); unsure = true; $('#pick').open = false; setKind('car'); draw(); }));
 fillTimes();
 const smsLink = body => `sms:+15125889811${/iPhone|iPad|iPod|Mac/.test(navigator.userAgent) ? '&' : '?'}body=${encodeURIComponent(body)}`;
 /* booking emails go here */
@@ -1226,9 +1329,10 @@ function buildMsg(){
     `Hi! I'd like to book with Blue Lamb Detailing.`,
     v('f-name') && `Name: ${v('f-name')}`,
     v('f-car') && `Car: ${v('f-car')}`,
-    `Size: ${size === 'suv' ? 'SUV' : 'Car'}`,
+    `Size: ${kindName()}`,
     `Service: ${v('f-svc')}`,
     `Starting price: ${priceLine()}`,
+    $('#f-pet').checked && 'Pet hair: Yes (costs extra)',
     monthly() && 'Plan: Monthly (25% off the wash)',
     when && `When: ${when}`,
     v('f-where') && `Where: ${v('f-where')}`,
@@ -1236,7 +1340,7 @@ function buildMsg(){
   ].filter(Boolean).join('\n');
 }
 function missing(){
-  const need = [['f-name','your name'],['f-car','your vehicle'],['f-date','a day'],['f-where','the address or area']];
+  const need = [['f-name','your name'],['f-date','a day'],['f-where','the address or area']];
   if (emailMode) need.splice(1, 0, ['f-phone','your phone number']);
   const miss = [];
   for (const [id, label] of need) {
