@@ -2,13 +2,13 @@
    p = car, suv = SUV or truck, big = 7-seat or van, needs = has to go with these */
 window.PRICES = {
   wash: {car:75, suv:90, big:115},
-  monthlyOff: .25, /* off the wash only */
+  monthlyOff: .25, /* off everything exterior: the wash and any add-on marked ext */
   addons: [
-    {id:'rims', t:'Wheel & tire detail', p:30, m:'about 15 min', d:'Brake dust removed and wheels rotary-brushed. Tires scrubbed.'},
-    {id:'gloss', t:'Gloss & guard', p:35, d:'Tire shine and a water-repellent H2O coating.'},
-    {id:'interior', t:'Interior detail', p:100, suv:125, big:135, up:true, m:'about 100–180 min', d:"Wet and dry vacuum, leather care, windows, carpets, trunk and vents."},
+    {id:'rims', ext:true, t:'Wheel & tire detail', p:30, m:'about 15 min', d:'Brake dust removed and wheels rotary-brushed. Tires scrubbed.'},
+    {id:'gloss', ext:true, t:'Gloss & guard', p:35, d:'Tire shine and a water-repellent H2O coating.'},
+    {id:'interior', t:'Interior detail', p:100, suv:125, big:145, up:true, m:'about 100–180 min', d:"Wet and dry vacuum, leather care, windows, carpets, trunk and vents."},
     {id:'engine', t:'Engine bay detail', p:60, suv:75, big:80, up:true, d:"Dust and grime removed by hand."},
-    {id:'clay', t:'Clay & wax', p:160, suv:190, m:'about 1 hour', needs:['rims','gloss'], d:'Clay bar treatment and hand-applied wax.'},
+    {id:'clay', ext:true, t:'Clay & wax', p:160, suv:190, m:'about 1 hour', needs:['rims','gloss'], d:'Clay bar treatment and hand-applied wax.'},
     {id:'photo', t:'Car photography', p:null, d:"Photos of your car after the detail."}
   ]
 };

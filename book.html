@@ -17,10 +17,10 @@
 <meta name="twitter:card" content="summary_large_image">
 <script src="availability.js"></script>
 <script src="wash.js?v=5"></script>
-<script src="prices.js?v=6"></script>
+<script src="prices.js?v=7"></script>
 <link rel="preload" href="saira-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="manrope.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=8">
+<link rel="stylesheet" href="site.css?v=9">
 </head>
 <body>
 
@@ -79,7 +79,7 @@
             <button type="button" class="pl" data-plan="once"><b>Just this once</b><strong id="pl-once"></strong><span>One visit</span></button>
             <button type="button" class="pl" data-plan="monthly"><b>Every month</b><strong id="pl-mo"></strong><span id="pl-save"></span></button>
           </div>
-          <select id="f-plan" name="plan" hidden aria-hidden="true" tabindex="-1"><option value="once">Just this once</option><option value="monthly">Monthly plan (25% off the wash)</option></select>
+          <select id="f-plan" name="plan" hidden aria-hidden="true" tabindex="-1"><option value="once">Just this once</option><option value="monthly">Monthly plan (25% off exterior)</option></select>
         </div>
 
         <div class="q fday"><div class="dhead"><h4 id="fday-l">What day works?</h4><div class="darr"><button type="button" id="dprev" aria-label="Earlier days"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" id="dnext" aria-label="Later days"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
@@ -145,8 +145,9 @@ function sud(x, y){
 function spaDay(){ const off = isSpa(); unsure = solo = false; SPA.forEach(a => off ? picked.delete(a.id) : picked.add(a.id)); draw(); }
 const spaFrom = () => SPA.reduce((n, a) => n + price(a), base());
 const total = () => addons.reduce((n, a) => n + (picked.has(a.id) ? price(a) || 0 : 0), base());
-/* monthly plan: the discount is only on the wash, add-ons stay regular price */
-const moTotal = () => total() - base() + Math.floor(base() * (1 - MONTHLY_OFF));
+/* monthly plan: the discount is on everything exterior, interior and engine bay stay regular price */
+const moOff = n => Math.floor(n * (1 - MONTHLY_OFF));
+const moTotal = () => addons.reduce((n, a) => n + (picked.has(a.id) ? (a.ext ? moOff(price(a)) : price(a) || 0) : 0), moOff(base()));
 const money = n => '$' + Math.floor(n);
 const monthly = () => $('#f-plan').value === 'monthly';
 const priceLine = () => solo ? 'Please send me a quote' : `From ${money(monthly() ? moTotal() : total())}${monthly() ? ' a month' : ''}${picked.has('photo') ? ', plus photography' : ''}`;
@@ -176,10 +177,10 @@ function draw(){
   $('#spachip em').textContent = `All services except photography, from $${spaFrom()}`;
   const mo = moTotal();
   $('#pl-once').innerHTML = '<small class="fr">from</small> ' + money(total()); $('#pl-mo').innerHTML = '<small class="fr">from</small> ' + money(mo);
-  $('#pl-save').textContent = solo ? 'The 25% off is only for the wash' : `25% off the wash, you save ${money(total() - mo)} each visit`;
+  $('#pl-save').textContent = solo ? 'The 25% off is for exterior services' : `25% off everything exterior, you save ${money(total() - mo)} each visit`;
   if (solo) $('#pl-once').textContent = $('#pl-mo').textContent = 'By quote';
   document.querySelectorAll('[data-plan]').forEach(b => b.setAttribute('aria-pressed', b.dataset.plan === $('#f-plan').value));
-  $('#f-svc').value = solo ? 'Interior only (no wash)' : idea === 'help' ? 'Not sure yet, help me pick' : (spa ? 'Spa Day: ' : '') + ['Blue Lamb Wash', ...mine.map(a => a.t)].join(' + ');
+  $('#f-svc').value = solo ? 'Interior only (no wash)' : idea === 'help' ? 'Not sure yet, help me pick' : (spa ? 'Spa Day: ' : '') + ['Blue Lamb (Exterior)', ...mine.map(a => a.t)].join(' + ');
   if (booking) syncBook();
   $('#f-total').textContent = solo ? 'I\'ll reply with a price.' : priceLine() + '. I\'ll confirm the exact price.';
 }
@@ -356,7 +357,7 @@ function buildMsg(){
     `Size: ${kindName()}`,
     `Service: ${v('f-svc')}`,
     `Starting price: ${priceLine()}`,
-    monthly() && 'Plan: Monthly (25% off the wash)',
+    monthly() && 'Plan: Monthly (25% off exterior)',
     when && `When: ${when}`,
     v('f-where') && `Where: ${v('f-where')}`,
     v('f-note') && `Notes: ${v('f-note')}`

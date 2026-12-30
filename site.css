@@ -754,6 +754,9 @@ header.sub{padding:clamp(120px,14vw,160px) 0 0}
 .about .me .tall img{position:absolute;inset:0;height:100%;object-position:20% 80%}
 @media(max-width:760px){.about .me{grid-template-columns:minmax(0,1fr)}.about .me .tall{aspect-ratio:4/5}}
 /* exterior gallery: column widths match the photo shapes, so nothing gets cut off */
-@media(min-width:761px){.wgrid{grid-template-columns:minmax(0,1.083fr) minmax(0,1fr);align-items:start}.wgrid .ph.tall{min-height:0;aspect-ratio:3/4}}
-.wgrid .ph img,.wgrid .ph:hover img{top:0;height:100%;transform:none}
+@media(min-width:761px){.wgrid{grid-template-columns:minmax(0,.75fr) minmax(0,1.5094fr);align-items:start}.wgrid .ph.tall{grid-row:auto;min-height:0;aspect-ratio:3/4}}
+.wgrid .ph img,.wgrid .ph:hover img,.duo.ext .ph img,.duo.ext .ph:hover img{top:0;height:100%;transform:none}
 .duo.ext{margin-top:16px}.duo.ext + .wsec{margin-top:36px}
+/* about: one photo */
+.about .me{align-items:center}.about .me .tall{aspect-ratio:4/5}
+.nb{white-space:nowrap}

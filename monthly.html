@@ -6,7 +6,7 @@
 <title>Monthly plan | Blue Lamb Detailing</title>
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="description" content="A hand wash every month at 25% off, right in your driveway. I work in the Steiner area, and you can stop anytime with a text.">
+<meta name="description" content="Exterior detailing every month at 25% off, right in your driveway. I work in the Steiner area, and you can stop anytime with a text.">
 <link rel="canonical" href="https://bluelambdetailing.com/monthly.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Blue Lamb Detailing">
@@ -145,7 +145,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:w
 <section class="deal"><div class="wrap">
   <h2>No contract</h2>
   <div>
-    <ul class="pts"><li>I come by once a month</li><li>25% off the wash</li><li>No need to remember to book</li><li>Stop whenever you want</li></ul>
+    <ul class="pts"><li>I come by once a month</li><li>25% off everything exterior</li><li>No need to remember to book</li><li>Stop whenever you want</li></ul>
     <p>Don't want a plan? <a href="tel:+15125889811">Call me</a> when you need me.</p>
     <p>Either way, I'm your guy. I do the work myself, not somebody else.</p>
     <p class="sig">Atharv, Blue Lamb Detailing</p>
@@ -160,7 +160,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:w
       <div class="opts" id="opts"></div>
     </div>
     <div class="sum">
-      <div class="was">Starts at <s id="was"></s>, with 25% off the wash</div>
+      <div class="was">Starts at <s id="was"></s>, with 25% off exterior</div>
       <div class="frm">from</div><div class="now" id="now" aria-live="polite"></div>
       <div>a month</div>
       <div class="stay">
@@ -172,7 +172,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:w
       </div>
     </div>
   </div>
-  <ul class="fine"><li>The 25% comes off the wash. Add-ons are regular price.</li><li>These are starting prices. Vehicle size, heavy dirt, pet hair and stains can raise the quote.</li><li>You always get the exact price before I start.</li></ul>
+  <ul class="fine"><li>The 25% comes off everything exterior. Interior and engine bay are regular price.</li><li>These are starting prices. Vehicle size, heavy dirt, pet hair and stains can raise the quote.</li><li>You always get the exact price before I start.</li></ul>
 </div></section>
 
 <section class="how"><div class="wrap">
@@ -200,7 +200,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:w
 
 <div class="dock off" id="dock"><div><span>from</span><b id="d-now"></b><span>a month</span></div><a class="btn" id="go3" href="book.html?plan=monthly">Start my plan</a></div>
 <script src="wash.js?v=5"></script>
-<script src="prices.js?v=6"></script>
+<script src="prices.js?v=7"></script>
 <script>
 {
 const $ = s => document.querySelector(s);
@@ -209,14 +209,14 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* prices come from prices.js */
 const WASH = PRICES.wash, OFF = PRICES.monthlyOff;
 const SHORT = {rims:'Brake dust removed and wheels rotary-brushed. Tires scrubbed.', gloss:'Tire shine and a water-repellent H2O coating.', interior:'Wet and dry vacuum, leather care, windows, carpets, trunk and vents.'};
-const adds = PRICES.addons.filter(a => SHORT[a.id]).map(a => ({id:a.id, t:a.t, car:a.p, suv:a.suv || a.p, big:a.big || a.suv || a.p, d:SHORT[a.id]}));
+const adds = PRICES.addons.filter(a => SHORT[a.id]).map(a => ({id:a.id, t:a.t, car:a.p, suv:a.suv || a.p, big:a.big || a.suv || a.p, d:SHORT[a.id], ext:a.ext}));
 let size = 'car', kind = 'car';
 const wash = () => WASH[kind] || WASH[size];
 const cost = a => a[kind] || a[size];
 $('.size').innerHTML = sizeCards(WASH);
 const picked = new Set(), off = n => Math.floor(n * (1 - OFF));
 const tick = '<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>';
-$('#opts').innerHTML = `<div class="opt base">${tick}<strong>Blue Lamb Wash</strong><em id="p-wash"></em><span>Pink suds, hand wash, hand dry and wheel rinse. Always included.</span></div>` +
+$('#opts').innerHTML = `<div class="opt base">${tick}<strong>Blue Lamb (Exterior)</strong><em id="p-wash"></em><span>Pink suds, hand wash, hand dry and wheel rinse. Always included.</span></div>` +
   adds.map(a => `<button type="button" class="opt" data-add="${a.id}">${tick}<strong>${a.t}</strong><em id="p-${a.id}"></em><span>${a.d}</span></button>`).join('');
 $('#year').innerHTML = '<i></i>'.repeat(12);
 
@@ -229,11 +229,11 @@ function roll(id, to){
   setTimeout(() => { if (nums[id] === to) el.textContent = '$' + to; }, 480);
 }
 function draw(){
-  const reg = adds.reduce((n, a) => n + (picked.has(a.id) ? cost(a) : 0), wash()), now = reg - wash() + off(wash()), m = +$('#months').value;
+  const reg = adds.reduce((n, a) => n + (picked.has(a.id) ? cost(a) : 0), wash()), now = adds.reduce((n, a) => n + (picked.has(a.id) ? (a.ext ? off(cost(a)) : cost(a)) : 0), off(wash())), m = +$('#months').value;
   document.querySelectorAll('[data-size]').forEach(b => b.setAttribute('aria-pressed', b.dataset.size === kind));
   document.querySelectorAll('[data-add]').forEach(b => b.setAttribute('aria-pressed', picked.has(b.dataset.add)));
   $('#p-wash').innerHTML = `<s>$${wash()}</s>from $${off(wash())}`;
-  adds.forEach(a => $('#p-' + a.id).textContent = 'from $' + cost(a));
+  adds.forEach(a => $('#p-' + a.id).innerHTML = a.ext ? `<s>$${cost(a)}</s>from $${off(cost(a))}` : 'from $' + cost(a));
   $('#was').textContent = '$' + reg;
   roll('#now', now); roll('#saved', (reg - now) * m);
   $('#mo').textContent = m === 1 ? '1 month' : m + ' months';
