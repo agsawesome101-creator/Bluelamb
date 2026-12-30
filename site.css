@@ -713,7 +713,7 @@ textarea{min-height:84px}
 @media(max-width:860px){.lcols{gap:0}.inc,.inc+.inc{margin:0;border-top:1px solid var(--line)}.inc summary{cursor:pointer;position:relative;margin:0;padding:15px 40px 15px 0}.inc summary::after{content:"+";position:absolute;right:4px;top:50%;transform:translateY(-50%);font:700 26px/1 Manrope,sans-serif;color:var(--blue)}.inc[open] summary::after{content:"\2212"}.inc ul{padding-bottom:12px}.little .lh{margin-bottom:14px}}
 .vtxt .price{display:block}.vtxt .price strong{display:block;margin-bottom:12px}.vtxt .price span{display:block;max-width:560px}.vtxt .price span+span{margin-top:12px}
 /* pages other than the home page */
-.sub{padding:clamp(120px,14vw,160px) 0 0}
+header.sub{padding:clamp(120px,14vw,160px) 0 0}
 .sub h1{font:800 clamp(50px,8vw,104px)/.92 "Saira Condensed",sans-serif;text-transform:uppercase;margin:0 0 14px}
 .sub .lead{margin:0 0 34px;max-width:600px;font-size:18px;line-height:1.55;color:var(--mute)}
 .sub .lead a{color:var(--blue);font-weight:700}
@@ -753,3 +753,7 @@ textarea{min-height:84px}
 .about .me figcaption{position:absolute;left:14px;bottom:14px;padding:7px 13px;border-radius:99px;background:rgba(255,255,255,.92);color:var(--ink);font-weight:600;font-size:14px}
 .about .me .tall img{position:absolute;inset:0;height:100%;object-position:20% 80%}
 @media(max-width:760px){.about .me{grid-template-columns:minmax(0,1fr)}.about .me .tall{aspect-ratio:4/5}}
+/* exterior gallery: column widths match the photo shapes, so nothing gets cut off */
+@media(min-width:761px){.wgrid{grid-template-columns:minmax(0,1.083fr) minmax(0,1fr);align-items:start}.wgrid .ph.tall{min-height:0;aspect-ratio:3/4}}
+.wgrid .ph img,.wgrid .ph:hover img{top:0;height:100%;transform:none}
+.duo.ext{margin-top:16px}.duo.ext + .wsec{margin-top:36px}
