@@ -20,11 +20,11 @@
 </script>
 <script>/* old booking links */ if (/plan=/.test(location.search) || /^#(form|book)$/.test(location.hash)) location.replace('book.html' + location.search);</script>
 <script src="wash.js?v=5"></script>
-<script src="prices.js?v=7"></script>
+<script src="prices.js?v=8"></script>
 <meta name="claude:search" content="A one-page website for Blue Lamb Detailing, a local car detailing and car photography service. Visitors scroll past a large blue supercar drawing that rolls with the page, a list of services, how booking works, and a call or text section. It looks like a clean, white automotive landing page with bold condensed type and a deep blue band.">
 <link rel="preload" href="saira-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="manrope.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=9">
+<link rel="stylesheet" href="site.css?v=10">
 </head>
 <body>
 
@@ -70,11 +70,11 @@
   </div>
 </header>
 
-<section class="holiday" id="deal" aria-labelledby="deal-h">
+<section class="holiday snowy" id="deal" aria-labelledby="deal-h">
   <div class="snow" aria-hidden="true"></div>
   <div class="wrap">
     <div class="hd-top rv">
-      <span class="hd-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1M12 2l-2 2M12 2l2 2M12 22l-2-2M12 22l2-2M2 12l2-2M2 12l2 2M22 12l-2-2M22 12l-2 2" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>Holiday deal</span>
+      <span class="hd-tag" id="deal-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1M12 2l-2 2M12 2l2 2M12 22l-2-2M12 22l2-2M2 12l2-2M2 12l2 2M22 12l-2-2M22 12l-2 2" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>Holiday deal</span>
       <h2 id="deal-h">Christmas through<br>New Year's</h2>
     </div>
     <div class="hd-offers">
@@ -95,16 +95,22 @@
   <div class="wrap">
     <div class="head">
       <h2 class="rv">What I do</h2>
-      <p class="rv">Every detail starts with a hand wash. Select any services to add.</p>
+      <p class="rv">Choose an exterior, an interior or both.</p>
     </div>
     <div class="menu rv">
       <div class="build">
         <div class="size" role="group" aria-label="Size of your vehicle"><button type="button" data-size="car" aria-pressed="true">Car</button><button type="button" data-size="suv" aria-pressed="false">SUV</button></div>
-        <div class="base"><h3>The Blue Lamb <span class="nb">(Exterior)</span></h3><b id="base-p">From $75</b><p>Pink suds, hand wash, hand dry and wheel rinse. 30–45 min.</p></div>
+        <h4 class="addh">Exterior</h4>
+        <div class="adds" id="g-ext" role="group" aria-label="Exterior services"></div>
+        <h4 class="addh">Interior</h4>
+        <div class="adds" id="g-int" role="group" aria-label="Interior services"></div>
+        <h4 class="addh">Extras</h4>
+        <div class="adds" id="g-more" role="group" aria-label="Extras"></div>
+        <h4 class="addh">Packages</h4>
         <button type="button" class="rec" id="rec" aria-pressed="false">
           <span class="rec-b"><span class="rec-k">Atharv recommends</span>
           <span class="rec-t">Inside, out and wheels</span>
-          <span class="rec-d">Blue Lamb (Exterior), interior detail and wheel &amp; tire detail. Add anything else you want.</span>
+          <span class="rec-d">The Blue Lamb (Exterior), interior detail and wheel &amp; tire detail. Add anything else you want.</span>
           <span class="rec-go"><b id="rec-p"></b><i id="rec-l">Choose this</i></span></span>
         </button>
         <button type="button" class="spa" id="spa" aria-pressed="false">
@@ -114,24 +120,21 @@
           <span class="spa-n">Allow a few hours.</span>
           <span class="spa-go"><b id="spa-p"></b><i id="spa-l">Choose Spa Day</i></span>
         </button>
-        <h4 class="addh">Or choose individual services</h4>
-        <div class="adds" id="adds" role="group" aria-label="Add-ons"></div>
-        <p class="solo">Interior only? <a href="book.html?only=interior">Request a quote</a>. Pricing is higher without a wash.</p>
       </div>
       <div class="panel" id="panel"><div class="bath" id="bath" aria-hidden="true"><img src="car-gallardo.webp" alt=""><div class="shine"></div><div class="foam" id="foam"></div></div><div id="bill"></div></div>
     </div>
     <div class="little" id="included">
       <h3 class="lh">What's included</h3>
       <div class="lcols">
+        <div><details class="inc" open><summary><h4>The Blue Lamb (Exterior)</h4><span>From $75 car · $90 SUV · $115 7-seat</span></summary><ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Pre-soak to loosen dirt</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Pink suds foam</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Full hand wash</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Hand dry</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Wheels sprayed and rinsed</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Wheel wells cleaned</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Door jambs and trim cleaned</span></li></ul></details></div>
+        <div><details class="inc" open><summary><h4>Wheel &amp; tire detail</h4><span>From $30</span></summary><ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Wheels rotary-brushed, spoke by spoke</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Brake dust removed</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Tires scrubbed</span></li></ul></details><details class="inc" open><summary><h4>Gloss &amp; guard</h4><span>From $35</span></summary><ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Water-repellent H2O coating</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Tire shine applied</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Exterior trim dressed</span></li></ul></details><details class="inc" open><summary><h4>Clay &amp; wax</h4><span>From $160 car · $190 SUV or 7-seat</span></summary><ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Clay bar treatment by hand</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Wax applied by hand, not sprayed</span></li></ul></details></div>
         <div><details class="inc" open><summary><h4>Interior detail</h4><span>From $100 car · $125 SUV · $145 7-seat</span></summary><ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Wet and dry vacuum of seats and floors</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Leather cleaned and conditioned</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Windows, mirrors and visors cleaned</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Dash and plastics cleaned, matte finish</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Trunk cleaned</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Carpets and mats rotary-brushed</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Vents and crevices cleared with air</span></li></ul></details></div>
-        <div><details class="inc" open><summary><h4>The Blue Lamb (Exterior)</h4><span>From $75 car · $90 SUV · $115 7-seat</span></summary><ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Pre-soak to loosen dirt</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Pink suds foam</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Full hand wash</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Hand dry</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Wheels sprayed and rinsed</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Wheel wells cleaned</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Door jambs and trim cleaned</span></li></ul></details><details class="inc" open><summary><h4>Clay &amp; wax</h4><span>From $160 car · $190 SUV or 7-seat</span></summary><ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Clay bar treatment by hand</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Wax applied by hand, not sprayed</span></li></ul></details></div>
-        <div><details class="inc" open><summary><h4>Wheel &amp; tire detail</h4><span>From $30</span></summary><ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Wheels rotary-brushed, spoke by spoke</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Brake dust removed</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Tires scrubbed</span></li></ul></details><details class="inc" open><summary><h4>Gloss &amp; guard</h4><span>From $35</span></summary><ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Water-repellent H2O coating</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Tire shine applied</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Exterior trim dressed</span></li></ul></details></div>
       </div>
     </div>
     <div class="vrow">
       <figure class="vid rv"><video id="ivid" muted loop playsinline preload="none" poster="interior-poster.jpg" aria-label="A look around the clean interior of an Infiniti SUV"><source src="interior.mp4" type="video/mp4"></video><button type="button" id="ivbtn">Play</button><figcaption>Inside an Infiniti SUV I detailed</figcaption></figure>
       <div class="vtxt">
-    <div class="price rv"><strong>How pricing works</strong><h4>Wash and interior together</h4><ul class="rates"><li><span>Car</span><b>from $175</b></li><li><span>SUV or truck</span><b>from $215</b></li><li><span>7-seater or van</span><b>from $260</b></li></ul><h4>What can raise the quote</h4><p>Pet hair, heavy stains or heavy dirt buildup.</p><p><b>You always get the price before I start.</b></p></div>
+    <div class="price rv"><strong>How pricing works</strong><h4>Exterior and interior together</h4><ul class="rates"><li><span>Car</span><b>from $175</b></li><li><span>SUV or truck</span><b>from $215</b></li><li><span>7-seater or van</span><b>from $260</b></li></ul><h4>What can raise the quote</h4><p>Pet hair, heavy stains or heavy dirt buildup.</p><p><b>You always get the price before I start.</b></p></div>
       </div>
     </div>
   </div>
@@ -189,6 +192,7 @@
         <p>Blue Lamb Detailing is my business, and I do every car myself. I take my time on each one.</p>
         <p>I've worked on daily drivers and a couple of Lamborghinis. I also do car photography.</p>
       </div>
+      <figure class="wide rv"><img src="escalade.webp" alt="Silver Cadillac Escalade, side view" width="1600" height="739" loading="lazy"><figcaption>Cadillac Escalade</figcaption></figure>
     </div>
     <figure class="tall rv"><img src="huracan-austin.webp" alt="Blue Lamborghini Huracán parked above the river with downtown Austin behind it" width="900" height="1359" loading="lazy"><figcaption>My first client's Huracán</figcaption></figure>
   </div>
@@ -235,6 +239,7 @@
     <p class="sub">Cars I've washed, and photos from my photography account.</p>
 
     <h3 class="wsec">Exterior</h3>
+    <figure class="ph full" style="aspect-ratio:1600/739"><img src="escalade.webp" alt="Silver Cadillac Escalade, side view" width="1600" height="739" loading="lazy"><figcaption>Cadillac Escalade</figcaption></figure>
     <div class="wgrid">
       <figure class="ph tall"><img src="huracan-wash.jpg" alt="Blue Lamborghini Huracán covered in foam" loading="lazy"><figcaption>Huracán, foam wash</figcaption></figure>
       <figure class="ph" style="aspect-ratio:1600/1060"><img src="huracan-skyline.webp" alt="Blue Lamborghini Huracán on a hill road with downtown Austin in the distance" loading="lazy"><figcaption>My first client's Huracán</figcaption></figure>
@@ -277,7 +282,6 @@ const WASH = PRICES.wash, MONTHLY_OFF = PRICES.monthlyOff;
 let size = 'car', kind = 'car';
 const setKind = k => { kind = window.SIZES?.[k] ? k : k === 'big' ? 'suv' : k; size = kind === 'car' ? 'car' : 'suv'; };
 if (window.sizeCards) document.querySelectorAll('.build .size').forEach(e => { e.innerHTML = sizeCards(WASH); });
-const base = () => WASH[kind] || WASH[size];
 /* prices come from prices.js */
 const addons = PRICES.addons;
 const steps = [
@@ -298,26 +302,45 @@ const strip = [
   ['<path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/>','Car photography']
 ];
 
+/* the deal is always on, only the season changes: holiday, winter, spring, summer, fall */
+{
+  const now = new Date(), m = now.getMonth(), d = now.getDate();
+  const holiday = m === 11 || (m === 0 && d === 1);
+  if (!holiday) {
+    const [name, end] = m < 2 ? ['winter', 'February'] : m < 5 ? ['spring', 'May'] : m < 8 ? ['summer', 'August'] : ['fall', 'November'];
+    const sun = '<circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/>';
+    const leaf = '<path d="M20 4C10 4 4 9 4 15c0 3 2 5 5 5 7 0 11-7 11-16zM3 21c3-6 7-9 11-11"/>';
+    const deal = $('#deal'), tag = $('#deal-tag');
+    deal.classList.toggle('snowy', name === 'winter');
+    deal.dataset.season = name;
+    const icon = name === 'winter' ? tag.querySelector('svg').outerHTML : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${name === 'fall' ? leaf : sun}</svg>`;
+    tag.innerHTML = `${icon}${name} deal, through ${end}`;
+    $('#deal-h').innerHTML = `Save this<br>${name}`;
+  }
+}
 $('#strip').innerHTML = strip.map(s=>`<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${s[0]}</svg>${s[1]}</div>`).join('');
-const bill = $('#bill'), picked = new Set();
+const bill = $('#bill'), picked = new Set(['wash']);
 const check = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 const byId = id => addons.find(a => a.id === id);
 const price = a => kind === 'big' && a.big ? a.big : size === 'suv' && a.suv ? a.suv : a.p;
 const cost = a => a.p === null ? '<small>Ask for price</small>' : `<small>from</small> $${price(a)}`;
-$('#adds').innerHTML = addons.map(a => `<button type="button" class="add" data-add="${a.id}" aria-pressed="false"><i>${check}</i><strong>${a.t}</strong><em>${cost(a)}</em><span>${a.d}${a.m ? ` Adds ${a.m}.` : ''}${a.needs ? ` Requires ${a.needs.map(n => byId(n).t.toLowerCase()).join(' and ')}.` : ''}</span></button>`).join('');
+const row = a => `<button type="button" class="add${a.base ? ' main' : ''}" data-add="${a.id}" aria-pressed="false"><i>${check}</i><strong>${a.t}</strong><em>${cost(a)}</em><span>${a.d}${a.m ? ` ${a.base ? 'Takes' : 'Adds'} ${a.m}.` : ''}${a.needs?.length > 1 ? ` Requires ${a.needs.filter(n => n !== 'wash').map(n => byId(n).t.toLowerCase()).join(' and ')}.` : ''}</span></button>`;
+$('#g-ext').innerHTML = addons.filter(a => a.ext).map(row).join('');
+$('#g-int').innerHTML = addons.filter(a => a.id === 'interior').map(row).join('');
+$('#g-more').innerHTML = addons.filter(a => !a.ext && !a.base).map(row).join('');
 const SPA = addons.filter(a => a.id !== 'photo');
 const isSpa = () => SPA.every(a => picked.has(a.id));
-/* Atharv recommends: the wash plus these */
-const REC = ['interior', 'rims'];
+/* Atharv recommends */
+const REC = ['wash', 'interior', 'rims'];
 const isRec = () => !isSpa() && REC.every(id => picked.has(id));
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* the total rolls to its new number */
-let shown = base(), roll = 0;
+let shown = WASH.car, roll = 0;
 function countTo(n){
   cancelAnimationFrame(roll);
   const from = shown, t0 = performance.now(), el = $('#tot');
   shown = n;
-  if (calm || from === n) return;
+  if (!el || calm || from === n) return;
   el.textContent = money(from);
   const step = t => { const k = Math.min(1, Math.max(0, (t - t0) / 380)); el.textContent = money(Math.round(from + (n - from) * (1 - (1 - k) ** 3))); if (k < 1) roll = requestAnimationFrame(step); };
   roll = requestAnimationFrame(step);
@@ -331,7 +354,7 @@ function drain(){ bath.forEach(clearTimeout); bath = []; $('#foam').innerHTML = 
 function spaDay(){
   const off = isSpa();
   drain();
-  if (off) { SPA.forEach(a => picked.delete(a.id)); draw(); return; }
+  if (off) { picked.clear(); picked.add('wash'); draw(); return; }
   if (calm) { SPA.forEach(a => picked.add(a.id)); draw(); return; }
   $('#bath').classList.add('dirty');
   const foam = $('#foam'), dots = [];
@@ -346,18 +369,22 @@ function spaDay(){
   later(glint, 2900);
   later(() => { foam.innerHTML = ''; }, 3400);
 }
-const total = () => addons.reduce((n, a) => n + (picked.has(a.id) ? price(a) || 0 : 0), base());
+const total = () => addons.reduce((n, a) => n + (picked.has(a.id) ? price(a) || 0 : 0), 0);
 /* monthly plan: the discount is on everything exterior, interior and engine bay stay regular price */
 const moOff = n => Math.floor(n * (1 - MONTHLY_OFF));
-const moTotal = () => addons.reduce((n, a) => n + (picked.has(a.id) ? (a.ext ? moOff(price(a)) : price(a) || 0) : 0), moOff(base()));
+const moTotal = () => addons.reduce((n, a) => n + (picked.has(a.id) ? (a.ext ? moOff(price(a)) : price(a) || 0) : 0), 0);
 const money = n => '$' + Math.floor(n);
+/* wash or interior has to be there before anything else can be added */
+const hasBase = () => picked.has('wash') || picked.has('interior');
 function toggle(id){
   if (picked.has(id)) {
     picked.delete(id);
     addons.forEach(a => { if (a.needs?.includes(id)) picked.delete(a.id); });
+    if (!hasBase()) picked.clear();
   } else {
     picked.add(id);
     byId(id).needs?.forEach(n => picked.add(n));
+    if (!hasBase()) picked.add('wash');
   }
   draw();
 }
@@ -367,14 +394,14 @@ function draw(){
   const spa = isSpa();
   document.querySelectorAll('[data-size]').forEach(b => b.setAttribute('aria-pressed', b.dataset.size === kind));
   document.querySelectorAll('.add em').forEach(e => { e.innerHTML = cost(byId(e.parentNode.dataset.add)); });
-  $('#base-p').textContent = 'From $' + base();
-  $('#spa-p').textContent = 'From $' + SPA.reduce((n, a) => n + price(a), base());
-  $('#rec-p').textContent = 'From $' + REC.reduce((n, id) => n + price(byId(id)), base());
+  $('#spa-p').textContent = 'From $' + SPA.reduce((n, a) => n + price(a), 0);
+  $('#rec-p').textContent = 'From $' + REC.reduce((n, id) => n + price(byId(id)), 0);
   $('#rec').setAttribute('aria-pressed', isRec());
   $('#rec-l').textContent = isRec() ? 'Added' : 'Choose this';
   $('#spa').setAttribute('aria-pressed', spa);
   $('#spa-l').textContent = spa ? 'Start over' : 'Choose Spa Day';
-  bill.innerHTML = `<h3>${spa ? 'Spa Day' : 'Your car gets'}</h3><ul class="sum"><li><span>The Blue Lamb (Exterior)${kind === 'car' ? '' : kind === 'big' ? ', 7-seat or van' : ', SUV or truck'}</span><span><small>from</small> $${base()}</span></li>${mine.map(a => `<li><span>${a.t}</span><span>${cost(a)}</span></li>`).join('')}</ul><p class="note">${picked.has('interior') ? 'Interiors that need extra time may cost more.' : 'Exterior pricing typically stays at this rate unless heavy scrubbing is needed.'}</p>${picked.has('clay') && !spa ? '<p class="note">Clay &amp; wax requires the wheel &amp; tire detail and gloss &amp; guard, so both are included.</p>' : ''}<div class="tot"><span>Your price</span><b><small class="fr">from</small> <span id="tot">${money(total())}</span></b></div><p class="mo">From ${money(moTotal())} a month on the <a href="monthly.html">monthly plan</a>.${picked.has('photo') ? ' Photography is priced separately.' : ''}</p><div class="foot"><a class="btn" href="book.html?size=${kind}&add=${[...picked].join()}">Book this</a><span>Message me for an exact price.</span></div>`;
+  if (!picked.size) { bill.innerHTML = '<h3>Your car gets</h3><p class="note">Choose a service to see your price.</p>'; shown = 0; return; }
+  bill.innerHTML = `<h3>${spa ? 'Spa Day' : 'Your car gets'}</h3><ul class="sum">${mine.map(a => `<li><span>${a.t}</span><span>${cost(a)}</span></li>`).join('')}</ul><p class="note">${!picked.has('wash') ? 'An interior on its own can cost more than one booked with an exterior.' : picked.has('interior') ? 'Interiors that need extra time may cost more.' : 'Exterior pricing typically stays at this rate unless heavy scrubbing is needed.'}</p>${picked.has('clay') && !spa ? '<p class="note">Clay &amp; wax requires the wheel &amp; tire detail and gloss &amp; guard, so both are included.</p>' : ''}<div class="tot"><span>Your price</span><b><small class="fr">from</small> <span id="tot">${money(total())}</span></b></div><p class="mo">From ${money(moTotal())} a month on the <a href="monthly.html">monthly plan</a>.${picked.has('photo') ? ' Photography is priced separately.' : ''}</p><div class="foot"><a class="btn" href="book.html?size=${kind}&add=${[...picked].join()}${picked.has('wash') ? '' : '&ext=0'}">Book this</a><span>Message me for an exact price.</span></div>`;
   countTo(total());
 }
 document.addEventListener('click', e => {
@@ -386,7 +413,7 @@ document.addEventListener('click', e => {
 });
 $('#rec').addEventListener('click', () => {
   drain();
-  if (isRec()) REC.forEach(id => { if (picked.has(id)) toggle(id); });
+  if (isRec()) { picked.clear(); picked.add('wash'); draw(); }
   else { if (isSpa()) picked.clear(); REC.forEach(id => picked.add(id)); draw(); glint(); }
 });
 $('#spa').addEventListener('click', e => { spaDay();

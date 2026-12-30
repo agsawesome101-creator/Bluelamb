@@ -730,7 +730,6 @@ header.sub{padding:clamp(120px,14vw,160px) 0 0}
 .rates{list-style:none;margin:0;padding:0;max-width:440px}
 .rates li{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.28)}
 .vtxt .price .rates span{margin:0}.rates b{font:800 25px/1.1 "Saira Condensed",sans-serif;white-space:nowrap}
-.solo{margin:4px 2px 0;font-size:15px;color:#dbe2ff}.solo a{color:#fff;font-weight:700;text-decoration:underline}
 /* Atharv recommends */
 .rec{all:unset;box-sizing:border-box;cursor:pointer;display:block;overflow:hidden;border-radius:20px;background:#fff;color:var(--ink);transition:transform .2s}
 .rec:hover{transform:translateY(-2px)}.rec:active{transform:scale(.98)}
@@ -760,3 +759,14 @@ header.sub{padding:clamp(120px,14vw,160px) 0 0}
 /* about: one photo */
 .about .me{align-items:center}.about .me .tall{aspect-ratio:4/5}
 .nb{white-space:nowrap}
+/* services in groups */
+.build .addh{margin:18px 0 2px;font-size:28px}.build .size + .addh{margin-top:8px}
+.add.main strong{font-size:clamp(27px,3vw,33px)}.add.main em{font-size:27px}
+/* seasonal deal */
+.holiday:not(.snowy) .snow{display:none}
+.holiday[data-season=winter] .hd-tag{background:#2348ff}.holiday[data-season=spring] .hd-tag{background:#1f7a4d}
+.holiday[data-season=summer] .hd-tag{background:#b4590c}.holiday[data-season=fall] .hd-tag{background:#a03f17}
+/* full-width gallery photo */
+.ph.full{margin-bottom:16px}.ph.full img,.ph.full:hover img{top:0;height:100%;transform:none}
+.about .me:has(.wide){align-items:stretch}
+@media(min-width:761px){.about .me:has(.wide) .tall{aspect-ratio:auto;height:100%}}
