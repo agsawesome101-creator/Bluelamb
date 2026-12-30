@@ -19,6 +19,7 @@
 {"@context":"https://schema.org","@type":"AutoWash","name":"Blue Lamb Detailing","url":"https://bluelambdetailing.com/","telephone":"+1-512-588-9811","image":"https://bluelambdetailing.com/huracan-side.png","description":"Hand car washes, interior cleaning, clay and wax, and car photography in the Steiner area.","areaServed":"Steiner area","priceRange":"$$","paymentAccepted":"Cash, Venmo, Zelle","sameAs":["https://www.instagram.com/aguptacam/"]}
 </script>
 <script src="availability.js"></script>
+<script src="wash.js"></script>
 <meta name="claude:search" content="A one-page website for Blue Lamb Detailing, a local car detailing and car photography service. Visitors scroll past a large blue supercar drawing that rolls with the page, a list of services, how booking works, and a call or text section. It looks like a clean, white automotive landing page with bold condensed type and a deep blue band.">
 <link rel="preload" href="saira-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="manrope.woff2" as="font" type="font/woff2" crossorigin>
@@ -580,11 +581,21 @@ textarea{min-height:84px}
 .contact{overflow:clip}
 .contact .lower{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:18px;align-items:start}
 .contact .lower{scroll-margin-top:60px}
+.mlink{display:inline-flex;align-items:center;gap:10px;margin-top:14px;padding:13px 18px;border-radius:14px;background:var(--blue);color:#fff;text-decoration:none;font-size:15.5px;transition:transform .2s}
+.mlink:hover{transform:translateY(-2px)}.mlink b{font-weight:700}.mlink span{color:rgba(255,255,255,.88)}.mlink i{font-style:normal}
+.mdirty{display:block;margin-top:22px;text-decoration:none;max-width:520px}
+.mpic{position:relative;display:block;aspect-ratio:1728/558}
+.mpic{user-select:none;-webkit-user-select:none}
+.mpic img,.mpic canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.mpic canvas{cursor:grab;touch-action:pan-y}
+.mdirty b{display:inline-block;margin-top:10px;color:var(--blue);font-weight:700}
 .lhead{grid-column:1/-1;margin-bottom:8px}.lhead p{max-width:560px}
 .ticket{position:sticky;top:104px;background:var(--blue);border-radius:26px;padding:26px;overflow:hidden}
 .tcar{position:relative;aspect-ratio:1728/558;margin:4px -8px 20px}
-.tcar img{position:absolute;inset:0;width:100%;height:100%;display:block}
-.tdirt{transition:clip-path .8s cubic-bezier(.3,.8,.3,1)}
+.tcar img,.tdirt{position:absolute;inset:0;width:100%;height:100%;display:block}
+.tcar{user-select:none;-webkit-user-select:none}
+.tdirt{cursor:grab;touch-action:pan-y}
+.contact .lower #tleft{color:#fff;font-size:15.5px;font-weight:600;margin:-6px 0 18px}
 .tcar .shine{-webkit-mask:url(huracan-side.png) center/100% 100%;mask:url(huracan-side.png) center/100% 100%}
 .tbody b{font:800 28px/1.05 "Saira Condensed",sans-serif;text-transform:uppercase;display:block}
 .tbar{height:10px;border-radius:9px;background:rgba(255,255,255,.22);overflow:hidden;margin:12px 0 18px}
@@ -640,8 +651,8 @@ textarea{min-height:84px}
 #form .out{background:var(--bg);border:0;border-radius:18px}#form .out pre{color:var(--ink)}#form .out small{color:var(--mute)}
 @media(max-width:860px){
   .contact .lower{grid-template-columns:minmax(0,1fr);gap:12px}
-  .ticket{top:88px;z-index:6;display:grid;grid-template-columns:112px minmax(0,1fr);gap:14px;align-items:center;padding:12px 16px 12px 12px;border-radius:18px;box-shadow:0 14px 24px -14px rgba(0,0,0,.6)}
-  .tcar{margin:0}.ticket dl{display:none}
+  .ticket{top:88px;z-index:6;display:grid;grid-template-columns:132px minmax(0,1fr);gap:12px;align-items:center;padding:12px 16px 12px 12px;border-radius:18px;box-shadow:0 14px 24px -14px rgba(0,0,0,.6)}
+  .tcar{margin:0}.ticket dl{display:none}.contact .lower #tleft{grid-column:1/-1;margin:0;font-size:13.5px;line-height:1.3}
   .tbody{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;align-items:center}
   .tbody b{font-size:19px}.tbar{grid-column:1/-1;grid-row:2;margin:0;height:8px}
   .ttot{margin:0;padding:0;border:0}.ttot span{display:none}.ttot strong{font-size:30px}
@@ -663,7 +674,7 @@ textarea{min-height:84px}
       <a href="#about">About</a>
       <a href="monthly.html">Monthly plan</a>
       <a class="gal" href="#work">Gallery</a>
-      <a class="btn" href="#contact">Book now</a>
+      <a class="btn" href="#book">Book now</a>
     </div>
   </div></div>
 </nav>
@@ -677,6 +688,7 @@ textarea{min-height:84px}
         <a class="btn" href="#contact">Get a quote</a>
         <a class="btn line" href="#services">See services</a>
       </div>
+      <a class="mlink" href="monthly.html"><b>Monthly plan</b><span>25% off the wash</span><i aria-hidden="true">→</i></a>
     </div>
   </div>
 
@@ -811,16 +823,17 @@ textarea{min-height:84px}
       <div><h4>What I need</h4><p>A hose with water, an open driveway and an available outlet near the vehicle.</p></div>
     </div>
 
-    <div class="lower">
+    <div class="lower" id="book">
       <div class="lhead">
         <h3>Book in one tap</h3>
         <p>Fill this out, tap the button, and your phone opens a text to me with everything already written. Just hit send.</p>
       </div>
       <aside class="ticket" id="ticket" aria-label="Your booking so far">
-        <div class="tcar"><img src="huracan-side.png" alt="" width="1728" height="558"><img class="tdirt" id="tdirt" src="car-dirt.webp" alt=""><div class="shine" id="tshine"></div></div>
+        <div class="tcar"><img src="huracan-side.png" alt="" width="1728" height="558"><canvas class="tdirt" id="tdirt" width="1296" height="418" aria-hidden="true"></canvas><div class="shine" id="tshine"></div></div>
         <div class="tbody">
-          <b id="tstat" aria-live="polite">0% clean</b>
+          <b id="tstat">0% clean</b>
           <div class="tbar"><i id="tbar"></i></div>
+          <p id="tleft" aria-live="polite"></p>
           <dl id="tlist"></dl>
           <div class="ttot"><span id="tper">Starts at</span><strong id="tsum"></strong></div>
         </div>
@@ -845,7 +858,7 @@ textarea{min-height:84px}
             <button type="button" class="pl" data-plan="once"><b>Just this once</b><strong id="pl-once"></strong><span>One visit</span></button>
             <button type="button" class="pl" data-plan="monthly"><b>Every month</b><strong id="pl-mo"></strong><span id="pl-save"></span></button>
           </div>
-          <select id="f-plan" name="plan" hidden aria-hidden="true" tabindex="-1"><option value="once">Just this once</option><option value="monthly">Monthly plan (25% off)</option></select>
+          <select id="f-plan" name="plan" hidden aria-hidden="true" tabindex="-1"><option value="once">Just this once</option><option value="monthly">Monthly plan (25% off the wash)</option></select>
         </div>
 
         <div class="q fday"><h4 id="fday-l">What day works?</h4>
@@ -878,10 +891,11 @@ textarea{min-height:84px}
       <div>
         <h2>Get on a<br>monthly plan</h2>
         <p>I come back every month and your car stays clean. No hassle, and if you want to stop, just text me. Having regulars helps me a lot, and I really appreciate it.</p>
+        <div class="mdirty"><div class="mpic"><img src="huracan-side.png" alt="" loading="lazy" draggable="false"><canvas id="mdirt" aria-hidden="true"></canvas></div><b id="mline">This one's filthy. Wipe it clean.</b></div>
       </div>
       <div class="mside">
         <b>25% off</b>
-        <span>every month. The Blue Lamb Wash goes from $75 to $56, or from $90 to $67 for an SUV.</span>
+        <span>your wash, every month. It goes from $75 to $56, or from $90 to $67 for an SUV.</span>
         <a class="btn" href="monthly.html">See the monthly plan</a>
       </div>
     </div>
@@ -996,6 +1010,12 @@ function bubbles(el){
     d.animate([{transform:'translate(0,0) scale(.4)', opacity:1}, {transform:`translate(${Math.random() * 70 - 35}px,${-50 - Math.random() * 80}px) scale(1)`, opacity:0}], {duration:700 + Math.random() * 500, easing:'cubic-bezier(.2,.7,.3,1)'}).finished.finally(() => d.remove());
   }
 }
+function sud(x, y){
+  if (calm) return;
+  const d = document.createElement('i'), z = 6 + Math.random() * 13; d.className = 'bub';
+  d.style.cssText = `width:${z}px;height:${z}px;left:${x + Math.random() * 24 - 12}px;top:${y - z / 2}px`; document.body.append(d);
+  d.animate([{transform:'scale(.4)', opacity:1}, {transform:`translate(${Math.random() * 40 - 20}px,${-30 - Math.random() * 60}px)`, opacity:0}], {duration:700}).finished.finally(() => d.remove());
+}
 function glint(){ if (calm) return; const g = $('.shine'); g.classList.remove('go'); void g.offsetWidth; g.classList.add('go'); }
 /* spa day: foam the car, tick everything off one by one, rinse, shine */
 let bath = [];
@@ -1020,9 +1040,11 @@ function spaDay(){
   later(() => { foam.innerHTML = ''; }, 3400);
 }
 const total = () => addons.reduce((n, a) => n + (picked.has(a.id) ? price(a) || 0 : 0), base());
+/* monthly plan: the discount is only on the wash, add-ons stay regular price */
+const moTotal = () => total() - base() + Math.floor(base() * (1 - MONTHLY_OFF));
 const money = n => '$' + Math.floor(n);
 const monthly = () => $('#f-plan').value === 'monthly';
-const priceLine = () => `From ${money(monthly() ? total() * (1 - MONTHLY_OFF) : total())}${monthly() ? ' a month' : ''}${picked.has('photo') ? ', plus photography' : ''}`;
+const priceLine = () => `From ${money(monthly() ? moTotal() : total())}${monthly() ? ' a month' : ''}${picked.has('photo') ? ', plus photography' : ''}`;
 function toggle(id){
   if (picked.has(id)) {
     picked.delete(id);
@@ -1043,13 +1065,13 @@ function draw(){
   $('#spa-p').textContent = 'From $' + SPA.reduce((n, a) => n + price(a), base());
   $('#spa').setAttribute('aria-pressed', spa); $('#spachip').setAttribute('aria-pressed', spa);
   $('#spa-l').textContent = spa ? 'Start over' : 'Run the bath';
-  bill.innerHTML = `<h3>${spa ? 'Spa Day' : 'Your car gets'}</h3><ul class="sum"><li><span>The Blue Lamb Wash${size === 'suv' ? ' (SUV)' : ''}</span><span>$${base()}</span></li>${mine.map(a => `<li><span>${a.t}</span><span>${cost(a)}</span></li>`).join('')}</ul>${picked.has('interior') ? '<p class="note">Pet hair and heavy stains cost extra, but only if your car has them.</p>' : ''}${picked.has('clay') && !spa ? '<p class="note">Clay &amp; wax has to go with the rim deep-scrub and gloss &amp; guard, so they are included here.</p>' : ''}<div class="tot"><span>Starts at</span><b id="tot">${money(total())}</b></div><p class="mo">${money(total() * (1 - MONTHLY_OFF))} a month on the <a href="monthly.html">monthly plan</a>.${picked.has('photo') ? ' Photography is priced separately.' : ''}</p><div class="foot"><a class="btn" href="#form">Book this</a><span>Message me for an exact price.</span></div>`;
+  bill.innerHTML = `<h3>${spa ? 'Spa Day' : 'Your car gets'}</h3><ul class="sum"><li><span>The Blue Lamb Wash${size === 'suv' ? ' (SUV)' : ''}</span><span>$${base()}</span></li>${mine.map(a => `<li><span>${a.t}</span><span>${cost(a)}</span></li>`).join('')}</ul>${picked.has('interior') ? '<p class="note">Pet hair and heavy stains cost extra, but only if your car has them.</p>' : ''}${picked.has('clay') && !spa ? '<p class="note">Clay &amp; wax has to go with the rim deep-scrub and gloss &amp; guard, so they are included here.</p>' : ''}<div class="tot"><span>Starts at</span><b id="tot">${money(total())}</b></div><p class="mo">${money(moTotal())} a month on the <a href="monthly.html">monthly plan</a>.${picked.has('photo') ? ' Photography is priced separately.' : ''}</p><div class="foot"><a class="btn" href="#form">Book this</a><span>Message me for an exact price.</span></div>`;
   countTo(total());
   $('#f-size').value = size === 'suv' ? 'SUV' : 'Car';
   $('#spachip em').textContent = `Everything here except photos, ${$('#spa-p').textContent.toLowerCase()}`;
-  const mo = Math.floor(total() * (1 - MONTHLY_OFF));
+  const mo = moTotal();
   $('#pl-once').textContent = money(total()); $('#pl-mo').textContent = money(mo);
-  $('#pl-save').textContent = `25% off, you save ${money(total() - mo)} each visit`;
+  $('#pl-save').textContent = `25% off the wash, you save ${money(total() - mo)} each visit`;
   document.querySelectorAll('[data-plan]').forEach(b => b.setAttribute('aria-pressed', b.dataset.plan === $('#f-plan').value));
   if (booking) syncBook();
   $('#f-svc').value = (spa ? 'Spa Day: ' : '') + ['Blue Lamb Wash', ...mine.map(a => a.t)].join(' + ');
@@ -1147,20 +1169,31 @@ $('#times').addEventListener('click', e => {
   document.querySelectorAll('.time').forEach(t => t.setAttribute('aria-pressed', t === b)); bubbles(b); syncBook();
 });
 let washed = 0;
+/* the dirty car in the monthly section */
+window.dirtyCar?.($('#mdirt'), {
+  src:'car-dirt.webp', suds:(x, y) => sud(x, y), shine:() => { bubbles($('.mpic')); bubbles($('.mpic')); },
+  change:(p, done) => { $('#mline').textContent = done ? 'All clean. Now picture yours, every month.' : p ? p + '% clean' : "This one's filthy. Wipe it clean."; }
+});
+const tshine = () => { if (calm) return; const t = $('#tshine'); t.classList.remove('go'); void t.offsetWidth; t.classList.add('go'); bubbles($('.tcar')); bubbles($('.tcar')); };
+/* the car on the booking card: wipe it by hand, or it washes as you fill things in */
+const tcar = window.dirtyCar?.($('#tdirt'), {
+  src:'car-dirt.webp', shine:tshine, suds:(x, y) => sud(x, y),
+  change:(p, done) => { $('#tstat').textContent = done ? 'All clean' : p + '% clean'; $('#tbar').style.transform = `scaleX(${p / 100})`; if (done && !washed) $('#tleft').textContent = 'Nice. Now fill this in and I\'ll do yours.'; }
+});
 function syncBook(){
   const v = id => $('#' + id).value.trim(), day = openDays.find(o => o.key === v('f-date'));
   const need = [v('f-car').length > 1, !!day, v('f-where').length > 2, v('f-name').length > 1, ...(emailMode ? [v('f-phone').length > 6] : [])];
   const n = need.filter(Boolean).length, k = n / need.length;
-  $('#tdirt').style.clipPath = `inset(0 0 0 ${k * 100}%)`;
-  $('#tbar').style.transform = `scaleX(${k})`;
-  $('#tstat').textContent = k === 1 ? 'All clean' : `${Math.round(k * 100)}% clean`;
+  tcar?.upTo(k);
+  const todo = ['your car', 'a day', 'the address', 'your name', 'your number'].filter((t, i) => i < need.length && !need[i]);
+  $('#tleft').textContent = !n ? (tcar?.done ? 'Nice. Now fill this in and I\'ll do yours.' : 'Wipe the car, or fill this in and it washes itself.') : todo.length ? 'Still need ' + (todo.length > 1 ? todo.slice(0, -1).join(', ') + ' and ' : '') + todo[todo.length - 1] + '.' : 'Ready to send.';
   $('#form').classList.toggle('ready', k === 1);
   document.querySelectorAll('.day').forEach(b => b.setAttribute('aria-pressed', b.dataset.day === v('f-date')));
   const list = [['Car', v('f-car') || (size === 'suv' ? 'SUV' : 'Car')], ['Getting', isSpa() ? 'Spa Day' + (picked.has('photo') ? ' + photography' : '') : v('f-svc')], ['When', day ? day.label + ($('#f-time').value !== 'Any time' ? ', ' + $('#f-time').value : '') : ''], ['Where', v('f-where')]];
   $('#tlist').replaceChildren(...list.filter(l => l[1]).map(l => { const d = document.createElement('div'), t = document.createElement('dt'), x = document.createElement('dd'); t.textContent = l[0]; x.textContent = l[1]; d.append(t, x); return d; }));
-  $('#tsum').textContent = money(monthly() ? total() * (1 - MONTHLY_OFF) : total());
+  $('#tsum').textContent = money(monthly() ? moTotal() : total());
   $('#tper').textContent = monthly() ? 'Starts at, a month' : 'Starts at';
-  if (n > washed && !calm) { bubbles($('.tcar')); if (k === 1) { const t = $('#tshine'); t.classList.remove('go'); void t.offsetWidth; t.classList.add('go'); bubbles($('.tcar')); bubbles($('.tbody')); } }
+  if (n > washed) { bubbles($('.tcar')); if (k === 1) tshine(); }
   washed = n;
 }
 $('#form').addEventListener('input', () => syncBook());
@@ -1196,7 +1229,7 @@ function buildMsg(){
     `Size: ${size === 'suv' ? 'SUV' : 'Car'}`,
     `Service: ${v('f-svc')}`,
     `Starting price: ${priceLine()}`,
-    monthly() && 'Plan: Monthly (25% off)',
+    monthly() && 'Plan: Monthly (25% off the wash)',
     when && `When: ${when}`,
     v('f-where') && `Where: ${v('f-where')}`,
     v('f-note') && `Notes: ${v('f-note')}`

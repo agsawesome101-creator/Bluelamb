@@ -6,7 +6,7 @@
 <title>Monthly plan | Blue Lamb Detailing</title>
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="description" content="Get your car washed every month at 25% off. Hand washes in the Steiner area, and you can stop anytime with a text.">
+<meta name="description" content="A hand wash every month at 25% off, right in your driveway. I work in the Steiner area, and you can stop anytime with a text.">
 <link rel="canonical" href="https://bluelambdetailing.com/monthly.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Blue Lamb Detailing">
@@ -102,6 +102,10 @@ dl{margin:0}
 .end h2{font-size:clamp(50px,8.4vw,108px)}
 .end p{font-size:19px;max-width:32em;margin:16px 0 26px}
 .cta{display:flex;gap:12px;flex-wrap:wrap}
+.dock{position:fixed;z-index:20;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(430px,calc(100% - 24px));display:flex;justify-content:space-between;align-items:center;gap:14px;padding:9px 9px 9px 20px;border-radius:20px;background:#fff;box-shadow:0 12px 34px rgba(10,15,40,.28);transition:transform .35s cubic-bezier(.3,1.2,.5,1),visibility .35s}
+.dock.off{transform:translate(-50%,160%);visibility:hidden}
+.dock div{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px;line-height:1.15}.dock b{font:800 32px/1 "Saira Condensed",sans-serif}.dock span{font-size:14px;color:var(--mute)}
+.dock .btn{background:var(--blue);padding:0 20px;white-space:nowrap}
 footer{padding:24px 0;font-size:15px;color:var(--mute)}
 footer .wrap{display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:wrap}
 @media(max-width:800px){.two,.steps{grid-template-columns:minmax(0,1fr)}.car{width:calc(100% + 24px);margin-left:-12px}.qs div{grid-template-columns:minmax(0,1fr)}}
@@ -127,7 +131,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:w
       <div class="opts" id="opts"></div>
     </div>
     <div class="sum">
-      <div class="was">Starts at <s id="was"></s>, now 25% off</div>
+      <div class="was">Starts at <s id="was"></s>, with 25% off the wash</div>
       <div class="now" id="now" aria-live="polite"></div>
       <div>a month</div>
       <div class="stay">
@@ -139,7 +143,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:w
       </div>
     </div>
   </div>
-  <p class="fine">These are starting prices. The size of your car and how much work it needs can change them, and pet hair, heavy stains and really dirty cars cost extra. You get the exact price before I start.</p>
+  <p class="fine">The 25% comes off the wash. Add-ons are regular price. These are starting prices. The size of your car and how much work it needs can change them, and pet hair, heavy stains and really dirty cars cost extra. You get the exact price before I start.</p>
 </div></section>
 
 <section class="how"><div class="wrap">
@@ -165,6 +169,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:w
 </main>
 <footer><div class="wrap"><span>Blue Lamb Detailing · Steiner area · (512) 588-9811</span><span><a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a></span></div></footer>
 
+<div class="dock" id="dock"><div><b id="d-now"></b><span>a month, to start</span></div><a class="btn" id="go3" href="index.html?plan=monthly#form">Start my plan</a></div>
+<script src="wash.js"></script>
 <script>
 {
 const $ = s => document.querySelector(s);
@@ -193,17 +199,17 @@ function roll(id, to){
   setTimeout(() => { if (nums[id] === to) el.textContent = '$' + to; }, 480);
 }
 function draw(){
-  const reg = adds.reduce((n, a) => n + (picked.has(a.id) ? a[size] : 0), WASH[size]), now = off(reg), m = +$('#months').value;
+  const reg = adds.reduce((n, a) => n + (picked.has(a.id) ? a[size] : 0), WASH[size]), now = reg - WASH[size] + off(WASH[size]), m = +$('#months').value;
   document.querySelectorAll('[data-size]').forEach(b => b.setAttribute('aria-pressed', b.dataset.size === size));
   document.querySelectorAll('[data-add]').forEach(b => b.setAttribute('aria-pressed', picked.has(b.dataset.add)));
-  $('#p-wash').textContent = '$' + WASH[size];
+  $('#p-wash').innerHTML = `<s>$${WASH[size]}</s>$${off(WASH[size])}`;
   adds.forEach(a => $('#p-' + a.id).textContent = '+$' + a[size]);
   $('#was').textContent = '$' + reg;
   roll('#now', now); roll('#saved', (reg - now) * m);
   $('#mo').textContent = m === 1 ? '1 month' : m + ' months';
   [...$('#year').children].forEach((d, i) => d.classList.toggle('on', i < m));
   const q = `index.html?plan=monthly&size=${size}${picked.size ? '&add=' + [...picked].join(',') : ''}#form`;
-  $('#go').href = $('#go2').href = q;
+  $('#go').href = $('#go2').href = $('#go3').href = q; $('#d-now').textContent = '$' + now;
 }
 function bubbles(x, y, n, spread){
   if (calm) return;
@@ -223,77 +229,22 @@ document.addEventListener('click', e => {
 $('#months').addEventListener('input', draw);
 draw();
 
-/* ---------- the dirty car ---------- */
-const cv = $('#dirt'), W = cv.width, H = cv.height, g = cv.getContext('2d'), CELL = 18, BR = 58;
-const cols = Math.ceil(W / CELL), rows = Math.ceil(H / CELL);
-let cells = [], left = 0, all = 1, done = true, last = null, busy = 0;
-const img = new Image();
-img.onload = () => dirty();
-img.src = 'car-dirt.webp';
-function dirty(){
-  g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, W, H); g.drawImage(img, 0, 0, W, H);
-  /* WASH ME, finger written on the door */
-  g.globalCompositeOperation = 'destination-out'; g.lineWidth = 9; g.lineCap = g.lineJoin = 'round'; g.strokeStyle = 'rgba(0,0,0,.92)';
-  const L = {W:[[0,0,.22,1,.5,.35,.78,1,1,0]], A:[[0,1,.5,0,1,1],[.2,.65,.8,.65]], S:[[.95,.12,.5,0,.1,.2,.2,.45,.8,.58,.9,.85,.5,1,.05,.88]], H:[[0,0,0,1],[1,0,1,1],[0,.5,1,.48]], M:[[0,1,.1,0,.5,.6,.9,0,1,1]], E:[[1,0,0,0,0,1,1,1],[0,.5,.8,.48]]};
-  let x = W * .487; const top = H * .4, h = H * .2, w = 32;
-  g.save(); g.translate(x, top); g.rotate(-.035); let px = 0;
-  for (const c of 'WASH ME') { if (c === ' ') { px += 20; continue; } for (const s of L[c]) { g.beginPath(); for (let i = 0; i < s.length; i += 2) g[i ? 'lineTo' : 'moveTo'](px + s[i] * w, s[i+1] * h); g.stroke(); } px += w + 15; }
-  g.restore();
-  g.globalCompositeOperation = 'destination-out';
-  const t = document.createElement('canvas'); t.width = cols; t.height = rows;
-  const tx = t.getContext('2d'); tx.drawImage(img, 0, 0, cols, rows);
-  try { const a = tx.getImageData(0, 0, cols, rows).data; cells = Array.from({length:cols * rows}, (_, i) => a[i * 4 + 3] > 60); }
-  catch (e) { cells = Array.from({length:cols * rows}, (_, i) => { const r = Math.floor(i / cols) / rows; return r > .2 && r < .85; }); }
-  all = left = cells.filter(Boolean).length; done = false; last = null;
-  $('#line').textContent = 'Somebody wrote on this one. Go ahead, wipe it off.'; $('#auto').textContent = 'Wash it for me'; show();
-}
-function show(){ const p = done ? 100 : Math.min(99, Math.round((1 - left / all) * 100)); $('#pct').textContent = p === 100 ? 'All clean' : p + '% clean'; $('#bar').style.transform = `scaleX(${p / 100})`; }
-function wipe(x, y){
-  if (done) return;
-  const a = last || [x, y], n = Math.max(1, Math.ceil(Math.hypot(x - a[0], y - a[1]) / 14));
-  for (let k = 1; k <= n; k++) {
-    const cx = a[0] + (x - a[0]) * k / n, cy = a[1] + (y - a[1]) * k / n;
-    const f = g.createRadialGradient(cx, cy, BR * .55, cx, cy, BR); f.addColorStop(0, '#000'); f.addColorStop(1, 'rgba(0,0,0,0)');
-    g.fillStyle = f; g.beginPath(); g.arc(cx, cy, BR, 0, 7); g.fill();
-    const r = Math.ceil(BR / CELL), ci = Math.floor(cx / CELL), ri = Math.floor(cy / CELL);
-    for (let i = ri - r; i <= ri + r; i++) for (let j = ci - r; j <= ci + r; j++) {
-      if (i < 0 || j < 0 || i >= rows || j >= cols || !cells[i * cols + j]) continue;
-      if (Math.hypot((j + .5) * CELL - cx, (i + .5) * CELL - cy) < BR * .85) { cells[i * cols + j] = false; left--; }
-    }
+/* ---------- the dirty car (wash.js does the wiping) ---------- */
+const car = dirtyCar($('#dirt'), {
+  src:'car-dirt.webp', writing:true,
+  suds:(x, y) => bubbles(x, y, 1, 36),
+  shine:() => { const s = $('#glint'), b = $('#dirt').getBoundingClientRect(); s.classList.remove('go'); void s.offsetWidth; s.classList.add('go'); bubbles(b.left + b.width / 2, b.top + b.height * .6, 34, b.width * .8); },
+  change:(p, done) => {
+    $('#pct').textContent = done ? 'All clean' : p + '% clean'; $('#bar').style.transform = `scaleX(${p / 100})`;
+    $('#line').textContent = done ? 'Feels good, right? I do this for real, every month.' : 'Somebody wrote on this one. Go ahead, wipe it off.';
+    $('#auto').textContent = done ? 'Get it dirty again' : 'Wash it for me';
   }
-  last = [x, y]; show();
-  if (left / all < .12) finish();
-}
-function finish(){
-  done = true; last = null; show(); let k = 0;
-  const fade = () => { g.fillStyle = 'rgba(0,0,0,.2)'; g.fillRect(0, 0, W, H); if (++k < 26) requestAnimationFrame(fade); else g.clearRect(0, 0, W, H); };
-  fade();
-  if (!calm) { const s = $('#glint'); s.classList.remove('go'); void s.offsetWidth; s.classList.add('go'); const b = cv.getBoundingClientRect(); bubbles(b.left + b.width / 2, b.top + b.height * .6, 34, b.width * .8); }
-  $('#line').textContent = 'Feels good, right? I do this for real, every month, at 25% off.'; $('#auto').textContent = 'Get it dirty again';
-}
-const at = e => { const b = cv.getBoundingClientRect(); return [(e.clientX - b.left) / b.width * W, (e.clientY - b.top) / b.height * H]; };
-const move = e => {
-  if (busy) return;
-  if (e.pointerType !== 'mouse' && !e.buttons) return;
-  const was = left; wipe(...at(e));
-  if (left < was && Math.random() < .5) bubbles(e.clientX, e.clientY, 1, 40);
-};
-cv.addEventListener('pointerdown', e => { last = null; move(e); });
-cv.addEventListener('pointermove', move);
-for (const n of ['pointerup', 'pointerleave', 'pointercancel']) cv.addEventListener(n, () => { if (!busy) last = null; });
-$('#auto').addEventListener('click', () => {
-  if (!cells.length || busy) return;
-  if (done) { dirty(); return; }
-  if (calm) { finish(); return; }
-  busy = 1; last = null; const t0 = performance.now(), T = 2600;
-  const go = t => {
-    const k = Math.min(1, Math.max(0, (t - t0) / T)), x = k * W, y = H * (.5 + .46 * Math.sin(k * Math.PI * 17));
-    wipe(x, y);
-    if (!done && Math.random() < .5) { const b = cv.getBoundingClientRect(); bubbles(b.left + x / W * b.width, b.top + y / H * b.height, 1, 30); }
-    if (k < 1 && !done) requestAnimationFrame(go); else { if (!done) finish(); busy = 0; last = null; }
-  };
-  requestAnimationFrame(go);
 });
+$('#auto').addEventListener('click', () => car.done ? car.dirty() : car.wash());
+
+/* bar at the bottom, tucked away when a Start button is already on screen */
+const seen = new Set(), barObs = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)); $('#dock').classList.toggle('off', seen.size > 0); });
+[$('#go'), $('#go2')].forEach(b => barObs.observe(b));
 }
 </script>
 </body>
