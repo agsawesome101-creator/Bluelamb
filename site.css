@@ -571,7 +571,7 @@ textarea{min-height:84px}
 .mlink{display:inline-flex;align-items:center;gap:10px;margin-top:14px;padding:13px 18px;border-radius:14px;background:var(--blue);color:#fff;text-decoration:none;font-size:15.5px;transition:transform .2s}
 .mlink:hover{transform:translateY(-2px)}.mlink b{font-weight:700}.mlink span{color:rgba(255,255,255,.88)}.mlink i{font-style:normal}
 .mdirty{display:block;margin-top:22px;text-decoration:none;max-width:520px}
-.mpic{position:relative;display:block;aspect-ratio:900/649;max-width:330px}
+.mpic{position:relative;display:block;aspect-ratio:960/450;max-width:400px}
 .mpic{user-select:none;-webkit-user-select:none}
 .mpic img,.mpic canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .mpic canvas{cursor:grab;touch-action:pan-y}
@@ -731,4 +731,25 @@ textarea{min-height:84px}
 .rates li{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.28)}
 .vtxt .price .rates span{margin:0}.rates b{font:800 25px/1.1 "Saira Condensed",sans-serif;white-space:nowrap}
 .solo{margin:4px 2px 0;font-size:15px;color:#dbe2ff}.solo a{color:#fff;font-weight:700;text-decoration:underline}
-.ideas button:last-child{grid-column:1/-1}
+/* Atharv recommends */
+.rec{all:unset;box-sizing:border-box;cursor:pointer;display:block;overflow:hidden;border-radius:20px;background:#fff;color:var(--ink);transition:transform .2s}
+.rec:hover{transform:translateY(-2px)}.rec:active{transform:scale(.98)}
+.rec:focus-visible,.rec[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:-3px}.rec:focus-visible{outline-color:#fff;outline-offset:3px}
+.rec-b{display:grid;gap:8px;padding:18px 20px}
+.rec-k{font-weight:700;font-size:14.5px;color:var(--blue)}
+.rec-t{font:800 clamp(29px,3vw,36px)/1 "Saira Condensed",sans-serif;text-transform:uppercase}
+.rec-d{font-size:15px;line-height:1.45;color:var(--mute)}
+.rec-go{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:4px}
+.rec-go b{font:800 28px/1 "Saira Condensed",sans-serif;white-space:nowrap}
+.rec-go i{font-style:normal;font-weight:700;font-size:15px;white-space:nowrap;background:var(--blue);color:#fff;border-radius:12px;padding:11px 16px}
+.rec[aria-pressed=true] .rec-go i{background:var(--ink)}
+@media(prefers-reduced-motion:reduce){.rec{transition:none}}
+/* about, with the photo */
+.about .me{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(18px,2.4vw,32px);align-items:stretch}
+.about .me .body{margin-top:24px;max-width:540px}
+.about .me img{display:block;width:100%;height:auto;object-fit:cover;border-radius:24px}
+.about .me figure.wide{margin-top:28px}
+.about .me figure{position:relative;margin:0}
+.about .me figcaption{position:absolute;left:14px;bottom:14px;padding:7px 13px;border-radius:99px;background:rgba(255,255,255,.92);color:var(--ink);font-weight:600;font-size:14px}
+.about .me .tall img{position:absolute;inset:0;height:100%;object-position:20% 80%}
+@media(max-width:760px){.about .me{grid-template-columns:minmax(0,1fr)}.about .me .tall{aspect-ratio:4/5}}

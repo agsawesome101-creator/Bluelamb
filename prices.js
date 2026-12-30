@@ -7,8 +7,8 @@ window.PRICES = {
     {id:'rims', t:'Wheel & tire detail', p:30, m:'about 15 min', d:'Brake dust removed and wheels rotary-brushed. Tires scrubbed.'},
     {id:'gloss', t:'Gloss & guard', p:35, d:'Tire shine and a water-repellent H2O coating.'},
     {id:'interior', t:'Interior detail', p:100, suv:125, big:135, up:true, m:'about 100–180 min', d:"Wet and dry vacuum, leather care, windows, carpets, trunk and vents."},
-    {id:'engine', t:'Engine bay detail', p:75, up:true, d:"Dust and grime removed by hand."},
-    {id:'clay', t:'Clay & wax', p:160, suv:190, m:'about 1 hour', needs:['rims','gloss'], d:'Clay bar treatment and hand-applied wax.'},
+    {id:'engine', t:'Engine bay detail', p:50, up:true, d:"Dust and grime removed by hand."},
+    {id:'clay', t:'Clay & wax', p:90, suv:105, big:120, m:'about 1 hour', needs:['rims','gloss'], d:'Clay bar treatment and hand-applied wax.'},
     {id:'photo', t:'Car photography', p:null, d:"Photos of your car after the detail."}
   ]
 };

@@ -17,10 +17,10 @@
 <meta name="twitter:card" content="summary_large_image">
 <script src="availability.js"></script>
 <script src="wash.js?v=5"></script>
-<script src="prices.js?v=4"></script>
+<script src="prices.js?v=5"></script>
 <link rel="preload" href="saira-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="manrope.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=4">
+<link rel="stylesheet" href="site.css?v=6">
 </head>
 <body>
 
@@ -167,9 +167,9 @@ function draw(){
   document.querySelectorAll('[data-size]').forEach(b => b.setAttribute('aria-pressed', b.dataset.size === kind));
   document.querySelectorAll('.chip[data-add] em').forEach(e => { e.innerHTML = cost(byId(e.parentNode.dataset.add)); });
   $('#spachip').setAttribute('aria-pressed', spa);
-  const idea = solo ? 'inonly' : !picked.size ? (unsure ? 'help' : 'wash') : spa ? 'spa' : picked.size === 1 && picked.has('interior') ? 'inout' : '';
-  $('#ideas').innerHTML || ($('#ideas').innerHTML = [['help', 'Help me pick'], ['wash', 'Just a wash'], ['inout', 'Inside and out'], ['inonly', 'Interior only'], ['spa', 'Spa Day']].map(([k, t]) => `<button type="button" data-idea="${k}"><b>${t}</b><em></em></button>`).join(''));
-  const say = {help:'I can recommend a service', wash:`Exterior only, from $${base()}`, inout:`Wash and interior, from $${base() + price(byId('interior'))}`, inonly:'Quoted separately', spa:`All 6 services, from $${spaFrom()}`};
+  const idea = solo ? 'inonly' : !picked.size ? (unsure ? 'help' : 'wash') : spa ? 'spa' : picked.size === 1 && picked.has('interior') ? 'inout' : picked.size === 2 && picked.has('interior') && picked.has('rims') ? 'rec' : '';
+  $('#ideas').innerHTML || ($('#ideas').innerHTML = [['rec', 'Atharv recommends'], ['help', 'Help me pick'], ['wash', 'Just a wash'], ['inout', 'Inside and out'], ['inonly', 'Interior only'], ['spa', 'Spa Day']].map(([k, t]) => `<button type="button" data-idea="${k}"><b>${t}</b><em></em></button>`).join(''));
+  const say = {rec:`Wash, interior and wheels, from $${base() + price(byId('interior')) + price(byId('rims'))}`, help:'I can recommend a service', wash:`Exterior only, from $${base()}`, inout:`Wash and interior, from $${base() + price(byId('interior'))}`, inonly:'Quoted separately', spa:`All 6 services, from $${spaFrom()}`};
   document.querySelectorAll('[data-idea]').forEach(b => { b.setAttribute('aria-pressed', b.dataset.idea === idea); b.querySelector('em').textContent = say[b.dataset.idea]; });
   if (!idea) $('#pick').open = true;
   $('#f-size').value = kindName();
@@ -189,7 +189,7 @@ document.addEventListener('click', e => {
   const pl = e.target.closest('[data-plan]');
   if (pl) { $('#f-plan').value = pl.dataset.plan; draw(); return; }
   const id = e.target.closest('[data-idea]');
-  if (id) { const w = id.dataset.idea; picked.clear(); unsure = w === 'help'; solo = w === 'inonly'; if (w === 'inout') picked.add('interior'); if (w === 'spa') SPA.forEach(a => picked.add(a.id)); draw(); return; }
+  if (id) { const w = id.dataset.idea; picked.clear(); unsure = w === 'help'; solo = w === 'inonly'; if (w === 'inout' || w === 'rec') picked.add('interior'); if (w === 'rec') picked.add('rims'); if (w === 'spa') SPA.forEach(a => picked.add(a.id)); draw(); return; }
   const b = e.target.closest('[data-add]'); if (!b) return;
   unsure = solo = false;
   toggle(b.dataset.add);
