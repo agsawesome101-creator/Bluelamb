@@ -13,7 +13,7 @@ window.dirtyCar = (cv, {car, src, writing, change = () => {}, suds = () => {}, s
   const all = [...MAP].filter(c => c === '1').length;
   let cells = [], left = all, done = false, ready = false, last = null, busy = false, run = 0, washed = 0;
   const img = new Image();
-  const pct = () => done ? 100 : Math.min(99, Math.round((1 - left / all) * 100));
+  const pct = () => done ? 100 : Math.min(99, Math.floor((1 - left / all) * 100));
   function dirty(){
     run++; busy = false; done = false; last = null; left = all; washed = 0; cells = [...MAP].map(c => c === '1');
     g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, W, H); g.drawImage(img, 0, 0, W, H);
@@ -38,14 +38,15 @@ window.dirtyCar = (cv, {car, src, writing, change = () => {}, suds = () => {}, s
     g.fillStyle = f; g.beginPath(); g.arc(cx, cy, R, 0, 7); g.fill();
     const r = Math.ceil(R / CELL), ci = Math.floor(cx / CELL), ri = Math.floor(cy / CELL);
     for (let i = Math.max(0, ri - r); i <= Math.min(rows - 1, ri + r); i++) for (let j = Math.max(0, ci - r); j <= Math.min(cols - 1, ci + r); j++)
-      if (cells[i * cols + j] && Math.hypot((j + .5) * CELL - cx, (i + .5) * CELL - cy) < R * .85) { cells[i * cols + j] = false; left--; }
+      if (cells[i * cols + j] && Math.hypot((j + .5) * CELL - cx, (i + .5) * CELL - cy) < R * .72) { cells[i * cols + j] = false; left--; }
   }
   function wipe(x, y, R){
     if (done || !ready) return;
     const a = last || [x, y], n = Math.max(1, Math.ceil(Math.hypot(x - a[0], y - a[1]) / (R / 4)));
     for (let k = 1; k <= n; k++) spot(a[0] + (x - a[0]) * k / n, a[1] + (y - a[1]) * k / n, R);
     last = [x, y];
-    if (left / all < .12) finish(); else change(pct(), false);
+    /* only done once the dirt is really gone, nothing finishes by itself */
+    if (left <= all * .005) finish(); else change(pct(), false);
   }
   function finish(){
     if (done) return;
@@ -59,11 +60,12 @@ window.dirtyCar = (cv, {car, src, writing, change = () => {}, suds = () => {}, s
   function scrub(from, to, ms, then){
     if (done || !ready) return;
     if (calm) { if (to >= 1) return finish(); for (let x = from * W; x <= to * W; x += 30) for (let y = 0; y <= H; y += 30) spot(x, y, 58); change(pct(), false); return; }
-    const me = ++run, t0 = performance.now(); busy = true; last = null;
+    const me = ++run, t0 = performance.now(); let at = 0; busy = true; last = null;
     const go = t => {
       if (me !== run) return;
-      const k = Math.min(1, Math.max(0, (t - t0) / ms)), x = (from + (to - from) * k) * W, y = H * (.5 + .46 * Math.sin(k * Math.PI * 17 * Math.max(.3, to - from)));
-      wipe(x, y, 58);
+      const k = Math.min(1, Math.max(0, (t - t0) / ms)); let x, y;
+      /* small steps, so a slow phone still covers the whole car instead of cutting corners */
+      do { at = Math.min(k, at + .006); x = (from + (to - from) * at) * W; y = H * (.5 + .46 * Math.sin(at * Math.PI * 17 * Math.max(.3, to - from))); wipe(x, y, 58); } while (at < k && !done);
       const b = cv.getBoundingClientRect(); if (!done && Math.random() < .5) suds(b.left + x / W * b.width, b.top + y / H * b.height);
       if (done) return;
       if (k < 1) requestAnimationFrame(go); else { busy = false; last = null; if (to >= 1) finish(); }

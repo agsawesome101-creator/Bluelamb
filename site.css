@@ -770,3 +770,8 @@ header.sub{padding:clamp(120px,14vw,160px) 0 0}
 .ph.full{margin-bottom:16px}.ph.full img,.ph.full:hover img{top:0;height:100%;transform:none}
 .about .me:has(.wide){align-items:stretch}
 @media(min-width:761px){.about .me:has(.wide) .tall{aspect-ratio:auto;height:100%}}
+/* phones: smaller captions, and a taller Escalade photo so the caption stays off the car */
+@media(max-width:760px){.ph figcaption,.about .me figcaption{left:9px;bottom:9px;padding:4px 10px;font-size:12.5px;line-height:1.4}.ph.full{aspect-ratio:1000/620!important}}
+/* Safari gives a box 0 height when its only photo is position:absolute, so on phones the photo sits in the page normally */
+@media(max-width:760px){.about .me .tall{aspect-ratio:auto;height:auto}.about .me .tall img{position:static;height:auto;aspect-ratio:4/5}}
+@media(min-width:761px){.about .me .tall{min-height:420px}}
