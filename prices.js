@@ -7,9 +7,9 @@ window.PRICES = {
   addons: [
     {id:'rims', ext:true, t:'Wheel & tire detail', p:30, m:'about 15 min', needs:['wash'], d:'Brake dust removed and wheels rotary-brushed. Tires scrubbed.'},
     {id:'gloss', ext:true, t:'Gloss & guard', p:35, needs:['wash'], d:'Tire shine and a water-repellent H2O coating.'},
-    {id:'interior', base:true, t:'Interior detail', p:100, suv:125, big:145, up:true, m:'about 100–180 min', d:"Wet and dry vacuum, leather care, windows, carpets, trunk and vents."},
+    {id:'interior', base:true, t:'Interior detail', p:100, suv:125, big:145, up:true, m:'about 100–180 min', d:"Wet and dry vacuum, shampooed floor mats, dashboard, leather, vents, trunk and windows inside and out."},
     {id:'engine', t:'Engine bay detail', p:60, suv:75, big:80, up:true, d:"Dust and grime removed by hand."},
-    {id:'clay', ext:true, t:'Clay & wax', p:160, suv:190, m:'about 1 hour', needs:['wash','rims','gloss'], d:'Clay bar treatment and hand-applied wax.'},
+    {id:'clay', ext:true, t:'Clay & wax', p:160, suv:190, m:'about 1 hour', needs:['wash','rims','gloss'], d:'Chemical Guys clay towel treatment and hand-applied wax.'},
     {id:'photo', t:'Car photography', p:null, d:"Photos of your car after the detail."}
   ]
 };

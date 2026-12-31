@@ -201,7 +201,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:w
 
 <div class="dock off" id="dock"><div><span>from</span><b id="d-now"></b><span>a month</span></div><a class="btn" id="go3" href="book.html?plan=monthly">Start my plan</a></div>
 <script src="wash.js?v=6"></script>
-<script src="prices.js?v=8"></script>
+<script src="prices.js?v=9"></script>
 <script>
 {
 const $ = s => document.querySelector(s);
@@ -209,7 +209,7 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* prices come from prices.js */
 const WASH = PRICES.wash, OFF = PRICES.monthlyOff;
-const SHORT = {rims:'Brake dust removed and wheels rotary-brushed. Tires scrubbed.', gloss:'Tire shine and a water-repellent H2O coating.', interior:'Wet and dry vacuum, leather care, windows, carpets, trunk and vents.'};
+const SHORT = {rims:'Brake dust removed and wheels rotary-brushed. Tires scrubbed.', gloss:'Tire shine and a water-repellent H2O coating.', interior:'Wet and dry vacuum, shampooed floor mats, dashboard, leather, vents, trunk and windows inside and out.'};
 const adds = PRICES.addons.filter(a => SHORT[a.id]).map(a => ({id:a.id, t:a.t, car:a.p, suv:a.suv || a.p, big:a.big || a.suv || a.p, d:SHORT[a.id], ext:a.ext}));
 let size = 'car', kind = 'car';
 const wash = () => WASH[kind] || WASH[size];
