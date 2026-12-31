@@ -775,3 +775,18 @@ header.sub{padding:clamp(120px,14vw,160px) 0 0}
 /* Safari gives a box 0 height when its only photo is position:absolute, so on phones the photo sits in the page normally */
 @media(max-width:760px){.about .me .tall{aspect-ratio:auto;height:auto}.about .me .tall img{position:static;height:auto;aspect-ratio:4/5}}
 @media(min-width:761px){.about .me .tall{min-height:420px}}
+/* what a service includes, opens when it is picked */
+.add .ilist{display:none;grid-column:2/-1;margin-top:8px;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 14px;font-size:14px;line-height:1.35}
+.add.open .ilist{display:grid}
+.add .ilist b{display:grid;grid-template-columns:15px minmax(0,1fr);gap:7px;font-weight:500;color:var(--ink)}
+.add .ilist svg{width:15px;height:15px;margin-top:2px;color:var(--blue)}
+@media(max-width:480px){.add .ilist{grid-template-columns:minmax(0,1fr)}}
+.got{margin-top:16px;padding:14px 16px 6px;border-radius:16px;background:var(--bg)}.got[hidden]{display:none}
+.got h5{margin:0 0 4px;font:800 20px/1.1 "Saira Condensed",sans-serif;text-transform:uppercase}
+.got details{border-top:1px solid var(--line)}.got h5+details{border-top:0}
+.got summary{cursor:pointer;padding:10px 0;font-weight:700;font-size:15px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.got summary::-webkit-details-marker{display:none}.got summary::after{content:"+";color:var(--blue);font-size:20px;line-height:1}.got details[open] summary::after{content:"\2212"}
+.got ul{list-style:none;margin:0;padding:0 0 10px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 14px}
+.got li{display:grid;grid-template-columns:15px minmax(0,1fr);gap:7px;font-size:14px;line-height:1.35}.got li svg{width:15px;height:15px;margin-top:2px;color:var(--blue)}
+@media(max-width:480px){.got ul{grid-template-columns:minmax(0,1fr)}}
+.ideas button:last-child:nth-child(odd){grid-column:1/-1}

@@ -67,7 +67,8 @@ h2{font-size:clamp(42px,6vw,74px)}
 .opts{display:grid;gap:10px;margin-top:14px;flex:1;grid-auto-rows:1fr}
 .opt{all:unset;box-sizing:border-box;display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:2px 14px;align-items:center;align-content:center;padding:16px 18px;border-radius:18px;background:#fff;cursor:pointer;transition:transform .15s,box-shadow .2s}
 .opt:active{transform:scale(.985)}
-.opts#opts{grid-auto-rows:auto;align-content:start}.oh{margin:8px 0 0;font:800 24px/1 "Saira Condensed",sans-serif;text-transform:uppercase}.oh:first-child{margin-top:0}
+.opts#opts{grid-auto-rows:auto;align-content:start}.ilist{display:none;grid-column:2/-1;margin-top:8px;font-size:14.5px;line-height:1.4}.ilist b{display:block;font-weight:500;padding:5px 0;border-top:1px solid var(--line)}.opt[aria-pressed=true] .ilist{display:block}
+.oh{margin:8px 0 0;font:800 24px/1 "Saira Condensed",sans-serif;text-transform:uppercase}.oh:first-child{margin-top:0}
 .opt i{width:28px;height:28px;border-radius:50%;box-shadow:inset 0 0 0 2px #c9c7c1;display:grid;place-items:center;color:#fff}
 .opt svg{width:16px;height:16px;transform:scale(0);transition:transform .3s cubic-bezier(.3,1.8,.5,1)}
 .opt strong{font:800 25px/1.05 "Saira Condensed",sans-serif;text-transform:uppercase}
@@ -186,7 +187,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:w
   <dl class="qs">
     <div><dt>What do I need at my house?</dt><dd>A hose with water, an open driveway and an outlet near the car.</dd></div>
     <div><dt>How do I pay?</dt><dd>Cash (preferred), Venmo or Zelle, after each visit.</dd></div>
-    <div><dt>Can I add other things?</dt><dd>Yes. Add engine bay, clay &amp; wax and the rest when you book. <a href="index.html#included">See what's included</a>.</dd></div>
+    <div><dt>Can I add other things?</dt><dd>Yes. Add a quick vacuum, engine bay, clay &amp; wax and the rest when you book. <a href="index.html#included">See what's included</a>.</dd></div>
     <div><dt>Does it stack with other deals?</dt><dd>No, discounts can't be combined.</dd></div>
   </dl>
 </div></section>
@@ -201,7 +202,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:w
 
 <div class="dock off" id="dock"><div><span>from</span><b id="d-now"></b><span>a month</span></div><a class="btn" id="go3" href="book.html?plan=monthly">Start my plan</a></div>
 <script src="wash.js?v=6"></script>
-<script src="prices.js?v=9"></script>
+<script src="prices.js?v=10"></script>
 <script>
 {
 const $ = s => document.querySelector(s);
@@ -210,7 +211,7 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* prices come from prices.js */
 const WASH = PRICES.wash, OFF = PRICES.monthlyOff;
 const SHORT = {rims:'Brake dust removed and wheels rotary-brushed. Tires scrubbed.', gloss:'Tire shine and a water-repellent H2O coating.', interior:'Wet and dry vacuum, shampooed floor mats, dashboard, leather, vents, trunk and windows inside and out.'};
-const adds = PRICES.addons.filter(a => SHORT[a.id]).map(a => ({id:a.id, t:a.t, car:a.p, suv:a.suv || a.p, big:a.big || a.suv || a.p, d:SHORT[a.id], ext:a.ext}));
+const adds = PRICES.addons.filter(a => SHORT[a.id]).map(a => ({id:a.id, t:a.t, car:a.p, suv:a.suv || a.p, big:a.big || a.suv || a.p, d:SHORT[a.id], ext:a.ext, inc:a.inc}));
 let size = 'car', kind = 'car';
 const wash = () => WASH[kind] || WASH[size];
 const cost = a => a[kind] || a[size];
@@ -218,7 +219,7 @@ $('.size').innerHTML = sizeCards(WASH);
 const picked = new Set(), off = n => Math.floor(n * (1 - OFF));
 const tick = '<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>';
 $('#opts').innerHTML = `<h3 class="oh">Exterior</h3><div class="opt base">${tick}<strong>Blue Lamb (Exterior)</strong><em id="p-wash"></em><span>Pink suds, hand wash, hand dry and wheel rinse. Always included.</span></div>` +
-  adds.map(a => `${a.id === 'interior' ? '<h3 class="oh">Interior</h3>' : ''}<button type="button" class="opt" data-add="${a.id}">${tick}<strong>${a.t}</strong><em id="p-${a.id}"></em><span>${a.d}</span></button>`).join('');
+  adds.map(a => `${a.id === 'interior' ? '<h3 class="oh">Interior</h3>' : ''}<button type="button" class="opt" data-add="${a.id}">${tick}<strong>${a.t}</strong><em id="p-${a.id}"></em><span>${a.d}</span><small class="ilist">${a.inc.map(x => `<b>${x}</b>`).join('')}</small></button>`).join('');
 $('#year').innerHTML = '<i></i>'.repeat(12);
 
 const nums = {};

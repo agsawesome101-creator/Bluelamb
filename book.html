@@ -17,10 +17,10 @@
 <meta name="twitter:card" content="summary_large_image">
 <script src="availability.js"></script>
 <script src="wash.js?v=6"></script>
-<script src="prices.js?v=9"></script>
+<script src="prices.js?v=10"></script>
 <link rel="preload" href="saira-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="manrope.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=12">
+<link rel="stylesheet" href="site.css?v=13">
 </head>
 <body>
 
@@ -70,6 +70,7 @@
         <div class="q"><h4 id="fpick-l">What do you have in mind?</h4>
           <p class="hint">A rough idea is fine. We can figure out the rest together.</p>
           <div class="ideas" id="ideas" role="group" aria-labelledby="fpick-l"></div>
+          <div class="got" id="got" hidden></div>
           <label class="story"><span>Tell me about it <em class="opt">(optional)</em></span><textarea id="f-note" name="notes" placeholder="Dog hair in the back, coffee stain, just really dusty…"></textarea></label>
           <details class="pick" id="pick"><summary>Already know what you want? Pick exact services</summary><div class="chips" id="chips" role="group" aria-label="Exact services"></div></details><p class="petn">Pet hair may add to the price. You always get the price before I start.</p><p id="f-total" hidden></p><input type="hidden" id="f-svc" name="service">
         </div>
@@ -129,9 +130,9 @@ const picked = new Set();
 const check = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 const byId = id => addons.find(a => a.id === id);
 const price = a => kind === 'big' && a.big ? a.big : size === 'suv' && a.suv ? a.suv : a.p;
-const cost = a => a.p === null ? '<small>Ask for price</small>' : `<small>from</small> $${price(a)}`;
+const cost = a => a.p === null ? '<small>By quote</small>' : `<small>from</small> $${price(a)}`;
 $('#chips').innerHTML = `<button type="button" class="chip" id="spachip" aria-pressed="false"><i>${check}</i><b>Spa Day</b><em></em></button>` + addons.map(a => `<button type="button" class="chip" data-add="${a.id}" aria-pressed="false"><i>${check}</i><b>${a.t}</b><em>${cost(a)}</em></button>`).join('');
-const SPA = addons.filter(a => a.id !== 'photo');
+const SPA = addons.filter(a => a.p !== null);
 const isSpa = () => SPA.every(a => picked.has(a.id));
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let booking = false;
@@ -150,9 +151,13 @@ const moOff = n => Math.floor(n * (1 - MONTHLY_OFF));
 const moTotal = () => chosen().reduce((n, a) => n + (a.ext ? moOff(price(a)) : price(a) || 0), 0);
 const money = n => '$' + Math.floor(n);
 const monthly = () => $('#f-plan').value === 'monthly';
-const priceLine = () => `From ${money(monthly() ? moTotal() : total())}${monthly() ? ' a month' : ''}${picked.has('photo') ? ', plus photography' : ''}`;
+const showPrice = n => n ? '<small class="fr">from</small> ' + money(n) : 'By quote';
+const quoted = () => ['quick', 'photo'].filter(id => picked.has(id)).map(id => ({quick:'quick vacuum', photo:'photography'})[id]).join(' and ');
+const priceLine = () => !total() ? 'Please send me a quote' : `From ${money(monthly() ? moTotal() : total())}${monthly() ? ' a month' : ''}${quoted() ? `, plus ${quoted()} by quote` : ''}`;
 /* wash or interior has to be there before anything else can be added */
-const hasBase = () => picked.has('wash') || picked.has('interior');
+const hasBase = () => ['wash', 'interior', 'quick'].some(id => picked.has(id));
+/* a quick vacuum or the full interior, never both */
+const oneInterior = keep => { if (picked.has('interior') && picked.has('quick')) picked.delete(keep === 'quick' ? 'interior' : 'quick'); };
 function toggle(id){
   if (picked.has(id)) {
     picked.delete(id);
@@ -161,6 +166,7 @@ function toggle(id){
   } else {
     picked.add(id);
     byId(id).needs?.forEach(n => picked.add(n));
+    oneInterior(id);
     if (!hasBase()) picked.add('wash');
   }
   draw();
@@ -172,20 +178,26 @@ function draw(){
   document.querySelectorAll('[data-size]').forEach(b => b.setAttribute('aria-pressed', b.dataset.size === kind));
   document.querySelectorAll('.chip[data-add] em').forEach(e => { e.innerHTML = cost(byId(e.parentNode.dataset.add)); });
   $('#spachip').setAttribute('aria-pressed', spa);
-  const idea = spa ? 'spa' : ({'':'help', wash:'wash', interior:'inonly', 'interior,wash':'inout', 'interior,rims,wash':'rec'})[[...picked].sort().join()] || '';
-  $('#ideas').innerHTML || ($('#ideas').innerHTML = [['rec', 'Atharv recommends'], ['help', 'Help me pick'], ['wash', 'Exterior only'], ['inout', 'Inside and out'], ['inonly', 'Interior only'], ['spa', 'Spa Day']].map(([k, t]) => `<button type="button" data-idea="${k}"><b>${t}</b><em></em></button>`).join(''));
+  const idea = spa ? 'spa' : ({'':'help', wash:'wash', interior:'inonly', quick:'quick', 'interior,wash':'inout', 'interior,rims,wash':'rec'})[[...picked].sort().join()] || '';
+  $('#ideas').innerHTML || ($('#ideas').innerHTML = [['rec', 'Atharv recommends'], ['help', 'Help me pick'], ['wash', 'Exterior only'], ['inout', 'Inside and out'], ['inonly', 'Interior only'], ['quick', 'Quick vacuum'], ['spa', 'Spa Day']].map(([k, t]) => `<button type="button" data-idea="${k}"><b>${t}</b><em></em></button>`).join(''));
   const sum = (...ids) => ids.reduce((n, id) => n + price(byId(id)), 0);
-  const say = {rec:`Exterior, interior and wheels, from $${sum('wash', 'interior', 'rims')}`, help:'I can recommend a service', wash:`The Blue Lamb, from $${sum('wash')}`, inout:`Exterior and interior, from $${sum('wash', 'interior')}`, inonly:`From $${sum('interior')}, can cost more on its own`, spa:`All 6 services, from $${spaFrom()}`};
+  const say = {rec:`Exterior, interior and wheels, from $${sum('wash', 'interior', 'rims')}`, help:'I can recommend a service', wash:`The Blue Lamb, from $${sum('wash')}`, inout:`Exterior and interior, from $${sum('wash', 'interior')}`, quick:'For clean cars, I quote it for you', inonly:`From $${sum('interior')}, can cost more on its own`, spa:`All 6 services, from $${spaFrom()}`};
   document.querySelectorAll('[data-idea]').forEach(b => { b.setAttribute('aria-pressed', b.dataset.idea === idea); b.querySelector('em').textContent = say[b.dataset.idea]; });
   if (!idea) $('#pick').open = true;
   $('#f-size').value = kindName();
   $('#spachip em').textContent = `All services except photography, from $${spaFrom()}`;
   const mo = moTotal();
-  $('#pl-once').innerHTML = '<small class="fr">from</small> ' + money(total()); $('#pl-mo').innerHTML = '<small class="fr">from</small> ' + money(mo);
+  $('#pl-once').innerHTML = showPrice(total()); $('#pl-mo').innerHTML = showPrice(mo);
   $('#pl-save').textContent = !chosen().some(a => a.ext) ? 'The 25% off is for exterior services' : `25% off everything exterior, you save ${money(total() - mo)} each visit`;
   document.querySelectorAll('[data-plan]').forEach(b => b.setAttribute('aria-pressed', b.dataset.plan === $('#f-plan').value));
-  $('#f-svc').value = idea === 'inonly' ? 'Interior detail only' : idea === 'help' ? 'Not sure yet, help me pick' : (spa ? 'Spa Day: ' : '') + mine.map(a => a.t).join(' + ');
+  $('#f-svc').value = idea === 'inonly' ? 'Interior detail only' : idea === 'quick' ? 'Quick vacuum only' : idea === 'help' ? 'Not sure yet, help me pick' : (spa ? 'Spa Day: ' : '') + mine.map(a => a.t).join(' + ');
   if (booking) syncBook();
+  /* what they get, for whatever is picked */
+  const got = mine.filter(a => a.inc.length > 1), key = got.map(a => a.id).join();
+  if ($('#got').dataset.key !== key) {
+    $('#got').dataset.key = key; $('#got').hidden = !got.length;
+    $('#got').innerHTML = got.length ? `<h5>What you get</h5>${got.map(a => `<details${got.length < 3 ? ' open' : ''}><summary>${a.t}</summary><ul>${a.inc.map(x => `<li>${check}<span>${x}</span></li>`).join('')}</ul></details>`).join('')}` : '';
+  }
   $('#f-total').textContent = priceLine() + '. I\'ll confirm the exact price.';
 }
 document.addEventListener('click', e => {
@@ -194,7 +206,7 @@ document.addEventListener('click', e => {
   const pl = e.target.closest('[data-plan]');
   if (pl) { $('#f-plan').value = pl.dataset.plan; draw(); return; }
   const id = e.target.closest('[data-idea]');
-  if (id) { const w = id.dataset.idea; picked.clear(); ({wash:['wash'], inonly:['interior'], inout:['wash', 'interior'], rec:['wash', 'interior', 'rims']}[w] || []).forEach(i => picked.add(i)); if (w === 'spa') SPA.forEach(a => picked.add(a.id)); draw(); return; }
+  if (id) { const w = id.dataset.idea; picked.clear(); ({wash:['wash'], inonly:['interior'], quick:['quick'], inout:['wash', 'interior'], rec:['wash', 'interior', 'rims']}[w] || []).forEach(i => picked.add(i)); if (w === 'spa') SPA.forEach(a => picked.add(a.id)); draw(); return; }
   const b = e.target.closest('[data-add]'); if (!b) return;
   toggle(b.dataset.add);
 });
@@ -324,7 +336,7 @@ function syncBook(){
   document.querySelectorAll('.day').forEach(b => b.setAttribute('aria-pressed', b.dataset.day === v('f-date')));
   const list = [['Car', v('f-car') || kindName()], ['Getting', isSpa() ? 'Spa Day' + (picked.has('photo') ? ' + photography' : '') : v('f-svc')], ['When', day ? day.label + ($('#f-time').value !== 'Any time' ? ', ' + $('#f-time').value : '') : ''], ['Where', v('f-where')]];
   $('#tlist').replaceChildren(...list.filter(l => l[1]).map(l => { const d = document.createElement('div'), t = document.createElement('dt'), x = document.createElement('dd'); t.textContent = l[0]; x.textContent = l[1]; d.append(t, x); return d; }));
-  $('#tsum').innerHTML = '<small class="fr">from</small> ' + money(monthly() ? moTotal() : total());
+  $('#tsum').innerHTML = showPrice(monthly() ? moTotal() : total());
   $('#tper').textContent = monthly() ? 'Your price a month' : 'Your price';
   if (n > washed && k === 1) tshine();
   washed = n;
