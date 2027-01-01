@@ -25,6 +25,75 @@
 <link rel="preload" href="saira-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="manrope.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css?v=14">
+<style>
+/* simple home page */
+.s-top{text-align:left}
+.hero .top{align-items:end}
+.s-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:18px 30px;margin-bottom:26px}
+.s-head h2{margin:0}
+.s-size{display:flex;gap:4px;padding:4px;border-radius:14px;background:var(--soft)}
+.s-size button{all:unset;box-sizing:border-box;cursor:pointer;padding:10px 18px;border-radius:11px;font-weight:600;font-size:15.5px;text-align:center;color:var(--mute);white-space:nowrap}
+.s-size [aria-pressed=true]{background:var(--ink);color:#fff}
+.s-size button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.s-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start}
+.s-card{background:var(--card);border-radius:22px;overflow:hidden}
+.s-card img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.s-in{padding:20px 22px 22px}
+.s-in h3{font-size:34px;text-transform:uppercase}
+.s-in p{margin:8px 0 0;color:var(--mute);font-size:16px;line-height:1.45}
+.s-from{display:block;margin:14px 0 16px;font:800 36px/1 "Saira Condensed",sans-serif}
+.s-from small,.s-row em small{font:500 15px/1 Manrope,sans-serif;color:var(--mute)}
+.s-in .btn{width:100%;box-sizing:border-box}
+.s-card details,.s-row{border-top:1px solid var(--line)}
+.s-card details{margin-top:16px}
+.s-page summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:12px;font-weight:600}
+.s-page summary::-webkit-details-marker{display:none}
+.s-page summary::after{content:"+";margin-left:auto;font:600 22px/1 Manrope,sans-serif;color:var(--blue)}
+.s-page details[open]>summary::after{content:"\2212"}
+.s-page summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.s-card summary{padding:14px 0 0;font-size:15.5px}
+.s-page ul{margin:0;padding:10px 0 0 18px;color:var(--mute);font-size:15.5px;line-height:1.6}
+.s-add{margin-top:52px}
+.s-add h3{font-size:36px;text-transform:uppercase;margin-bottom:14px}
+.s-rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 44px;align-items:start}
+.s-row{padding:15px 0}
+.s-row summary{font-size:17px}
+.s-row summary::after{margin-left:0;width:16px;text-align:right}
+.s-row em{margin-left:auto;font:800 24px/1 "Saira Condensed",sans-serif;white-space:nowrap}
+.s-row p{margin:8px 0 0;color:var(--mute);font-size:15.5px}
+.s-note{margin:22px 0 0;color:var(--mute);font-size:15.5px}
+.s-deal{padding:0}
+.s-deal .wrap>div{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:14px 44px;align-items:center;padding:24px 28px;border-radius:22px;background:var(--blue);color:#fff}
+.s-deal h2{font-size:30px;margin:0;color:#fff}
+.s-deal p{margin:0;font-size:16px;line-height:1.45}
+.s-deal b{font-weight:700}
+.s-rev{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 44px;margin-top:24px}
+.s-rev figure{margin:0;border-top:3px solid var(--ink);padding-top:18px}
+.s-rev blockquote{margin:0 0 14px;font-size:17px;line-height:1.55}
+.s-rev figcaption{color:var(--mute);font-size:15px}.s-rev figcaption b{color:var(--ink)}
+.s-gal{display:grid;grid-template-columns:minmax(0,1.7778fr) repeat(3,minmax(0,1fr));gap:12px}
+.s-gal figure{margin:0}.s-gal img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:18px}.s-gal figure:first-child img{aspect-ratio:4/3}
+.s-gal figcaption{margin-top:8px;color:var(--mute);font-size:14.5px}
+.s-about{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(24px,5vw,70px);align-items:center}
+.s-about p{max-width:520px;margin:14px 0 0;color:var(--mute);font-size:18px}
+.s-about figure{margin:0}.s-about img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:20% 80%;border-radius:22px}
+.s-about figcaption{margin-top:8px;color:var(--mute);font-size:14.5px}
+.s-mo{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px 30px;padding:28px;border-radius:22px;background:var(--soft)}
+.s-mo h2{font-size:clamp(34px,4vw,46px)}.s-mo p{margin:8px 0 0;color:var(--mute)}
+#included{scroll-margin-top:100px}
+body.wv .s-page{display:none}
+#spa-go{color:var(--blue);font-weight:600}
+.workpage .vid{width:min(100%,300px);margin:14px 0 0}.workpage .vid figcaption{color:var(--mute)}
+@media(max-width:860px){
+  .s-cards,.s-rev{grid-template-columns:minmax(0,1fr)}.s-rows{grid-template-columns:minmax(0,1fr)}
+  .s-deal .wrap>div{grid-template-columns:minmax(0,1fr);padding:22px}
+  .s-size{width:100%}.s-size button{flex:1 1 auto;padding:11px 6px;font-size:14.5px}
+  .s-gal{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 8px}.s-gal figure:first-child{grid-column:1/-1}.s-gal img{border-radius:14px}
+  .s-about{grid-template-columns:minmax(0,1fr)}.s-add{margin-top:38px}.s-rev{gap:24px}
+  .s-card img{aspect-ratio:16/10}
+  .s-head .btn{min-height:44px;padding:0 16px;font-size:15.5px}.contact .cta{gap:8px}.contact .cta .btn{padding:0 18px}
+}
+</style>
 </head>
 <body>
 
@@ -33,7 +102,6 @@
     <a class="logo" href="#top"><svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#1446ff"/><path d="M9 25c2-6 7-9 13-9 4 0 7 2 9 5l-2 4H9z" fill="#fff"/><circle cx="14" cy="26" r="3" fill="#0a1f8f"/><circle cx="27" cy="26" r="3" fill="#0a1f8f"/></svg>BLUE LAMB <span>DETAILING</span></a>
     <div class="links">
       <a href="#services">Services</a>
-      <a href="#how">How it works</a>
       <a href="#about">About</a>
       <a href="monthly.html">Monthly plan</a>
       <a class="gal" href="#work">Gallery</a>
@@ -46,12 +114,11 @@
   <div class="wrap top">
     <h1><span class="ln"><b>Clean cars.</b></span><span class="ln"><b>Fair prices.</b></span></h1>
     <div class="intro">
-      <p>Hand washes, interiors, engine bays and car photography around the Steiner area.</p>
+      <p>Hand car washes and interior details in the Steiner area.</p>
       <div class="cta">
         <a class="btn" href="book.html">Book now</a>
-        <a class="btn line" href="#services">See services</a>
+        <a class="btn line" href="tel:+15125889811">Call (512) 588-9811</a>
       </div>
-      <a class="mlink" href="monthly.html"><b>Monthly plan</b><span>25% off exterior</span><i aria-hidden="true">→</i></a>
     </div>
   </div>
 
@@ -65,161 +132,62 @@
     </div>
   </div>
 
-  <div class="strip">
-    <div class="wrap" id="strip"></div>
-  </div>
 </header>
 
-<section class="holiday snowy" id="deal" aria-labelledby="deal-h">
-  <div class="snow" aria-hidden="true"></div>
-  <div class="wrap">
-    <div class="hd-top rv">
-      <span class="hd-tag" id="deal-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1M12 2l-2 2M12 2l2 2M12 22l-2-2M12 22l2-2M2 12l2-2M2 12l2 2M22 12l-2-2M22 12l-2 2" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>Holiday deal</span>
-      <h2 id="deal-h">Christmas through<br>New Year's</h2>
-    </div>
-    <div class="hd-offers">
-      <div class="hd-card rv">
-        <b class="hd-big">25% off</b>
-        <p>your first detail with me. Can't be combined with the monthly plan.</p>
-      </div>
-      <div class="hd-card rv">
-        <b class="hd-big">Free<span> wash</span></b>
-        <p>Recommend me to your friends and your next Blue Lamb exterior wash is on me.</p>
-      </div>
-    </div>
-    <a class="btn hd-btn rv" href="book.html">Book now</a>
+<div class="s-page">
+<section class="svc0" id="services"><div class="wrap" id="included">
+  <div class="s-head">
+    <h2>Services</h2>
+    <div class="s-size" role="group" aria-label="Size of your vehicle"><button type="button" data-size="car">Car</button><button type="button" data-size="suv">SUV or truck</button><button type="button" data-size="big">7-seat or van</button></div>
   </div>
-</section>
-
-<section class="svc" id="services">
-  <div class="wrap">
-    <div class="head">
-      <h2 class="rv">What I do</h2>
-      <p class="rv">Tap a service to see what you get.</p>
-    </div>
-    <div class="menu rv" id="included">
-      <div class="build">
-        <div class="size" role="group" aria-label="Size of your vehicle"><button type="button" data-size="car" aria-pressed="true">Car</button><button type="button" data-size="suv" aria-pressed="false">SUV</button></div>
-        <h4 class="addh">Exterior</h4>
-        <div class="adds" id="g-ext" role="group" aria-label="Exterior services"></div>
-        <h4 class="addh">Interior</h4>
-        <div class="adds" id="g-int" role="group" aria-label="Interior services"></div>
-        <h4 class="addh">Extras</h4>
-        <div class="adds" id="g-more" role="group" aria-label="Extras"></div>
-        <h4 class="addh">Packages</h4>
-        <button type="button" class="rec" id="rec" aria-pressed="false">
-          <span class="rec-b"><span class="rec-k">Atharv recommends</span>
-          <span class="rec-t">Inside, out and wheels</span>
-          <span class="rec-d">Add anything else you want.</span>
-          <span class="rec-go"><b id="rec-p"></b><i id="rec-l">Choose this</i></span></span>
-        </button>
-        <button type="button" class="spa" id="spa" aria-pressed="false">
-          <span class="spa-t">Spa Day</span>
-          <span class="spa-d"><b>All 6 services, inside and out.</b> Allow a few hours.</span>
-          <span class="spa-go"><b id="spa-p"></b><i id="spa-l">Choose Spa Day</i></span>
-        </button>
-      </div>
-      <div class="panel" id="panel"><div class="bath" id="bath" aria-hidden="true"><img src="car-gallardo.webp" alt=""><div class="shine"></div><div class="foam" id="foam"></div></div><div id="bill"></div></div>
-    </div>
-    <div class="vrow">
-      <figure class="vid rv"><video id="ivid" muted loop playsinline preload="none" poster="interior-poster.jpg" aria-label="A look around the clean interior of an Infiniti SUV"><source src="interior.mp4" type="video/mp4"></video><button type="button" id="ivbtn">Play</button><figcaption>Inside an Infiniti SUV I detailed</figcaption></figure>
-      <div class="vtxt">
-    <div class="price rv"><strong>How pricing works</strong><h4>Exterior and interior together</h4><ul class="rates"><li><span>Car</span><b>from $175</b></li><li><span>SUV or truck</span><b>from $215</b></li><li><span>7-seater or van</span><b>from $260</b></li></ul><p>Pet hair, heavy stains or heavy dirt can raise the quote. <b>You always get the price before I start.</b></p></div>
-      </div>
-    </div>
+  <div class="s-cards" id="cards"></div>
+  <div class="s-add">
+    <h3>Add-ons and more</h3>
+    <div class="s-rows" id="rows"></div>
+    <p class="s-note">Pet hair, heavy stains or heavy dirt can raise the quote. You always get the price before I start.</p>
   </div>
-</section>
+</div></section>
 
-<section class="why">
-  <div class="wrap">
-    <h2 class="rv">Why book<br>with me</h2>
-    <div class="cols" id="cols"></div>
-    <h2 class="revh rv">What people say</h2>
-    <div class="reviews">
-      <figure class="review big rv">
-        <div class="stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l3 6.3 6.9.9-5.1 4.8 1.3 6.9L12 17.7l-6.1 3.4 1.3-6.9L2.1 9.4l6.9-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l3 6.3 6.9.9-5.1 4.8 1.3 6.9L12 17.7l-6.1 3.4 1.3-6.9L2.1 9.4l6.9-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l3 6.3 6.9.9-5.1 4.8 1.3 6.9L12 17.7l-6.1 3.4 1.3-6.9L2.1 9.4l6.9-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l3 6.3 6.9.9-5.1 4.8 1.3 6.9L12 17.7l-6.1 3.4 1.3-6.9L2.1 9.4l6.9-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l3 6.3 6.9.9-5.1 4.8 1.3 6.9L12 17.7l-6.1 3.4 1.3-6.9L2.1 9.4l6.9-.9z"/></svg></div>
-        <blockquote>Atharv did a great job detailing and cleaning our two cars. His attention to detail was exceptional. I would recommend his services.</blockquote>
-        <figcaption><b>Kara C.</b><span>Google review</span></figcaption>
-      </figure>
-      <figure class="review rv">
-        <blockquote>Great attention to detail. Very happy after entrusting my Huracán to Blue Lamb Detailing! I'll never go to anyone else as long as they're here.</blockquote>
-        <figcaption><b>Shirish G.</b><span>Huracán</span></figcaption>
-      </figure>
-      <figure class="review rv">
-        <blockquote>It looks great! You are amazing.</blockquote>
-        <figcaption><b>Mandy M.</b><span>Gallardo Spyder</span></figcaption>
-      </figure>
-    </div>
+<section class="s-deal" id="deal"><div class="wrap"><div>
+  <h2 id="deal-h">Holiday deal</h2>
+  <p><b>25% off your first detail.</b> Can't be combined with the monthly plan.</p>
+  <p><b>Free exterior wash</b> when you recommend me to your friends.</p>
+</div></div></section>
+
+<section id="gallery-teaser"><div class="wrap">
+  <div class="s-head"><h2>Recent work</h2><a class="btn line" href="#work">View gallery</a></div>
+  <div class="s-gal"><figure><img src="huracan-night.jpg" alt="Lamborghini Huracán at night with blue underglow" loading="lazy"><figcaption>First client's Huracán</figcaption></figure><figure><img src="interior-poster.jpg" alt="Clean interior of an Infiniti SUV" loading="lazy"><figcaption>Infiniti SUV</figcaption></figure><figure><img src="buckle-before.jpg" alt="Faded, dirty seat belt buckle" loading="lazy"><figcaption>Before</figcaption></figure><figure><img src="buckle-after.jpg" alt="Clean bright red seat belt buckle" loading="lazy"><figcaption>After</figcaption></figure></div>
+</div></section>
+
+<section id="reviews"><div class="wrap">
+  <h2>Reviews</h2>
+  <div class="s-rev">
+    <figure><blockquote>Atharv did a great job detailing and cleaning our two cars. His attention to detail was exceptional. I would recommend his services.</blockquote><figcaption><b>Kara C.</b> Google review</figcaption></figure>
+    <figure><blockquote>Great attention to detail. Very happy after entrusting my Huracán to Blue Lamb Detailing! I'll never go to anyone else as long as they're here.</blockquote><figcaption><b>Shirish G.</b> Huracán</figcaption></figure>
+    <figure><blockquote>It looks great! You are amazing.</blockquote><figcaption><b>Mandy M.</b> Gallardo Spyder</figcaption></figure>
   </div>
-</section>
+</div></section>
 
-<section class="teaser" id="gallery-teaser">
-  <div class="wrap">
-    <a class="tz" href="#work" aria-label="Open the gallery">
-      <span class="tz-text"><h2>Gallery</h2><span>Cars I've washed and photos from @aguptacam</span><b>View gallery →</b></span>
-      <span class="tz-pics"><img src="ig1.jpg" alt="" loading="lazy"><img src="4runner-cargo.jpg" alt="" loading="lazy"><img src="ig4.jpg" alt="" loading="lazy"></span>
-    </a>
+<section id="about"><div class="wrap s-about">
+  <div><h2>Support a<br>local business</h2><p>Blue Lamb Detailing is a student-owned business serving the Steiner area. Every vehicle is detailed by the owner, from daily drivers to Lamborghinis.</p></div>
+  <figure><img src="huracan-austin.webp" alt="Blue Lamborghini Huracán with downtown Austin behind it" loading="lazy"><figcaption>My first client's Huracán</figcaption></figure>
+</div></section>
+
+<section id="monthly" style="padding-top:0"><div class="wrap"><div class="s-mo">
+  <div><h2>Monthly plan</h2><p>25% off everything exterior. From $56 a month, no contract.</p></div>
+  <a class="btn" href="monthly.html">See the plan</a>
+</div></div></section>
+</div>
+
+<section class="contact" id="contact"><div class="wrap" id="how">
+  <h2 class="num">Book a detail</h2>
+  <p class="reach">Book online or text <a href="sms:+15125889811">(512) 588-9811</a>. I'll reply with a price and a time.</p>
+  <div class="cta"><a class="btn" href="book.html">Book now</a><a class="btn line" href="sms:+15125889811">Text me</a><a class="btn line" href="tel:+15125889811">Call</a></div>
+  <div class="know">
+    <div><h4>How to pay</h4><p>Cash (preferred), Venmo or Zelle.</p></div>
+    <div><h4>What I need</h4><p>A hose with water, an open driveway and an available outlet near the vehicle.</p></div>
   </div>
-</section>
-
-<section class="steps" id="how">
-  <div class="wrap grid">
-    <div class="sticky">
-      <h2>Booking is easy</h2>
-      <p>Use the form, or just send a text.</p>
-    </div>
-    <div class="tl" id="tl">
-      <div class="rail"><i id="rail"></i></div>
-    </div>
-  </div>
-</section>
-
-<section class="about" id="about">
-  <div class="wrap me">
-    <div>
-      <p class="big rv">I'm a high schooler who's <span>deep in the car scene</span>, and detailing is how I get to work on cars every week.</p>
-      <div class="body rv">
-        <p>I do every car myself, from daily drivers to a couple of Lamborghinis. I also do car photography.</p>
-      </div>
-      <figure class="wide rv"><img src="escalade-phone.webp" alt="Silver Cadillac Escalade, side view" width="1000" height="620" loading="lazy"><figcaption>Cadillac Escalade</figcaption></figure>
-    </div>
-    <figure class="tall rv"><img src="huracan-austin.webp" alt="Blue Lamborghini Huracán parked above the river with downtown Austin behind it" width="900" height="1359" loading="lazy"><figcaption>My first client's Huracán</figcaption></figure>
-  </div>
-</section>
-
-<section class="contact" id="contact">
-  <div class="wrap">
-    <h2 class="num rv">Let's get your<br>car clean.</h2>
-    <p class="reach rv">Call or text <a href="tel:+15125889811">(512) 588-9811</a> and I'll get back to you with a time and a quote.</p>
-    <div class="cta rv">
-      <a class="btn" href="book.html">Book online</a>
-      <a class="btn line" href="sms:+15125889811">Text me</a>
-      <a class="btn line" href="tel:+15125889811">Call</a>
-    </div>
-    <div class="know rv">
-      <div><h4>How to pay</h4><p>Cash (preferred), Venmo or Zelle.</p></div>
-      <div><h4>What I need</h4><p>A hose with water, an open driveway and an available outlet near the vehicle.</p></div>
-    </div>
-
-  </div>
-</section>
-
-<section class="monthly" id="monthly">
-  <div class="wrap">
-    <div class="mcard rv">
-      <div>
-        <h2>Get on a<br>monthly plan</h2>
-        <p>I come back every month and your car stays clean. No contract. Text me to stop.</p>
-        <div class="mdirty"><div class="mpic"><img src="car-ferrari.webp" alt="Green Ferrari" loading="lazy"></div></div>
-      </div>
-      <div class="mside">
-        <b>25% off</b>
-        <span>everything exterior, every month</span><span>Car from $56<br>SUV from $67<br>7-seater from $86</span>
-        <a class="btn" href="monthly.html">See the monthly plan</a>
-      </div>
-    </div>
-  </div>
-</section>
+</div></section>
 
 <section class="workpage" id="work-page" aria-labelledby="work-h">
   <div class="wrap">
@@ -249,6 +217,7 @@
       <figure class="ph"><img src="seats-detail.jpg" alt="Rear seats and floor being vacuumed during an interior detail" loading="lazy"><figcaption>Interior, in progress</figcaption></figure>
     </div>
 
+    <figure class="vid"><video id="ivid" muted loop playsinline preload="none" poster="interior-poster.jpg" aria-label="A look around the clean interior of an Infiniti SUV"><source src="interior.mp4" type="video/mp4"></video><button type="button" id="ivbtn">Play</button><figcaption>Inside an Infiniti SUV I detailed</figcaption></figure>
     <div class="ighead"><h3 class="wsec">Photography</h3><a class="btn line" href="https://www.instagram.com/aguptacam/">@aguptacam on Instagram</a></div>
     <div class="iggrid"><figure class="ph"><img src="ig1.jpg" alt="Car photo by @aguptacam" loading="lazy"></figure><figure class="ph wide"><img src="ig2.jpg" alt="Car photo by @aguptacam" loading="lazy"></figure><figure class="ph"><img src="ig3.jpg" alt="Car photo by @aguptacam" loading="lazy"></figure><figure class="ph wide"><img src="ig4.jpg" alt="Car photo by @aguptacam" loading="lazy"></figure><figure class="ph"><img src="ig5.jpg" alt="Car photo by @aguptacam" loading="lazy"></figure></div>
   </div>
@@ -265,162 +234,38 @@
 <script>
 {
 const $ = s => document.querySelector(s);
-
-/* starting price of the wash: car and SUV */
-const WASH = PRICES.wash, MONTHLY_OFF = PRICES.monthlyOff;
-let size = 'car', kind = 'car';
-const setKind = k => { kind = window.SIZES?.[k] ? k : k === 'big' ? 'suv' : k; size = kind === 'car' ? 'car' : 'suv'; };
-if (window.sizeCards) document.querySelectorAll('.build .size').forEach(e => { e.innerHTML = sizeCards(WASH); });
-/* prices come from prices.js */
-const addons = PRICES.addons;
-const steps = [
-  {t:'Book or text me', d:'Tell me your car and a day that works.'},
-  {t:'Get a quote', d:'I reply with a price and a time.'},
-  {t:'I clean it', d:"Look it over after. If anything isn't right, I'll fix it."}
-];
-const why = [
-  {t:'Lower prices', d:'Inside and out starts lower than most local detailers.'},
-  {t:'One detailer', d:"It's just me, every time."},
-  {t:'You know me', d:'You text me directly.'}
-];
-const strip = [
-  ['<path d="M12 2.7s7 7.3 7 12.3a7 7 0 01-14 0c0-5 7-12.3 7-12.3z"/>','Hand wash only'],
-  ['<path d="M12 1v22M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/>','Lower prices'],
-  ['<path d="M12 22s8-6 8-12a8 8 0 10-16 0c0 6 8 12 8 12z"/><circle cx="12" cy="10" r="3"/>','Steiner area'],
-  ['<path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/>','Car photography']
-];
-
-/* the deal is always on, only the season changes: holiday, winter, spring, summer, fall */
-{
-  const now = new Date(), m = now.getMonth(), d = now.getDate();
-  const holiday = m === 11 || (m === 0 && d === 1);
-  if (!holiday) {
-    const [name, end] = m < 2 ? ['winter', 'February'] : m < 5 ? ['spring', 'May'] : m < 8 ? ['summer', 'August'] : ['fall', 'November'];
-    const sun = '<circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/>';
-    const leaf = '<path d="M20 4C10 4 4 9 4 15c0 3 2 5 5 5 7 0 11-7 11-16zM3 21c3-6 7-9 11-11"/>';
-    const deal = $('#deal'), tag = $('#deal-tag');
-    deal.classList.toggle('snowy', name === 'winter');
-    deal.dataset.season = name;
-    const icon = name === 'winter' ? tag.querySelector('svg').outerHTML : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${name === 'fall' ? leaf : sun}</svg>`;
-    tag.innerHTML = `${icon}${name} deal, through ${end}`;
-    $('#deal-h').innerHTML = `Save this<br>${name}`;
-  }
-}
-$('#strip').innerHTML = strip.map(s=>`<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${s[0]}</svg>${s[1]}</div>`).join('');
-const bill = $('#bill'), picked = new Set(['wash']);
-const check = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
-const byId = id => addons.find(a => a.id === id);
-const price = a => kind === 'big' && a.big ? a.big : size === 'suv' && a.suv ? a.suv : a.p;
-const cost = a => a.p === null ? '<small>By quote</small>' : `<small>from</small> $${price(a)}`;
-const row = a => `<button type="button" class="add${a.base ? ' main' : ''}" data-add="${a.id}" aria-pressed="false"><i>${check}</i><strong>${a.t}</strong><em>${cost(a)}</em><span><u>${a.d}</u>${a.m ? ` ${a.base ? 'Takes' : 'Adds'} ${a.m}.` : ''}${a.needs?.length > 1 ? ` Requires ${a.needs.filter(n => n !== 'wash').map(n => byId(n).t.toLowerCase()).join(' and ')}.` : ''}</span>${a.inc.length > 1 ? `<small class="ilist">${a.inc.map(x => `<b>${check}${x}</b>`).join('')}</small>` : ''}</button>`;
-$('#g-ext').innerHTML = addons.filter(a => a.ext).map(row).join('');
-$('#g-int').innerHTML = addons.filter(a => a.base && !a.ext).map(row).join('');
-$('#g-more').innerHTML = addons.filter(a => !a.ext && !a.base).map(row).join('');
-const SPA = addons.filter(a => a.p !== null);
-const isSpa = () => SPA.every(a => picked.has(a.id));
-/* Atharv recommends */
-const REC = ['wash', 'interior', 'rims'];
-const isRec = () => !isSpa() && REC.every(id => picked.has(id));
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-/* the total rolls to its new number */
-let shown = WASH.car, roll = 0;
-function countTo(n){
-  cancelAnimationFrame(roll);
-  const from = shown, t0 = performance.now(), el = $('#tot');
-  shown = n;
-  if (!el || calm || from === n) return;
-  el.textContent = money(from);
-  const step = t => { const k = Math.min(1, Math.max(0, (t - t0) / 380)); el.textContent = money(Math.round(from + (n - from) * (1 - (1 - k) ** 3))); if (k < 1) roll = requestAnimationFrame(step); };
-  roll = requestAnimationFrame(step);
-  setTimeout(() => { if (shown === n && $('#tot')) $('#tot').textContent = money(n); }, 450);
-}
-function glint(){ if (calm) return; const g = $('.shine'); g.classList.remove('go'); void g.offsetWidth; g.classList.add('go'); }
-/* spa day: foam the car, tick everything off one by one, rinse, shine */
-let bath = [];
-const later = (f, ms) => bath.push(setTimeout(f, ms));
-function drain(){ bath.forEach(clearTimeout); bath = []; $('#foam').innerHTML = ''; $('#bath').classList.remove('dirty'); }
-function spaDay(){
-  const off = isSpa();
-  drain();
-  if (off) { picked.clear(); picked.add('wash'); draw(); return; }
-  if (calm) { SPA.forEach(a => picked.add(a.id)); oneInterior('interior'); draw(); return; }
-  $('#bath').classList.add('dirty');
-  const foam = $('#foam'), dots = [];
-  for (let i = 0; i < 90; i++) {
-    const d = document.createElement('i'), x = Math.random() * 100, z = 7 + Math.random() * 11;
-    d.style.cssText = `left:${x}%;top:${28 + Math.random() * 66}%;width:${z}%;aspect-ratio:1;animation-delay:${Math.round(x * 5 + Math.random() * 500)}ms`;
-    dots.push([x, d]); foam.append(d);
-  }
-  SPA.forEach((a, i) => later(() => { picked.add(a.id); oneInterior('interior'); draw(); }, 250 + i * 260));
-  later(() => $('#bath').classList.remove('dirty'), 1500);
-  dots.forEach(([x, d]) => later(() => { d.style.animationDelay = '0ms'; d.className = 'pop'; }, 1900 + x * 9));
-  later(glint, 2900);
-  later(() => { foam.innerHTML = ''; }, 3400);
-}
-const byQuote = () => { const q = ['quick', 'photo'].filter(id => picked.has(id)).map(id => byId(id).t); return q.length ? q.join(' and ').replace(/ and C/, ' and c') + (q.length > 1 ? ' are' : ' is') : ''; };
-const total = () => addons.reduce((n, a) => n + (picked.has(a.id) ? price(a) || 0 : 0), 0);
-/* monthly plan: the discount is on everything exterior, interior and engine bay stay regular price */
-const moOff = n => Math.floor(n * (1 - MONTHLY_OFF));
-const moTotal = () => addons.reduce((n, a) => n + (picked.has(a.id) ? (a.ext ? moOff(price(a)) : price(a) || 0) : 0), 0);
-const money = n => '$' + Math.floor(n);
-/* wash or interior has to be there before anything else can be added */
-const hasBase = () => ['wash', 'interior', 'quick'].some(id => picked.has(id));
-/* a quick vacuum or the full interior, never both */
-const oneInterior = keep => { if (picked.has('interior') && picked.has('quick')) picked.delete(keep === 'quick' ? 'interior' : 'quick'); };
-function toggle(id){
-  if (picked.has(id)) {
-    picked.delete(id);
-    addons.forEach(a => { if (a.needs?.includes(id)) picked.delete(a.id); });
-    if (!hasBase()) picked.clear();
-  } else {
-    picked.add(id);
-    byId(id).needs?.forEach(n => picked.add(n));
-    oneInterior(id);
-    if (!hasBase()) picked.add('wash');
-  }
-  draw();
-}
-const opened = new Set(['wash']);
-function showLists(){ document.querySelectorAll('.add').forEach(b => { const id = b.dataset.add; if (!picked.has(id)) opened.delete(id); b.classList.toggle('open', opened.has(id)); }); }
-function draw(){
-  showLists();
-  document.querySelectorAll('[data-add]').forEach(b => b.setAttribute('aria-pressed', picked.has(b.dataset.add)));
-  const mine = addons.filter(a => picked.has(a.id));
-  const spa = isSpa();
-  document.querySelectorAll('[data-size]').forEach(b => b.setAttribute('aria-pressed', b.dataset.size === kind));
-  document.querySelectorAll('.add em').forEach(e => { e.innerHTML = cost(byId(e.parentNode.dataset.add)); });
-  $('#spa-p').textContent = 'From $' + SPA.reduce((n, a) => n + price(a), 0);
-  $('#rec-p').textContent = 'From $' + REC.reduce((n, id) => n + price(byId(id)), 0);
-  $('#rec').setAttribute('aria-pressed', isRec());
-  $('#rec-l').textContent = isRec() ? 'Added' : 'Choose this';
-  $('#spa').setAttribute('aria-pressed', spa);
-  $('#spa-l').textContent = spa ? 'Start over' : 'Choose Spa Day';
-  if (!picked.size) { bill.innerHTML = '<h3>Your car gets</h3><p class="note">Choose a service to see your price.</p>'; shown = 0; return; }
-  bill.innerHTML = `<h3>${spa ? 'Spa Day' : 'Your car gets'}</h3><ul class="sum">${mine.map(a => `<li><span>${a.t}</span><span>${cost(a)}</span></li>`).join('')}</ul><p class="note">${picked.has('quick') ? 'I quote the quick vacuum for your car, depending on how clean it is.' : !picked.has('wash') ? 'An interior on its own can cost more than one booked with an exterior.' : picked.has('interior') ? 'Interiors that need extra time may cost more.' : 'Exterior pricing typically stays at this rate unless heavy scrubbing is needed.'}</p><div class="tot"><span>Your price</span><b>${total() ? `<small class="fr">from</small> <span id="tot">${money(total())}</span>` : 'By quote'}</b></div><p class="mo">${total() ? `From ${money(moTotal())} a month on the <a href="monthly.html">monthly plan</a>.` : ''}${byQuote() && total() ? ` ${byQuote()} not included in this price.` : ''}</p><div class="foot"><a class="btn" href="book.html?size=${kind}&add=${[...picked].join()}${picked.has('wash') ? '' : '&ext=0'}">Book this</a></div>`;
-  countTo(total());
-}
-document.addEventListener('click', e => {
-  const z = e.target.closest('[data-size]');
-  if (z) { setKind(z.dataset.size); draw(); return; }
-  const b = e.target.closest('[data-add]'); if (!b) return;
-  drain(); toggle(b.dataset.add);
-  if (picked.has(b.dataset.add)) opened.add(b.dataset.add);
-  showLists();
-  if (picked.has(b.dataset.add)) glint();
-});
-$('#rec').addEventListener('click', () => {
-  drain();
-  if (isRec()) { picked.clear(); picked.add('wash'); draw(); }
-  else { if (isSpa()) picked.clear(); REC.forEach(id => picked.add(id)); oneInterior('interior'); draw(); glint(); }
-});
-$('#spa').addEventListener('click', e => { spaDay();
-  if (isSpa() || calm || !bath.length) return;
-  /* on phones the car is further down, so bring it into view */
-  if (innerWidth <= 560) $('#panel').scrollIntoView({behavior:'smooth', block:'start'}); });
-draw();
-$('#cols').innerHTML = why.map((w,i)=>`<div class="rv" style="transition-delay:${i*120}ms"><h3>${w.t}</h3><p>${w.d}</p></div>`).join('');
-$('#tl').insertAdjacentHTML('beforeend', steps.map(s=>`<div class="st"><h3>${s.t}</h3><p>${s.d}</p></div>`).join(''));
 
+/* all prices come from prices.js */
+const byId = id => PRICES.addons.find(a => a.id === id);
+let kind = 'car';
+const price = a => kind === 'big' ? a.big || a.suv || a.p : kind === 'suv' ? a.suv || a.p : a.p;
+const sum = ids => ids.reduce((n, id) => n + price(byId(id)), 0);
+const SPA = PRICES.addons.filter(a => a.p !== null).map(a => a.id);
+const link = ids => `book.html?size=${kind}&add=${ids.join()}${ids.includes('wash') ? '' : '&ext=0'}`;
+const list = ids => `<ul>${ids.flatMap(id => byId(id).inc).map(x => `<li>${x}</li>`).join('')}</ul>`;
+const cards = [
+  {ids:['wash'], t:'Exterior', d:'The Blue Lamb. Pink suds, hand wash and hand dry.', img:'gallardo.jpg', alt:'Blue Lamborghini Gallardo Spyder'},
+  {ids:['interior'], t:'Interior', d:'Full vacuum, floor mats, leather, dashboard and windows.', img:'4runner-cargo.jpg', alt:'Clean cargo area of a Toyota 4Runner'},
+  {ids:['wash', 'interior', 'rims'], t:'Inside and out', d:'Exterior, interior and wheels. Recommended for most cars.', img:'escalade-phone.webp', alt:'Silver Cadillac Escalade'}
+];
+$('#cards').innerHTML = cards.map((c, i) => `<article class="s-card"><img src="${c.img}" alt="${c.alt}"><div class="s-in"><h3>${c.t}</h3><p>${c.d}</p><strong class="s-from"></strong><a class="btn" data-card="${i}">Book this</a><details><summary>What you get</summary>${list(c.ids)}</details></div></article>`).join('');
+const row = (id, t, text) => `<details class="s-row" data-row="${id}"><summary>${t}<em></em></summary>${text}</details>`;
+$('#rows').innerHTML = ['rims', 'gloss', 'clay', 'engine', 'quick', 'photo'].map(id => { const a = byId(id); return row(id, a.t, (a.inc.length > 1 ? list([id]) : `<p>${a.d}</p>`) + (id === 'clay' ? '<p>Requires wheel &amp; tire detail and gloss &amp; guard.</p>' : '')); }).join('') + row('spa', 'Spa Day, all 6 services', '<p>Exterior, interior, wheels, gloss &amp; guard, engine bay and clay &amp; wax. Allow a few hours.</p><p><a id="spa-go">Book Spa Day</a></p>');
+function draw(){
+  document.querySelectorAll('[data-size]').forEach(b => b.setAttribute('aria-pressed', b.dataset.size === kind));
+  document.querySelectorAll('.s-card').forEach((e, i) => { e.querySelector('.s-from').innerHTML = `<small>from</small> $${sum(cards[i].ids)}`; e.querySelector('.btn').href = link(cards[i].ids); });
+  document.querySelectorAll('.s-row').forEach(e => { const id = e.dataset.row, n = id === 'spa' ? sum(SPA) : price(byId(id)); e.querySelector('em').innerHTML = n ? `<small>from</small> $${n}` : '<small>By quote</small>'; });
+  $('#spa-go').href = link(SPA);
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-size]'); if (b) { kind = b.dataset.size; draw(); } });
+draw();
+
+/* the deal is always on, only the season changes */
+{
+  const now = new Date(), m = now.getMonth();
+  if (!(m === 11 || (m === 0 && now.getDate() === 1))) $('#deal-h').textContent = (m < 2 ? 'Winter' : m < 5 ? 'Spring' : m < 8 ? 'Summer' : 'Fall') + ' deal';
+}
 /* interior video: only loads and plays while it's on screen */
 {
   const vid = $('#ivid'), btn = $('#ivbtn'); let stopped = calm;
@@ -470,14 +315,12 @@ function wheelSync(){
 function spinLoop(){ wheelSync(); if(performance.now() < spinUntil) requestAnimationFrame(spinLoop); }
 function spinFor(ms){ const go = performance.now() >= spinUntil; spinUntil = Math.max(spinUntil, performance.now() + ms); if(go) requestAnimationFrame(spinLoop); }
 const phs = document.querySelectorAll('.ph');
-const tl = $('#tl'), rail = $('#rail'), sts = document.querySelectorAll('.st');
-
 let ticking = false;
 function frame(){
   ticking = false;
   const y = scrollY;
   nav.classList.toggle('on', y > 10);
-  if(reduce){ rail.style.transform = 'scaleY(1)'; sts.forEach(s=>s.classList.add('on')); return; }
+  if(reduce) return;
 
   /* Huracán drives forward (left) as you scroll, wheels turn to match */
   const h = clamp(y / (innerHeight * 0.9));
@@ -493,11 +336,6 @@ function frame(){
     f.style.setProperty('--py', ((r.top + r.height/2 - innerHeight/2) / innerHeight * -40).toFixed(1) + 'px');
   });
 
-  /* timeline fills as it passes the middle of the screen */
-  const r = tl.getBoundingClientRect();
-  const p = clamp((innerHeight * 0.6 - r.top) / r.height);
-  rail.style.transform = `scaleY(${p})`;
-  sts.forEach(s => s.classList.toggle('on', s.getBoundingClientRect().top < innerHeight * 0.6));
 }
 addEventListener('scroll', () => { if(!ticking){ ticking = true; requestAnimationFrame(frame); } }, {passive:true});
 addEventListener('resize', frame);
