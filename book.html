@@ -17,10 +17,10 @@
 <meta name="twitter:card" content="summary_large_image">
 <script src="availability.js"></script>
 <script src="wash.js?v=6"></script>
-<script src="prices.js?v=10"></script>
+<script src="prices.js?v=11"></script>
 <link rel="preload" href="saira-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="manrope.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=13">
+<link rel="stylesheet" href="site.css?v=14">
 </head>
 <body>
 
@@ -41,7 +41,7 @@
 <main>
 <header class="sub"><div class="wrap">
   <h1>Book online</h1>
-  <p class="lead">Takes about a minute. I write the text or email for you, and you hit send.<br>Rather talk? <a href="sms:+15125889811">Text</a> or <a href="tel:+15125889811">call</a> me.</p>
+  <p class="lead">Takes about a minute. Or just <a href="sms:+15125889811">text</a> or <a href="tel:+15125889811">call</a> me.</p>
 </div></header>
 <section class="contact page"><div class="wrap">
     <div class="lower" id="book">
@@ -62,17 +62,16 @@
 
         <div class="q"><h4 id="fsize-l">What are you driving?</h4>
           <div class="seg" role="group" aria-labelledby="fsize-l"><button type="button" data-size="car" aria-pressed="true">Car</button><button type="button" data-size="suv" aria-pressed="false">SUV</button></div><input type="hidden" id="f-size" name="size" value="Car">
-          <div class="exact"><p>Know the exact car? <em>Skip this if you want, the size is enough.</em></p>
+          <details class="exact"><summary>Add year, make and model <em>(optional)</em></summary>
             <div class="ymm"><select id="c-year" aria-label="Year"><option value="">Year</option></select><select id="c-make" aria-label="Make"><option value="">Make</option></select><select id="c-model" aria-label="Model" disabled><option value="">Model</option></select></div>
-            <input id="c-other" aria-label="Type your car" placeholder="Type your car" hidden></div><input type="hidden" id="f-car" name="car">
+            <input id="c-other" aria-label="Type your car" placeholder="Type your car" hidden></details><input type="hidden" id="f-car" name="car">
         </div>
 
-        <div class="q"><h4 id="fpick-l">What do you have in mind?</h4>
-          <p class="hint">A rough idea is fine. We can figure out the rest together.</p>
+        <div class="q"><h4 id="fpick-l">What do you need?</h4>
           <div class="ideas" id="ideas" role="group" aria-labelledby="fpick-l"></div>
           <div class="got" id="got" hidden></div>
-          <label class="story"><span>Tell me about it <em class="opt">(optional)</em></span><textarea id="f-note" name="notes" placeholder="Dog hair in the back, coffee stain, just really dusty…"></textarea></label>
-          <details class="pick" id="pick"><summary>Already know what you want? Pick exact services</summary><div class="chips" id="chips" role="group" aria-label="Exact services"></div></details><p class="petn">Pet hair may add to the price. You always get the price before I start.</p><p id="f-total" hidden></p><input type="hidden" id="f-svc" name="service">
+          <label class="story"><span>Anything I should know? <em class="opt">(optional)</em></span><textarea id="f-note" name="notes" placeholder="Dog hair in the back, coffee stain, just really dusty…"></textarea></label>
+          <details class="pick" id="pick"><summary>Pick exact services</summary><div class="chips" id="chips" role="group" aria-label="Exact services"></div></details><p class="petn" id="petn"></p><p id="f-total" hidden></p><input type="hidden" id="f-svc" name="service">
         </div>
 
         <div class="q"><h4 id="fplan-l">How often?</h4>
@@ -181,14 +180,15 @@ function draw(){
   const idea = spa ? 'spa' : ({'':'help', wash:'wash', interior:'inonly', quick:'quick', 'interior,wash':'inout', 'interior,rims,wash':'rec'})[[...picked].sort().join()] || '';
   $('#ideas').innerHTML || ($('#ideas').innerHTML = [['rec', 'Atharv recommends'], ['help', 'Help me pick'], ['wash', 'Exterior only'], ['inout', 'Inside and out'], ['inonly', 'Interior only'], ['quick', 'Quick vacuum'], ['spa', 'Spa Day']].map(([k, t]) => `<button type="button" data-idea="${k}"><b>${t}</b><em></em></button>`).join(''));
   const sum = (...ids) => ids.reduce((n, id) => n + price(byId(id)), 0);
-  const say = {rec:`Exterior, interior and wheels, from $${sum('wash', 'interior', 'rims')}`, help:'I can recommend a service', wash:`The Blue Lamb, from $${sum('wash')}`, inout:`Exterior and interior, from $${sum('wash', 'interior')}`, quick:'For clean cars, I quote it for you', inonly:`From $${sum('interior')}, can cost more on its own`, spa:`All 6 services, from $${spaFrom()}`};
+  const say = {rec:`Inside, out and wheels, from $${sum('wash', 'interior', 'rims')}`, help:"I'll recommend one", wash:`From $${sum('wash')}`, inout:`From $${sum('wash', 'interior')}`, quick:'For clean cars, by quote', inonly:`From $${sum('interior')}`, spa:`All 6 services, from $${spaFrom()}`};
   document.querySelectorAll('[data-idea]').forEach(b => { b.setAttribute('aria-pressed', b.dataset.idea === idea); b.querySelector('em').textContent = say[b.dataset.idea]; });
   if (!idea) $('#pick').open = true;
+  $('#petn').textContent = (idea === 'inonly' ? 'An interior on its own can cost more. ' : '') + 'Pet hair may add to the price. You always get the price before I start.';
   $('#f-size').value = kindName();
   $('#spachip em').textContent = `All services except photography, from $${spaFrom()}`;
   const mo = moTotal();
   $('#pl-once').innerHTML = showPrice(total()); $('#pl-mo').innerHTML = showPrice(mo);
-  $('#pl-save').textContent = !chosen().some(a => a.ext) ? 'The 25% off is for exterior services' : `25% off everything exterior, you save ${money(total() - mo)} each visit`;
+  $('#pl-save').textContent = !chosen().some(a => a.ext) ? '25% off is for exteriors' : `25% off exterior, save ${money(total() - mo)} a visit`;
   document.querySelectorAll('[data-plan]').forEach(b => b.setAttribute('aria-pressed', b.dataset.plan === $('#f-plan').value));
   $('#f-svc').value = idea === 'inonly' ? 'Interior detail only' : idea === 'quick' ? 'Quick vacuum only' : idea === 'help' ? 'Not sure yet, help me pick' : (spa ? 'Spa Day: ' : '') + mine.map(a => a.t).join(' + ');
   if (booking) syncBook();
@@ -196,7 +196,7 @@ function draw(){
   const got = mine.filter(a => a.inc.length > 1), key = got.map(a => a.id).join();
   if ($('#got').dataset.key !== key) {
     $('#got').dataset.key = key; $('#got').hidden = !got.length;
-    $('#got').innerHTML = got.length ? `<h5>What you get</h5>${got.map(a => `<details${got.length < 3 ? ' open' : ''}><summary>${a.t}</summary><ul>${a.inc.map(x => `<li>${check}<span>${x}</span></li>`).join('')}</ul></details>`).join('')}` : '';
+    $('#got').innerHTML = got.length ? `<h5>What you get</h5>${got.map(a => `<details${got.length < 2 ? ' open' : ''}><summary>${a.t}</summary><ul>${a.inc.map(x => `<li>${check}<span>${x}</span></li>`).join('')}</ul></details>`).join('')}` : '';
   }
   $('#f-total').textContent = priceLine() + '. I\'ll confirm the exact price.';
 }

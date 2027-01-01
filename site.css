@@ -790,3 +790,13 @@ header.sub{padding:clamp(120px,14vw,160px) 0 0}
 .got li{display:grid;grid-template-columns:15px minmax(0,1fr);gap:7px;font-size:14px;line-height:1.35}.got li svg{width:15px;height:15px;margin-top:2px;color:var(--blue)}
 @media(max-width:480px){.got ul{grid-template-columns:minmax(0,1fr)}}
 .ideas button:last-child:nth-child(odd){grid-column:1/-1}
+
+/* simpler pass: short line when closed, the list when open */
+.add u{text-decoration:none}.add.open:has(.ilist) u{display:none}
+#included{scroll-margin-top:90px}
+.exact summary{cursor:pointer;list-style:none;display:flex;gap:6px;align-items:center;padding:6px 2px;font-weight:600;font-size:15.5px;color:var(--ink)}
+.exact summary::-webkit-details-marker{display:none}.exact summary em{font-style:normal;font-weight:500;color:var(--mute)}
+.exact summary::after{content:"+";margin-left:auto;font:700 24px/1 Manrope,sans-serif;color:var(--blue)}.exact[open] summary::after{content:"\2212"}
+.exact .ymm{margin-top:8px}.exact summary:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media(max-width:600px){.strip .wrap{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.strip .wrap>div{padding:12px!important;gap:9px;font-size:14.5px}}
+.price .rates+p{margin-top:16px}

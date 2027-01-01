@@ -5,17 +5,17 @@ window.PRICES = {
   wash: {car:75, suv:90, big:115},
   monthlyOff: .25, /* off everything exterior: the wash and any add-on marked ext */
   addons: [
-    {id:'rims', ext:true, t:'Wheel & tire detail', p:30, m:'about 15 min', needs:['wash'], d:'Brake dust removed and wheels rotary-brushed. Tires scrubbed.'},
-    {id:'gloss', ext:true, t:'Gloss & guard', p:35, needs:['wash'], d:'Tire shine and a water-repellent H2O coating.'},
-    {id:'interior', base:true, t:'Interior detail', p:100, suv:125, big:145, up:true, m:'about 100–180 min', d:"Wet and dry vacuum, shampooed floor mats, dashboard, leather, vents, trunk and windows inside and out."},
-    {id:'quick', base:true, t:'Quick vacuum', p:null, d:'A cheaper option for cars that are already clean inside.'},
+    {id:'rims', ext:true, t:'Wheel & tire detail', p:30, m:'about 15 min', needs:['wash'], d:'Wheels rotary-brushed and tires scrubbed.'},
+    {id:'gloss', ext:true, t:'Gloss & guard', p:35, needs:['wash'], d:'Tire shine and an H2O coating.'},
+    {id:'interior', base:true, t:'Interior detail', p:100, suv:125, big:145, up:true, m:'about 100–180 min', d:"Full vacuum, floor mats, leather, dashboard and windows."},
+    {id:'quick', base:true, t:'Quick vacuum', p:null, d:'Cheaper, for cars already clean inside.'},
     {id:'engine', t:'Engine bay detail', p:60, suv:75, big:80, up:true, d:"Dust and grime removed by hand."},
-    {id:'clay', ext:true, t:'Clay & wax', p:160, suv:190, m:'about 1 hour', needs:['wash','rims','gloss'], d:'Chemical Guys clay towel treatment and hand-applied wax.'},
+    {id:'clay', ext:true, t:'Clay & wax', p:160, suv:190, m:'about 1 hour', needs:['wash','rims','gloss'], d:'Clay towel treatment and hand-applied wax.'},
     {id:'photo', t:'Car photography', p:null, d:"Photos of your car after the detail."}
   ]
 };
 /* the exterior itself, priced from wash above */
-PRICES.addons.unshift({id:'wash', base:true, ext:true, t:'The Blue Lamb (Exterior)', p:PRICES.wash.car, suv:PRICES.wash.suv, big:PRICES.wash.big, m:'30–45 min', d:'Pink suds, hand wash, hand dry and wheel rinse.'});
+PRICES.addons.unshift({id:'wash', base:true, ext:true, t:'The Blue Lamb (Exterior)', p:PRICES.wash.car, suv:PRICES.wash.suv, big:PRICES.wash.big, m:'30–45 min', d:'Pink suds, hand wash and hand dry.'});
 /* what each service includes, shown when someone picks it */
 const INCLUDED = {
   wash: ["Pre-soak to loosen dirt", "Pink suds foam", "Full hand wash", "Hand dry", "Wheels sprayed and rinsed", "Wheel wells cleaned", "Door jambs scrubbed", "Trim cleaned"],

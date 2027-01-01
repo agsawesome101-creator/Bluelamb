@@ -174,35 +174,29 @@ footer .wrap{display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:w
       </div>
     </div>
   </div>
-  <ul class="fine"><li>The 25% comes off everything exterior. Interior and engine bay are regular price.</li><li>These are starting prices. Vehicle size, heavy dirt, pet hair and stains can raise the quote.</li><li>You always get the exact price before I start.</li></ul>
+  <ul class="fine"><li>The 25% comes off everything exterior. Interior and engine bay are regular price.</li><li>Heavy dirt, pet hair and stains can raise the quote. You always get the price before I start.</li></ul>
 </div></section>
 
 <section class="how"><div class="wrap">
-  <h2>That's the whole thing</h2>
-  <div class="steps">
-    <div><h3>Pick a day</h3><p>Choose your first visit and send me the booking. I'll confirm the time and price.</p></div>
-    <div><h3>I come back</h3><p>One visit a month, washed by hand in your driveway. You don't have to go anywhere.</p></div>
-    <div><h3>Stop anytime</h3><p>Text me and it's done. No hassle.</p></div>
-  </div>
+  <h2>Good to know</h2>
   <dl class="qs">
     <div><dt>What do I need at my house?</dt><dd>A hose with water, an open driveway and an outlet near the car.</dd></div>
     <div><dt>How do I pay?</dt><dd>Cash (preferred), Venmo or Zelle, after each visit.</dd></div>
-    <div><dt>Can I add other things?</dt><dd>Yes. Add a quick vacuum, engine bay, clay &amp; wax and the rest when you book. <a href="index.html#included">See what's included</a>.</dd></div>
+    <div><dt>Can I add other things?</dt><dd>Yes, when you book. <a href="index.html#included">See what's included</a>.</dd></div>
     <div><dt>Does it stack with other deals?</dt><dd>No, discounts can't be combined.</dd></div>
   </dl>
 </div></section>
 
 <section class="end"><div class="wrap">
   <h2>Let's keep it clean</h2>
-  <p>Having regulars helps me a lot, and I really appreciate it.</p>
-  <div class="cta"><a class="btn w" id="go2" href="book.html?plan=monthly">Start my plan</a><a class="btn o" href="sms:+15125889811">Text me</a></div>
+  <div class="cta" style="margin-top:24px"><a class="btn w" id="go2" href="book.html?plan=monthly">Start my plan</a><a class="btn o" href="sms:+15125889811">Text me</a></div>
 </div></section>
 </main>
 <footer><div class="wrap"><span>Blue Lamb Detailing · Steiner area · (512) 588-9811</span><span><a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a></span></div></footer>
 
 <div class="dock off" id="dock"><div><span>from</span><b id="d-now"></b><span>a month</span></div><a class="btn" id="go3" href="book.html?plan=monthly">Start my plan</a></div>
 <script src="wash.js?v=6"></script>
-<script src="prices.js?v=10"></script>
+<script src="prices.js?v=11"></script>
 <script>
 {
 const $ = s => document.querySelector(s);
@@ -210,7 +204,7 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* prices come from prices.js */
 const WASH = PRICES.wash, OFF = PRICES.monthlyOff;
-const SHORT = {rims:'Brake dust removed and wheels rotary-brushed. Tires scrubbed.', gloss:'Tire shine and a water-repellent H2O coating.', interior:'Wet and dry vacuum, shampooed floor mats, dashboard, leather, vents, trunk and windows inside and out.'};
+const SHORT = {rims:'Wheels rotary-brushed and tires scrubbed.', gloss:'Tire shine and an H2O coating.', interior:'Full vacuum, floor mats, leather, dashboard and windows.'};
 const adds = PRICES.addons.filter(a => SHORT[a.id]).map(a => ({id:a.id, t:a.t, car:a.p, suv:a.suv || a.p, big:a.big || a.suv || a.p, d:SHORT[a.id], ext:a.ext, inc:a.inc}));
 let size = 'car', kind = 'car';
 const wash = () => WASH[kind] || WASH[size];
@@ -218,7 +212,7 @@ const cost = a => a[kind] || a[size];
 $('.size').innerHTML = sizeCards(WASH);
 const picked = new Set(), off = n => Math.floor(n * (1 - OFF));
 const tick = '<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>';
-$('#opts').innerHTML = `<h3 class="oh">Exterior</h3><div class="opt base">${tick}<strong>Blue Lamb (Exterior)</strong><em id="p-wash"></em><span>Pink suds, hand wash, hand dry and wheel rinse. Always included.</span></div>` +
+$('#opts').innerHTML = `<h3 class="oh">Exterior</h3><div class="opt base">${tick}<strong>Blue Lamb (Exterior)</strong><em id="p-wash"></em><span>Pink suds, hand wash and hand dry. Always included.</span></div>` +
   adds.map(a => `${a.id === 'interior' ? '<h3 class="oh">Interior</h3>' : ''}<button type="button" class="opt" data-add="${a.id}">${tick}<strong>${a.t}</strong><em id="p-${a.id}"></em><span>${a.d}</span><small class="ilist">${a.inc.map(x => `<b>${x}</b>`).join('')}</small></button>`).join('');
 $('#year').innerHTML = '<i></i>'.repeat(12);
 

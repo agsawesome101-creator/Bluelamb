@@ -20,11 +20,11 @@
 </script>
 <script>/* old booking links */ if (/plan=/.test(location.search) || /^#(form|book)$/.test(location.hash)) location.replace('book.html' + location.search);</script>
 <script src="wash.js?v=6"></script>
-<script src="prices.js?v=10"></script>
+<script src="prices.js?v=11"></script>
 <meta name="claude:search" content="A one-page website for Blue Lamb Detailing, a local car detailing and car photography service. Visitors scroll past a large blue supercar drawing that rolls with the page, a list of services, how booking works, and a call or text section. It looks like a clean, white automotive landing page with bold condensed type and a deep blue band.">
 <link rel="preload" href="saira-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="manrope.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=13">
+<link rel="stylesheet" href="site.css?v=14">
 </head>
 <body>
 
@@ -95,9 +95,9 @@
   <div class="wrap">
     <div class="head">
       <h2 class="rv">What I do</h2>
-      <p class="rv">Choose an exterior, an interior or both. Tap a service to see what you get.</p>
+      <p class="rv">Tap a service to see what you get.</p>
     </div>
-    <div class="menu rv">
+    <div class="menu rv" id="included">
       <div class="build">
         <div class="size" role="group" aria-label="Size of your vehicle"><button type="button" data-size="car" aria-pressed="true">Car</button><button type="button" data-size="suv" aria-pressed="false">SUV</button></div>
         <h4 class="addh">Exterior</h4>
@@ -110,27 +110,21 @@
         <button type="button" class="rec" id="rec" aria-pressed="false">
           <span class="rec-b"><span class="rec-k">Atharv recommends</span>
           <span class="rec-t">Inside, out and wheels</span>
-          <span class="rec-d">The Blue Lamb (Exterior), interior detail and wheel &amp; tire detail. Add anything else you want.</span>
+          <span class="rec-d">Add anything else you want.</span>
           <span class="rec-go"><b id="rec-p"></b><i id="rec-l">Choose this</i></span></span>
         </button>
         <button type="button" class="spa" id="spa" aria-pressed="false">
           <span class="spa-t">Spa Day</span>
-          <span class="spa-d"><b>Complete detail. All 6 services, inside and out.</b></span>
-          <span class="spa-all"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Blue Lamb (Exterior)</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Interior detail</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Wheel &amp; tire detail</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Gloss &amp; guard</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Engine bay detail</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Clay &amp; wax</span></span>
-          <span class="spa-n">Allow a few hours.</span>
+          <span class="spa-d"><b>All 6 services, inside and out.</b> Allow a few hours.</span>
           <span class="spa-go"><b id="spa-p"></b><i id="spa-l">Choose Spa Day</i></span>
         </button>
       </div>
       <div class="panel" id="panel"><div class="bath" id="bath" aria-hidden="true"><img src="car-gallardo.webp" alt=""><div class="shine"></div><div class="foam" id="foam"></div></div><div id="bill"></div></div>
     </div>
-    <div class="little" id="included">
-      <h3 class="lh">What's included</h3>
-      <div class="lcols" id="lcols"></div>
-    </div>
     <div class="vrow">
       <figure class="vid rv"><video id="ivid" muted loop playsinline preload="none" poster="interior-poster.jpg" aria-label="A look around the clean interior of an Infiniti SUV"><source src="interior.mp4" type="video/mp4"></video><button type="button" id="ivbtn">Play</button><figcaption>Inside an Infiniti SUV I detailed</figcaption></figure>
       <div class="vtxt">
-    <div class="price rv"><strong>How pricing works</strong><h4>Exterior and interior together</h4><ul class="rates"><li><span>Car</span><b>from $175</b></li><li><span>SUV or truck</span><b>from $215</b></li><li><span>7-seater or van</span><b>from $260</b></li></ul><h4>What can raise the quote</h4><p>Pet hair, heavy stains or heavy dirt buildup.</p><p><b>You always get the price before I start.</b></p></div>
+    <div class="price rv"><strong>How pricing works</strong><h4>Exterior and interior together</h4><ul class="rates"><li><span>Car</span><b>from $175</b></li><li><span>SUV or truck</span><b>from $215</b></li><li><span>7-seater or van</span><b>from $260</b></li></ul><p>Pet hair, heavy stains or heavy dirt can raise the quote. <b>You always get the price before I start.</b></p></div>
       </div>
     </div>
   </div>
@@ -185,8 +179,7 @@
     <div>
       <p class="big rv">I'm a high schooler who's <span>deep in the car scene</span>, and detailing is how I get to work on cars every week.</p>
       <div class="body rv">
-        <p>Blue Lamb Detailing is my business, and I do every car myself. I take my time on each one.</p>
-        <p>I've worked on daily drivers and a couple of Lamborghinis. I also do car photography.</p>
+        <p>I do every car myself, from daily drivers to a couple of Lamborghinis. I also do car photography.</p>
       </div>
       <figure class="wide rv"><img src="escalade-phone.webp" alt="Silver Cadillac Escalade, side view" width="1000" height="620" loading="lazy"><figcaption>Cadillac Escalade</figcaption></figure>
     </div>
@@ -281,15 +274,14 @@ if (window.sizeCards) document.querySelectorAll('.build .size').forEach(e => { e
 /* prices come from prices.js */
 const addons = PRICES.addons;
 const steps = [
-  {t:'Book or text me', d:'Tell me your car, a rough idea of what it needs and a day that works.'},
+  {t:'Book or text me', d:'Tell me your car and a day that works.'},
   {t:'Get a quote', d:'I reply with a price and a time.'},
-  {t:'I do the work', d:"I show up on time and let you know when it's done."},
-  {t:'You check it', d:"Look it over. If anything isn't right, tell me and I'll fix it."}
+  {t:'I clean it', d:"Look it over after. If anything isn't right, I'll fix it."}
 ];
 const why = [
-  {t:'Lower prices', d:'Inside and out starts lower than most local detailers, and you get the price before I start.'},
-  {t:'One detailer', d:"It's just me. The same person works on your car every time."},
-  {t:'You know me', d:'You text me directly, and I get to know you and your car.'}
+  {t:'Lower prices', d:'Inside and out starts lower than most local detailers.'},
+  {t:'One detailer', d:"It's just me, every time."},
+  {t:'You know me', d:'You text me directly.'}
 ];
 const strip = [
   ['<path d="M12 2.7s7 7.3 7 12.3a7 7 0 01-14 0c0-5 7-12.3 7-12.3z"/>','Hand wash only'],
@@ -320,17 +312,11 @@ const check = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 const byId = id => addons.find(a => a.id === id);
 const price = a => kind === 'big' && a.big ? a.big : size === 'suv' && a.suv ? a.suv : a.p;
 const cost = a => a.p === null ? '<small>By quote</small>' : `<small>from</small> $${price(a)}`;
-const row = a => `<button type="button" class="add${a.base ? ' main' : ''}" data-add="${a.id}" aria-pressed="false"><i>${check}</i><strong>${a.t}</strong><em>${cost(a)}</em><span>${a.d}${a.m ? ` ${a.base ? 'Takes' : 'Adds'} ${a.m}.` : ''}${a.needs?.length > 1 ? ` Requires ${a.needs.filter(n => n !== 'wash').map(n => byId(n).t.toLowerCase()).join(' and ')}.` : ''}</span>${a.inc.length > 1 ? `<small class="ilist">${a.inc.map(x => `<b>${check}${x}</b>`).join('')}</small>` : ''}</button>`;
+const row = a => `<button type="button" class="add${a.base ? ' main' : ''}" data-add="${a.id}" aria-pressed="false"><i>${check}</i><strong>${a.t}</strong><em>${cost(a)}</em><span><u>${a.d}</u>${a.m ? ` ${a.base ? 'Takes' : 'Adds'} ${a.m}.` : ''}${a.needs?.length > 1 ? ` Requires ${a.needs.filter(n => n !== 'wash').map(n => byId(n).t.toLowerCase()).join(' and ')}.` : ''}</span>${a.inc.length > 1 ? `<small class="ilist">${a.inc.map(x => `<b>${check}${x}</b>`).join('')}</small>` : ''}</button>`;
 $('#g-ext').innerHTML = addons.filter(a => a.ext).map(row).join('');
 $('#g-int').innerHTML = addons.filter(a => a.base && !a.ext).map(row).join('');
 $('#g-more').innerHTML = addons.filter(a => !a.ext && !a.base).map(row).join('');
 const SPA = addons.filter(a => a.p !== null);
-/* the full lists under the services */
-{
-  const from = a => a.p === null ? 'By quote' : a.suv ? `From $${a.p} car · $${a.suv} SUV${a.big ? ` · $${a.big} 7-seat` : ' or 7-seat'}` : `From $${a.p}`;
-  const list = id => { const a = byId(id); return `<details class="inc" open><summary><h4>${a.t}</h4><span>${from(a)}</span></summary><ul>${a.inc.map(x => `<li>${check}<span>${x}</span></li>`).join('')}</ul></details>`; };
-  $('#lcols').innerHTML = [['wash'], ['rims', 'gloss', 'clay'], ['interior', 'quick']].map(c => `<div>${c.map(list).join('')}</div>`).join('');
-}
 const isSpa = () => SPA.every(a => picked.has(a.id));
 /* Atharv recommends */
 const REC = ['wash', 'interior', 'rims'];
@@ -410,7 +396,7 @@ function draw(){
   $('#spa').setAttribute('aria-pressed', spa);
   $('#spa-l').textContent = spa ? 'Start over' : 'Choose Spa Day';
   if (!picked.size) { bill.innerHTML = '<h3>Your car gets</h3><p class="note">Choose a service to see your price.</p>'; shown = 0; return; }
-  bill.innerHTML = `<h3>${spa ? 'Spa Day' : 'Your car gets'}</h3><ul class="sum">${mine.map(a => `<li><span>${a.t}</span><span>${cost(a)}</span></li>`).join('')}</ul><p class="note">${picked.has('quick') ? 'I quote the quick vacuum for your car, depending on how clean it is.' : !picked.has('wash') ? 'An interior on its own can cost more than one booked with an exterior.' : picked.has('interior') ? 'Interiors that need extra time may cost more.' : 'Exterior pricing typically stays at this rate unless heavy scrubbing is needed.'}</p>${picked.has('clay') && !spa ? '<p class="note">Clay &amp; wax requires the wheel &amp; tire detail and gloss &amp; guard, so both are included.</p>' : ''}<div class="tot"><span>Your price</span><b>${total() ? `<small class="fr">from</small> <span id="tot">${money(total())}</span>` : 'By quote'}</b></div><p class="mo">${total() ? `From ${money(moTotal())} a month on the <a href="monthly.html">monthly plan</a>.` : ''}${byQuote() && total() ? ` ${byQuote()} not included in this price.` : ''}</p><div class="foot"><a class="btn" href="book.html?size=${kind}&add=${[...picked].join()}${picked.has('wash') ? '' : '&ext=0'}">Book this</a><span>Message me for an exact price.</span></div>`;
+  bill.innerHTML = `<h3>${spa ? 'Spa Day' : 'Your car gets'}</h3><ul class="sum">${mine.map(a => `<li><span>${a.t}</span><span>${cost(a)}</span></li>`).join('')}</ul><p class="note">${picked.has('quick') ? 'I quote the quick vacuum for your car, depending on how clean it is.' : !picked.has('wash') ? 'An interior on its own can cost more than one booked with an exterior.' : picked.has('interior') ? 'Interiors that need extra time may cost more.' : 'Exterior pricing typically stays at this rate unless heavy scrubbing is needed.'}</p><div class="tot"><span>Your price</span><b>${total() ? `<small class="fr">from</small> <span id="tot">${money(total())}</span>` : 'By quote'}</b></div><p class="mo">${total() ? `From ${money(moTotal())} a month on the <a href="monthly.html">monthly plan</a>.` : ''}${byQuote() && total() ? ` ${byQuote()} not included in this price.` : ''}</p><div class="foot"><a class="btn" href="book.html?size=${kind}&add=${[...picked].join()}${picked.has('wash') ? '' : '&ext=0'}">Book this</a></div>`;
   countTo(total());
 }
 document.addEventListener('click', e => {
@@ -435,8 +421,6 @@ draw();
 $('#cols').innerHTML = why.map((w,i)=>`<div class="rv" style="transition-delay:${i*120}ms"><h3>${w.t}</h3><p>${w.d}</p></div>`).join('');
 $('#tl').insertAdjacentHTML('beforeend', steps.map(s=>`<div class="st"><h3>${s.t}</h3><p>${s.d}</p></div>`).join(''));
 
-/* on phones the lists start folded so the page stays short */
-if (matchMedia('(max-width: 860px)').matches) document.querySelectorAll('.inc').forEach(d => { d.open = false; });
 /* interior video: only loads and plays while it's on screen */
 {
   const vid = $('#ivid'), btn = $('#ivbtn'); let stopped = calm;
